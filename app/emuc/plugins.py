@@ -123,15 +123,44 @@ def _parse(path: Path) -> Plugin | None:
     return Plugin(data=data, path=path)
 
 
+def _index_paths(base: Path) -> dict[str, str]:
+    """Chemins attendus par plugins/index.json : id -> « dossier/fichier.json »."""
+    try:
+        data = json.loads((base / "index.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    items = data.get("plugins")
+    if not isinstance(items, list):
+        return {}
+    expected: dict[str, str] = {}
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        plugin_id = str(item.get("id") or "")
+        path = str(item.get("path") or "")
+        if path.startswith("plugins/"):
+            path = path[len("plugins/") :]
+        if plugin_id and path:
+            expected[plugin_id] = path
+    return expected
+
+
 def load() -> dict[str, Plugin]:
     """Plugins du dépôt (ou embarqués), écrasés par ceux du cache s'ils sont plus récents."""
     plugins: dict[str, Plugin] = {}
     base = paths.baseline_plugins_dir()
     if base.is_dir():
+        expected = _index_paths(base)
         for path in sorted(base.glob("*/*.json")):
             plugin = _parse(path)
-            if plugin:
-                plugins[plugin.id] = plugin
+            if not plugin:
+                continue
+            # Un dossier extrait puis mis à jour peut garder l'ancien fichier
+            # (RetroArch dans frontends/ et emulators/) : l'index tranche.
+            wanted = expected.get(plugin.id)
+            if wanted and wanted != f"{path.parent.name}/{path.name}":
+                continue
+            plugins[plugin.id] = plugin
 
     if paths.PLUGINS_DIR.is_dir():
         for path in sorted(paths.PLUGINS_DIR.glob("*.json")):

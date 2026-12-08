@@ -91,6 +91,34 @@ if [ -f "$REPO_ROOT/CHANGELOG.md" ]; then
     cp -a "$REPO_ROOT/CHANGELOG.md" "$PREFIX/app/CHANGELOG.md"
 fi
 
+# Un dossier source réextrait peut garder d'anciens plugins (entrée déplacée
+# de dossier dans sources.yml). On ne garde que ceux de plugins/index.json.
+if [ -f "$PREFIX/app/bundled/plugins/index.json" ]; then
+    python3 - "$PREFIX/app/bundled/plugins" <<'PY' || true
+import json, sys
+from pathlib import Path
+
+base = Path(sys.argv[1])
+try:
+    index = json.loads((base / "index.json").read_text(encoding="utf-8"))
+except (OSError, ValueError):
+    raise SystemExit(0)
+
+wanted = set()
+for item in index.get("plugins") or []:
+    path = str(item.get("path") or "")
+    if path.startswith("plugins/"):
+        path = path[len("plugins/"):]
+    if path:
+        wanted.add(path)
+
+for path in base.glob("*/*.json"):
+    if f"{path.parent.name}/{path.name}" not in wanted:
+        path.unlink()
+        print(f"Plugin obsolète supprimé : {path.parent.name}/{path.name}")
+PY
+fi
+
 # Lien symbolique, pas une copie : le lanceur résout son chemin réel et
 # retrouve ainsi le paquet emuc installé dans $PREFIX/app.
 ln -sfn "$PREFIX/app/emu-center" "$BIN"

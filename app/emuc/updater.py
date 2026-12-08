@@ -179,8 +179,15 @@ def _apply_archive(journal) -> tuple[bool, str]:
         if not script.is_file() or not source.is_dir():
             return False, _L("Archive d'installation invalide.", "Invalid installation archive.")
         journal.emit(_L("Installation dans /opt/emu-center…", "Installing to /opt/emu-center…"))
-        if journal.run(["pkexec", "bash", str(script), "--source", str(source)], cwd=root):
-            return False, _L("L'installation a échoué.", "Installation failed.")
+        if shutil.which("pkexec"):
+            command = ["pkexec", "bash", str(script), "--source", str(source)]
+        else:
+            command = ["sudo", "bash", str(script), "--source", str(source)]
+        if journal.run(command, cwd=root):
+            return False, _L(
+                "L'installation a échoué. Lance install.sh à la main pour voir le message complet.",
+                "Installation failed. Run install.sh manually to see the full message.",
+            )
     return True, _L(
         "Mise à jour terminée — redémarre Gaming Center.",
         "Update complete — restart Gaming Center.",

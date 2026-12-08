@@ -3,6 +3,17 @@
 Toutes les versions notables de **PS5 Fedora - Gaming Center**.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.2.4] - 2026-12-08
+
+### Corrigé
+
+- RetroArch apparaissait encore dans Front-ends quand le dossier source
+  contenait à la fois l'ancien `plugins/frontends/retroarch.json` et le nouveau
+  `plugins/emulators/retroarch.json`. `plugins/index.json` fait maintenant
+  autorité.
+- L'installeur supprime les plugins embarqués qui ne sont plus dans
+  `plugins/index.json`.
+
 ## [0.2.3] - 2026-12-08
 
 ### Ajouté
