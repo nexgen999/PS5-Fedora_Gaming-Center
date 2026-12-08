@@ -78,9 +78,55 @@ def is_installed(plugin_id: str) -> bool:
     return installed_binary(plugin_id) is not None
 
 
+_FLATPAK_APPS: set[str] | None = None
+
+
+def flatpak_apps(force: bool = False) -> set[str]:
+    """Identifiants Flatpak installés sur le système (Bazaar, terminal…)."""
+    global _FLATPAK_APPS
+    if _FLATPAK_APPS is not None and not force:
+        return _FLATPAK_APPS
+    try:
+        result = subprocess.run(
+            ["flatpak", "list", "--app", "--columns=application"],
+            capture_output=True,
+            text=True,
+            timeout=15,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        _FLATPAK_APPS = set()
+        return _FLATPAK_APPS
+    _FLATPAK_APPS = (
+        {line.strip() for line in result.stdout.splitlines() if line.strip()}
+        if result.returncode == 0
+        else set()
+    )
+    return _FLATPAK_APPS
+
+
+def has_flatpak(plugin: Plugin) -> bool:
+    """Le Flatpak du logiciel est déjà présent sur le système."""
+    flatpak_id = plugin.flatpak_id
+    return bool(flatpak_id) and flatpak_id in flatpak_apps()
+
+
+def is_present(plugin: Plugin) -> bool:
+    """Installé par Gaming Center ou déjà présent en Flatpak (Bazaar, terminal)."""
+    return is_installed(plugin.id) or has_flatpak(plugin)
+
+
+def method_of(plugin: Plugin) -> str:
+    """Méthode réelle : manifeste de Gaming Center, sinon Flatpak détecté."""
+    method = installed_method(plugin.id)
+    if method:
+        return method
+    return "flatpak" if has_flatpak(plugin) else ""
+
+
 def needs_update(plugin: Plugin, catalog) -> bool:
     # Une installation Flatpak est mise à jour par Flatpak, pas par le catalogue.
-    if installed_method(plugin.id) == "flatpak":
+    if method_of(plugin) == "flatpak":
         return False
     current = installed_version(plugin.id)
     available = catalog.version(plugin.id)
@@ -313,6 +359,8 @@ def _install_flatpak(plugin: Plugin, journal) -> InstallResult:
     )
     message = _L(f"{plugin.name} installé (Flatpak).", f"{plugin.name} installed (Flatpak).")
     journal.emit(message, "done")
+    global _FLATPAK_APPS
+    _FLATPAK_APPS = None  # la liste des Flatpak installés a changé
     return InstallResult(True, message, "flatpak")
 
 
@@ -437,6 +485,9 @@ def uninstall(plugin: Plugin, *, remove_data: bool = False, journal=None) -> Ins
     desktop = paths.desktop_entry_path(plugin.id)
     manifest = read_manifest(plugin.id) or {}
     flatpak_id = str(manifest.get("flatpak_id") or "")
+    if not flatpak_id and has_flatpak(plugin):
+        # Flatpak installé hors Gaming Center (Bazaar, terminal…).
+        flatpak_id = plugin.flatpak_id
     if not target.exists() and not desktop.exists() and not flatpak_id:
         return InstallResult(False, _L(f"{plugin.name} n'est pas installé.", f"{plugin.name} is not installed."))
 
@@ -455,6 +506,8 @@ def uninstall(plugin: Plugin, *, remove_data: bool = False, journal=None) -> Ins
             except OSError:
                 pass
     desktop.unlink(missing_ok=True)
+    global _FLATPAK_APPS
+    _FLATPAK_APPS = None
     paths.user_icon_path(f"{paths.APP_SLUG}-{plugin.id}").unlink(missing_ok=True)
     if target.exists():
         shutil.rmtree(target, ignore_errors=True)

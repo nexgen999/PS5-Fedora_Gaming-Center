@@ -38,6 +38,7 @@ def _hero(window) -> Gtk.Widget:
     """Grande icône, nom de l'application et version, centrés."""
     inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
     inner.set_halign(Gtk.Align.CENTER)
+    inner.set_hexpand(True)
 
     icon_file = paths.APP_DIR / "icons" / "128" / "emu-center.png"
     if icon_file.is_file():
@@ -56,7 +57,7 @@ def _hero(window) -> Gtk.Widget:
     inner.append(subtitle)
 
     installed = sum(
-        1 for plugin in window.plugins.values() if installer.is_installed(plugin.id)
+        1 for plugin in window.plugins.values() if installer.is_present(plugin)
     )
     if installed:
         count = Gtk.Label(label=T("home.hero_installed", count=installed))

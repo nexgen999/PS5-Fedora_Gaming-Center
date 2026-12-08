@@ -3,6 +3,20 @@
 Toutes les versions notables de **PS5 Fedora - Gaming Center**.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.2.2] - 2026-12-08
+
+### Ajouté
+
+- Détection des Flatpak déjà installés sur le système (Bazaar, terminal) : ils
+  apparaissent maintenant comme installés et peuvent être lancés.
+- Page d'un logiciel en deux colonnes, pour tenir sur un écran sans défilement.
+
+### Modifié
+
+- L'accueil centre l'icône, le nom et la version.
+- La fenêtre s'ouvre plus large pour la mise en page en deux colonnes.
+- RetroArch passe dans Émulateurs → Multi-systèmes.
+
 ## [0.2.1] - 2026-12-08
 
 ### Ajouté

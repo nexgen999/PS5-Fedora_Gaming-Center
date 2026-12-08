@@ -21,7 +21,10 @@ METHOD_LABELS = {
 
 
 def _method_label(plugin) -> str:
-    key = METHOD_LABELS.get(installer.installed_method(plugin.id))
+    method = installer.method_of(plugin)
+    if method == "flatpak" and not installer.read_manifest(plugin.id):
+        return T("installed.flatpak_external")
+    key = METHOD_LABELS.get(method)
     return T(key) if key else "—"
 
 
@@ -29,7 +32,7 @@ def build(window) -> Adw.NavigationPage:
     page = common.preferences_page()
 
     entries = sorted(
-        (plugin for plugin in window.plugins.values() if installer.is_installed(plugin.id)),
+        (plugin for plugin in window.plugins.values() if installer.is_present(plugin)),
         key=lambda plugin: plugin.name.lower(),
     )
     pending = updater.pending_updates(window.plugins, window.catalog)
@@ -64,7 +67,9 @@ def build(window) -> Adw.NavigationPage:
     for plugin in entries:
         update = installer.needs_update(plugin, window.catalog)
         available = window.catalog.version(plugin.id)
-        current = installer.installed_version(plugin.id) or "flatpak"
+        current = installer.installed_version(plugin.id) or (
+            T("format.flatpak") if installer.method_of(plugin) == "flatpak" else ""
+        )
 
         parts = [_method_label(plugin)]
         parts.append(current)

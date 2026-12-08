@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "id": "retroarch",
-  "kind": "frontend",
+  "kind": "emulator",
   "name": "RetroArch",
   "publisher": "Libretro",
-  "description": "Front-end libretro multi-systèmes (cores à part).",
-  "description_en": "Multi-system libretro front-end (cores separate).",
-  "category": "frontend",
+  "description": "Émulateur et front-end libretro multi-systèmes (cores à part).",
+  "description_en": "Multi-system libretro emulator and front-end (cores separate).",
+  "category": "multi",
   "systems": [
     "Multi-systèmes"
   ],
@@ -58,5 +58,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "8671e0fa55e4"
+  "plugin_version": "8f34b474a33f"
 }

@@ -7,26 +7,36 @@ import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 
-from gi.repository import Adw  # noqa: E402
+from gi.repository import Adw, Gtk  # noqa: E402
 
 from .. import installer, launcher  # noqa: E402
 from ..i18n import T  # noqa: E402
 from . import common  # noqa: E402
 
 
+def _column() -> Gtk.Box:
+    column = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
+    column.set_hexpand(True)
+    column.set_valign(Gtk.Align.START)
+    return column
+
+
 def build(window, plugin) -> Adw.NavigationPage:
-    page = common.preferences_page()
-    installed = installer.is_installed(plugin.id)
+    installed = installer.is_present(plugin)
     current = installer.installed_version(plugin.id)
     available = window.catalog.version(plugin.id)
     update = installer.needs_update(plugin, window.catalog)
     manifest = installer.read_manifest(plugin.id) or {}
+    method = installer.method_of(plugin)
+
+    left = _column()
+    right = _column()
 
     header = common.group()
     hero = common.row(plugin.name, _subtitle(plugin), _icon(plugin))
     hero.add_suffix(common.status_label(installed, update))
     header.add(hero)
-    page.add(header)
+    left.append(header)
 
     actions = common.group(T("detail.actions"))
     if plugin.kind != "bios" and plugin.mode not in ("external",):
@@ -36,7 +46,9 @@ def build(window, plugin) -> Adw.NavigationPage:
         actions.add(install_row)
 
     if installed:
-        launch_row = common.row(T("action.launch"), T("detail.launch_sub"), "media-playback-start-symbolic")
+        launch_row = common.row(
+            T("action.launch"), T("detail.launch_sub"), "media-playback-start-symbolic"
+        )
         launch_row.add_suffix(
             common.suffix_button(
                 "media-playback-start-symbolic",
@@ -47,7 +59,9 @@ def build(window, plugin) -> Adw.NavigationPage:
         )
         actions.add(launch_row)
 
-        uninstall_row = common.row(T("action.uninstall"), T("detail.uninstall_sub"), "user-trash-symbolic")
+        uninstall_row = common.row(
+            T("action.uninstall"), T("detail.uninstall_sub"), "user-trash-symbolic"
+        )
         uninstall_row.add_suffix(
             common.suffix_button(
                 "user-trash-symbolic",
@@ -57,7 +71,7 @@ def build(window, plugin) -> Adw.NavigationPage:
             )
         )
         actions.add(uninstall_row)
-    page.add(actions)
+    left.append(actions)
 
     source_group = common.group(T("detail.source"), T("detail.source_hint"))
     source = window.config.get("source", "mirror")
@@ -70,14 +84,14 @@ def build(window, plugin) -> Adw.NavigationPage:
         )
     )
     source_group.add(source_row)
-    page.add(source_group)
+    left.append(source_group)
 
     state_group = common.group(T("detail.state"))
-    state_group.add(common.row(T("detail.version_installed"), current or T("state.not_installed")))
+    state_group.add(
+        common.row(T("detail.version_installed"), current or T("state.not_installed"))
+    )
     if installed:
-        state_group.add(
-            common.row(T("detail.method_used"), _method_label(installer.installed_method(plugin.id)))
-        )
+        state_group.add(common.row(T("detail.method_used"), _method_label(method)))
     state_group.add(
         common.row(
             T("detail.version_available"),
@@ -86,7 +100,7 @@ def build(window, plugin) -> Adw.NavigationPage:
     )
     if manifest.get("installed_at"):
         state_group.add(common.row(T("detail.installed_at"), str(manifest["installed_at"])))
-    page.add(state_group)
+    right.append(state_group)
 
     folders = launcher.available_folders(plugin)
     if folders:
@@ -99,7 +113,7 @@ def build(window, plugin) -> Adw.NavigationPage:
                     lambda key=key: window.open_folder(plugin, key),
                 )
             )
-        page.add(folder_group)
+        left.append(folder_group)
 
     if plugin.bios:
         bios_group = common.group(T("detail.bios"), plugin.bios_notes)
@@ -107,7 +121,7 @@ def build(window, plugin) -> Adw.NavigationPage:
             if not isinstance(item, dict):
                 continue
             bios_group.add(common.row(str(item.get("path") or ""), str(item.get("note") or "")))
-        page.add(bios_group)
+        right.append(bios_group)
 
     technical = common.group(T("detail.technical"))
     technical.add(common.row(T("detail.mode"), plugin.mode))
@@ -129,7 +143,7 @@ def build(window, plugin) -> Adw.NavigationPage:
                     "network-transmit-receive-symbolic",
                 )
             )
-    page.add(technical)
+    right.append(technical)
 
     about = common.group(T("detail.about"))
     if plugin.publisher:
@@ -169,9 +183,19 @@ def build(window, plugin) -> Adw.NavigationPage:
                 callback=lambda: common.open_url(str(notes)),
             )
         )
-    page.add(about)
+    right.append(about)
 
-    return common.page(plugin.name, page, _short_subtitle(plugin))
+    columns = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=18, homogeneous=True)
+    columns.set_margin_top(14)
+    columns.set_margin_bottom(24)
+    columns.set_margin_start(18)
+    columns.set_margin_end(18)
+    columns.append(left)
+    columns.append(right)
+
+    scroller = Gtk.ScrolledWindow(vexpand=True, hexpand=True)
+    scroller.set_child(columns)
+    return common.page(plugin.name, scroller, _short_subtitle(plugin))
 
 
 def _short_subtitle(plugin) -> str:
@@ -206,6 +230,3 @@ def _icon(plugin) -> str:
         "tool": "applications-utilities-symbolic",
         "bios": "drive-harddisk-symbolic",
     }.get(plugin.kind, "application-x-executable-symbolic")
-
-
-

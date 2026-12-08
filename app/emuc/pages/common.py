@@ -273,7 +273,7 @@ def install_choices(plugin) -> list[tuple[str, str, str, str]]:
 def install_menu(window, plugin, *, compact: bool = True) -> Gtk.Widget:
     """Bouton « Télécharger » avec le choix AppImage / miroir / Flatpak."""
     update = installer.needs_update(plugin, window.catalog)
-    installed = installer.is_installed(plugin.id)
+    installed = installer.is_present(plugin)
     tooltip = T("action.update") if (update or installed) else T("action.download")
 
     if compact:
@@ -335,7 +335,7 @@ def source_chip(plugin) -> Gtk.Widget:
 
 def card(window, plugin) -> Gtk.Widget:
     """Carte du store : icône, nom, format, source, état et téléchargement."""
-    installed = installer.is_installed(plugin.id)
+    installed = installer.is_present(plugin)
     update = installer.needs_update(plugin, window.catalog)
     available = window.catalog.version(plugin.id)
     current = installer.installed_version(plugin.id)

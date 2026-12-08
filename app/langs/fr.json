@@ -239,5 +239,6 @@
   "changelog.empty_sub": "Le fichier CHANGELOG.md est introuvable.",
   "changelog.current": "Version actuelle",
   "changelog.released": "Publiée le {date}",
-  "changelog.release": "Version {version}"
+  "changelog.release": "Version {version}",
+  "installed.flatpak_external": "Flatpak (installé hors Gaming Center)"
 }

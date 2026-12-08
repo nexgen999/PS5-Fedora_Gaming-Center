@@ -38,15 +38,17 @@ def _default_window_size() -> tuple[int, int]:
         monitor = display.get_monitors().get_item(0) if display is not None else None
         if monitor is not None:
             area = monitor.get_workarea()
-            width = max(960, min(int(area.width * 0.86), 1600))
+            # Largeur généreuse : les pages de détail passent en deux colonnes.
+            width = min(max(1200, int(area.width * 0.94)), 1800, area.width)
             height = int(width * 9 / 16)
-            if height > int(area.height * 0.9):
-                height = int(area.height * 0.9)
-                width = int(height * 16 / 9)
+            limit = int(area.height * 0.92)
+            if height > limit:
+                height = limit
+                width = min(int(height * 16 / 9), area.width)
             return width, height
     except (AttributeError, TypeError):
         pass
-    return 1280, 720
+    return 1360, 765
 
 
 class MainWindow(Adw.ApplicationWindow):

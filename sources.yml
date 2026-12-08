@@ -708,11 +708,11 @@ apps:
 
   - id: retroarch
     name: RetroArch
-    kind: frontend
-    category: frontend
+    kind: emulator
+    category: multi
     systems: [Multi-systèmes]
-    description: "Front-end libretro multi-systèmes (cores à part)."
-    description_en: "Multi-system libretro front-end (cores separate)."
+    description: "Émulateur et front-end libretro multi-systèmes (cores à part)."
+    description_en: "Multi-system libretro emulator and front-end (cores separate)."
     publisher: Libretro
     homepage: https://www.retroarch.com/
     repo: libretro/RetroArch

@@ -409,10 +409,10 @@
     },
     {
       "id": "retroarch",
-      "kind": "frontend",
-      "path": "plugins/frontends/retroarch.json",
-      "plugin_version": "8671e0fa55e4",
-      "sha256": "0d128cc5acaffb10f334a8cab5dbef503ae9a5aec069a074d93c52bb35d5e0db"
+      "kind": "emulator",
+      "path": "plugins/emulators/retroarch.json",
+      "plugin_version": "8f34b474a33f",
+      "sha256": "c253a6ecc89a17b321d408c12877bcb5b95b0f15812f2968409b09c4d4367746"
     },
     {
       "id": "retrodeck",
