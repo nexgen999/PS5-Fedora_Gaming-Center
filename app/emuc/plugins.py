@@ -1,0 +1,204 @@
+"""Chargement, cache et actualisation des plugins décrivant chaque logiciel."""
+
+from __future__ import annotations
+
+import json
+import os
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from . import i18n, net, paths
+
+KIND_DIRS = {"emulator": "emulators", "frontend": "frontends", "tool": "tools", "bios": "bios"}
+KINDS = tuple(KIND_DIRS)
+
+
+@dataclass(frozen=True)
+class Plugin:
+    data: dict[str, Any]
+    path: Path | None = None
+
+    @property
+    def id(self) -> str:
+        return str(self.data["id"])
+
+    @property
+    def version(self) -> str:
+        return str(self.data.get("plugin_version") or "")
+
+    @property
+    def kind(self) -> str:
+        return str(self.data.get("kind") or "tool")
+
+    @property
+    def name(self) -> str:
+        return str(self.data.get("name") or self.id)
+
+    @property
+    def category(self) -> str:
+        return str(self.data.get("category") or "")
+
+    @property
+    def systems(self) -> list[str]:
+        value = self.data.get("systems")
+        return [str(item) for item in value] if isinstance(value, list) else []
+
+    @property
+    def description(self) -> str:
+        if i18n.LANG == "en":
+            return str(self.data.get("description_en") or self.data.get("description") or "")
+        return str(self.data.get("description") or "")
+
+    @property
+    def install(self) -> dict[str, Any]:
+        value = self.data.get("install")
+        return value if isinstance(value, dict) else {}
+
+    @property
+    def mode(self) -> str:
+        return str(self.install.get("mode") or "appimage")
+
+    @property
+    def binary_name(self) -> str:
+        return str(self.install.get("binary_name") or "")
+
+    @property
+    def dirs(self) -> dict[str, Any]:
+        value = self.data.get("dirs")
+        return value if isinstance(value, dict) else {}
+
+    @property
+    def bios(self) -> dict[str, Any] | None:
+        value = self.data.get("bios")
+        return value if isinstance(value, dict) else None
+
+    @property
+    def bios_notes(self) -> str:
+        block = self.bios or {}
+        key = "notes_en" if i18n.LANG == "en" else "notes_fr"
+        return str(block.get(key) or block.get("notes_fr") or "")
+
+    @property
+    def homepage(self) -> str:
+        return str(self.data.get("homepage") or "")
+
+    @property
+    def license(self) -> str:
+        return str(self.data.get("license") or "")
+
+    @property
+    def publisher(self) -> str:
+        return str(self.data.get("publisher") or "")
+
+    @property
+    def repo(self) -> str:
+        return str(self.data.get("repo") or "")
+
+    def dir_path(self, key: str) -> Path | None:
+        return paths.expand(self.dirs.get(key))
+
+
+def _parse(path: Path) -> Plugin | None:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(data, dict) or not data.get("id"):
+        return None
+    if data.get("kind") not in KINDS:
+        return None
+    return Plugin(data=data, path=path)
+
+
+def load() -> dict[str, Plugin]:
+    """Plugins du dépôt (ou embarqués), écrasés par ceux du cache s'ils sont plus récents."""
+    plugins: dict[str, Plugin] = {}
+    base = paths.baseline_plugins_dir()
+    if base.is_dir():
+        for path in sorted(base.glob("*/*.json")):
+            plugin = _parse(path)
+            if plugin:
+                plugins[plugin.id] = plugin
+
+    if paths.PLUGINS_DIR.is_dir():
+        for path in sorted(paths.PLUGINS_DIR.glob("*.json")):
+            plugin = _parse(path)
+            if not plugin:
+                continue
+            current = plugins.get(plugin.id)
+            if current is None or current.version != plugin.version:
+                plugins[plugin.id] = plugin
+    return plugins
+
+
+def by_kind(plugins: dict[str, Plugin], kind: str) -> list[Plugin]:
+    return sorted(
+        (plugin for plugin in plugins.values() if plugin.kind == kind),
+        key=lambda plugin: (plugin.category, plugin.name.lower()),
+    )
+
+
+def refresh(journal=None) -> int:
+    """Télécharge les plugins dont la version a changé. Retourne le nombre mis à jour."""
+    try:
+        index = net.fetch_json(paths.plugins_index_url())
+    except net.NetError as exc:
+        if journal:
+            journal.emit(f"Index des plugins inaccessible : {exc}", "warning")
+        return 0
+    items = (index or {}).get("plugins")
+    if not isinstance(items, list):
+        if journal:
+            journal.emit("Index des plugins invalide", "warning")
+        return 0
+
+    paths.ensure_dirs()
+    updated = 0
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        plugin_id = str(item.get("id") or "")
+        remote_path = str(item.get("path") or "")
+        remote_version = str(item.get("plugin_version") or "")
+        digest = item.get("sha256")
+        if not plugin_id or not remote_path:
+            continue
+        stored = paths.PLUGINS_DIR / f"{plugin_id}.json"
+        if stored.is_file() and remote_version:
+            try:
+                current = json.loads(stored.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                current = {}
+            if str(current.get("plugin_version") or "") == remote_version:
+                continue
+        url = f"{paths.RAW_BASE}/{net.quote_path(remote_path)}"
+        temporary = stored.with_name(stored.name + ".tmp")
+        try:
+            net.download(url, temporary, sha256=str(digest) if digest else None)
+            os.replace(temporary, stored)
+        except net.NetError as exc:
+            if journal:
+                journal.emit(f"Plugin {plugin_id} non actualisé : {exc}", "warning")
+            continue
+        updated += 1
+
+    if journal:
+        message = (
+            f"{updated} plugin(s) mis à jour" if updated else "Plugins déjà à jour"
+        )
+        journal.emit(message, "done")
+    return updated
+
+
+def hook_path(plugin: Plugin, key: str) -> Path | None:
+    """Chemin d'un hook shell déclaré par le plugin, s'il existe."""
+    hooks = plugin.data.get("hooks")
+    name = hooks.get(key) if isinstance(hooks, dict) else None
+    if not name:
+        return None
+    for base in (paths.PLUGINS_DIR / "hooks", paths.baseline_plugins_dir() / "hooks"):
+        candidate = base / str(name)
+        if candidate.is_file():
+            return candidate
+    return None

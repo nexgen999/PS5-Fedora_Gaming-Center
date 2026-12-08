@@ -1,0 +1,679 @@
+#!/usr/bin/env python3
+"""Emu Center — génération des plugins et synchronisation des assets.
+
+Deux modes :
+
+  --emit-plugins   sources.yml  ->  plugins/<catégorie>/<id>.json + plugins/index.json
+                   (aucun réseau, aucun token)
+
+  (défaut)         le mode ci-dessus, puis pour chaque entrée avec un `repo` :
+                   - interroge la dernière release GitHub ;
+                   - télécharge l'asset Linux correspondant à `asset_pattern` ;
+                   - calcule taille + SHA-256 ;
+                   - le republie dans NOS releases (tag `assets-<id>-<tag>`) ;
+                   - met à jour catalog/index.json.
+
+Exemples :
+  python tools/sync_assets.py --emit-plugins
+  python tools/sync_assets.py --only rpcs3 --dry-run
+  GITHUB_TOKEN=... python tools/sync_assets.py
+
+Le script ne touche que : sources.yml (lecture), plugins/, catalog/ et un
+dossier temporaire. Il ne modifie jamais app/, wiki/ ou web/.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+try:
+    import yaml
+except ModuleNotFoundError:  # pragma: no cover - message utilisible
+    sys.exit("PyYAML manquant : pip install pyyaml")
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCES_FILE = ROOT / "sources.yml"
+PLUGINS_DIR = ROOT / "plugins"
+CATALOG_FILE = ROOT / "catalog" / "index.json"
+
+DEFAULT_REPO = "nexgen999/PS5-Fedora_Emu-Center"
+KIND_DIRS = {
+    "emulator": "emulators",
+    "frontend": "frontends",
+    "tool": "tools",
+    "bios": "bios",
+}
+MODES = {"appimage", "archive", "flatpak", "script", "external"}
+ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+SKIP_SUFFIXES = (
+    ".zsync", ".sha256", ".sha512", ".sha1", ".md5", ".sig", ".asc",
+    ".blockmap", ".txt", ".json", ".yml", ".yaml",
+)
+GITHUB_API = "https://api.github.com"
+USER_AGENT = "emu-center-sync/1.0"
+# Releases « roulantes » : le tag ne change jamais, on versionne avec la date
+# de mise à jour de l'asset.
+ROLLING_TAGS = {"continuous", "latest", "nightly", "dev", "main"}
+
+
+# ---------------------------------------------------------------------------
+# Utilitaires
+# ---------------------------------------------------------------------------
+def now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def log(message: str) -> None:
+    print(message, flush=True)
+
+
+def load_sources() -> tuple[dict, list[dict]]:
+    if not SOURCES_FILE.is_file():
+        sys.exit(f"sources.yml introuvable : {SOURCES_FILE}")
+    with SOURCES_FILE.open(encoding="utf-8") as handle:
+        data = yaml.safe_load(handle) or {}
+    defaults = data.get("defaults") or {}
+    apps = data.get("apps") or []
+    if not isinstance(apps, list):
+        sys.exit("sources.yml : `apps` doit être une liste")
+
+    seen: set[str] = set()
+    for app in apps:
+        if not isinstance(app, dict):
+            sys.exit("sources.yml : chaque entrée de `apps` doit être un objet")
+        for field in ("id", "name", "kind"):
+            if not app.get(field):
+                sys.exit(f"sources.yml : champ `{field}` manquant dans {app}")
+        app_id = str(app["id"])
+        if not ID_RE.match(app_id):
+            sys.exit(f"sources.yml : id invalide « {app_id} » (a-z, 0-9, tirets)")
+        if app_id in seen:
+            sys.exit(f"sources.yml : id en double « {app_id} »")
+        seen.add(app_id)
+        kind = app["kind"]
+        if kind not in KIND_DIRS:
+            sys.exit(f"sources.yml : kind inconnu « {kind} » pour {app_id}")
+        mode = app.get("mode", defaults.get("mode", "appimage"))
+        if mode not in MODES:
+            sys.exit(f"sources.yml : mode inconnu « {mode} » pour {app_id}")
+        if kind != "bios" and not app.get("repo"):
+            sys.exit(f"sources.yml : `repo` obligatoire pour {app_id} (kind: {kind})")
+        if kind == "bios" and app.get("repo"):
+            log(f"⚠ {app_id} : kind=bios, le champ repo est ignoré")
+            app["repo"] = None
+    return defaults, apps
+
+
+def plugin_payload(app: dict, defaults: dict) -> dict:
+    """Construit le plugin JSON déterministe à partir d'une entrée sources.yml."""
+    mode = app.get("mode", defaults.get("mode", "appimage"))
+    extract = app.get("extract")
+    dirs = app.get("dirs") or {}
+    bios = app.get("bios")
+    hooks = app.get("hooks") or {}
+    payload = {
+        "schema": 1,
+        "id": app["id"],
+        "kind": app["kind"],
+        "name": app["name"],
+        "publisher": app.get("publisher"),
+        "description": app.get("description"),
+        "description_en": app.get("description_en"),
+        "category": app.get("category"),
+        "systems": app.get("systems") or [],
+        "homepage": app.get("homepage"),
+        "repo": app.get("repo") or None,
+        "license": app.get("license"),
+        "icon": app.get("icon"),
+        "mirror": bool(app.get("mirror", defaults.get("mirror", True))),
+        "release": {
+            "asset_pattern": app.get("asset_pattern"),
+            "include_prerelease": bool(
+                app.get("include_prerelease", defaults.get("include_prerelease", False))
+            ),
+        },
+        "install": {
+            "mode": mode,
+            "binary_name": app.get("binary_name"),
+            "desktop_entry": bool(
+                app.get("desktop_entry", defaults.get("desktop_entry", True))
+            ),
+            "desktop_categories": app.get("desktop_categories") or "Game;",
+            "launch_args": app.get("launch_args") or [],
+            "extract": extract if isinstance(extract, dict) else None,
+        },
+        "exec": {
+            "flatpak_id": app.get("flatpak_id"),
+            "command": app.get("command"),
+        },
+        "dirs": {
+            "config": dirs.get("config"),
+            "data": dirs.get("data"),
+            "bios": dirs.get("bios"),
+        },
+        "bios": bios if isinstance(bios, dict) else None,
+        "hooks": {
+            "post_install": hooks.get("post_install"),
+            "pre_uninstall": hooks.get("pre_uninstall"),
+            "update": hooks.get("update"),
+        },
+        "requires": {
+            "packages": app.get("packages") or [],
+            "arch": app.get("arch") or ["x86_64"],
+        },
+    }
+    canonical = json.dumps(
+        payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")
+    )
+    payload["plugin_version"] = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:12]
+    return payload
+
+
+def plugin_path(app_id: str, kind: str) -> Path:
+    return PLUGINS_DIR / KIND_DIRS[kind] / f"{app_id}.json"
+
+
+def emit_plugins(defaults: dict, apps: list[dict], dry_run: bool = False) -> list[dict]:
+    """Écrit les plugins et plugins/index.json. Retourne l'index."""
+    entries: list[dict] = []
+    for app in apps:
+        payload = plugin_payload(app, defaults)
+        path = plugin_path(app["id"], app["kind"])
+        text = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
+        relative = path.relative_to(ROOT).as_posix()
+        if dry_run:
+            log(f"  [dry-run] écrirait {relative} (plugin {payload['plugin_version']})")
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+        entries.append(
+            {
+                "id": app["id"],
+                "kind": app["kind"],
+                "path": relative,
+                "plugin_version": payload["plugin_version"],
+                "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+            }
+        )
+
+    # Supprime les plugins générés qui ne sont plus dans sources.yml.
+    keep = {entry["path"] for entry in entries}
+    if not dry_run:
+        for kind_dir in KIND_DIRS.values():
+            directory = PLUGINS_DIR / kind_dir
+            if not directory.is_dir():
+                continue
+            for stale in directory.glob("*.json"):
+                if stale.relative_to(ROOT).as_posix() not in keep:
+                    log(f"  supprime {stale.relative_to(ROOT)} (retiré de sources.yml)")
+                    stale.unlink()
+
+    entries.sort(key=lambda entry: entry["id"])
+    # Volontairement sans horodatage : l'index doit être déterministe pour que
+    # la CI puisse vérifier que plugins/ correspond bien à sources.yml.
+    index = {
+        "schema": 1,
+        "plugins": entries,
+    }
+    if dry_run:
+        log(f"  [dry-run] écrirait plugins/index.json ({len(entries)} plugins)")
+    else:
+        PLUGINS_DIR.mkdir(parents=True, exist_ok=True)
+        (PLUGINS_DIR / "index.json").write_text(
+            json.dumps(index, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+    log(f"✔ {len(entries)} plugins générés")
+    return entries
+
+
+def load_catalog() -> dict:
+    if CATALOG_FILE.is_file():
+        try:
+            data = json.loads(CATALOG_FILE.read_text(encoding="utf-8"))
+            if isinstance(data, dict) and isinstance(data.get("entries"), dict):
+                return data
+        except json.JSONDecodeError:
+            log("⚠ catalog/index.json illisible, réinitialisation")
+    return {"schema": 1, "generated_at": None, "repo": DEFAULT_REPO, "entries": {}}
+
+
+def save_catalog(catalog: dict) -> None:
+    CATALOG_FILE.parent.mkdir(parents=True, exist_ok=True)
+    catalog["generated_at"] = now()
+    catalog.setdefault("repo", DEFAULT_REPO)
+    CATALOG_FILE.write_text(
+        json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+
+
+# ---------------------------------------------------------------------------
+# GitHub
+# ---------------------------------------------------------------------------
+def api_get(url: str, token: str | None) -> tuple[object, dict]:
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    request = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(request, timeout=60) as response:
+        return json.load(response), dict(response.headers)
+
+
+def fetch_release(repo: str, include_prerelease: bool, token: str | None) -> dict:
+    if include_prerelease:
+        releases, _ = api_get(
+            f"{GITHUB_API}/repos/{repo}/releases?per_page=20", token
+        )
+        if not isinstance(releases, list) or not releases:
+            raise RuntimeError(f"{repo} : aucune release publiée")
+        for release in releases:
+            if not release.get("draft") and release.get("assets"):
+                return release
+        return releases[0]
+    release, _ = api_get(f"{GITHUB_API}/repos/{repo}/releases/latest", token)
+    if not isinstance(release, dict):
+        raise RuntimeError(f"{repo} : réponse inattendue de l'API GitHub")
+    return release
+
+
+def score_asset(name: str) -> int:
+    lowered = name.lower()
+    score = 0
+    if any(token in lowered for token in ("x86_64", "x86-64", "x64", "amd64")):
+        score += 20
+    if "linux" in lowered:
+        score += 8
+    if "appimage" in lowered:
+        score += 10
+    if any(token in lowered for token in ("aarch64", "arm64", "armv7", "armhf")):
+        score -= 40
+    if any(token in lowered for token in ("windows", "win64", "macos", "darwin", "osx")):
+        score -= 60
+    if any(token in lowered for token in ("dbg", "debug")):
+        score -= 50
+    if any(token in lowered for token in ("source", "src", "symbols")):
+        score -= 15
+    return score
+
+
+def pick_asset(release: dict, pattern: str | None) -> dict | None:
+    candidates = [
+        asset
+        for asset in release.get("assets", [])
+        if asset.get("name")
+        and not asset["name"].lower().endswith(SKIP_SUFFIXES)
+    ]
+    if pattern:
+        try:
+            regex = re.compile(pattern)
+        except re.error as error:
+            raise RuntimeError(f"asset_pattern invalide « {pattern} » : {error}") from error
+        candidates = [asset for asset in candidates if regex.search(asset["name"])]
+    if not candidates:
+        return None
+    return max(candidates, key=lambda asset: score_asset(asset["name"]))
+
+
+def download_asset(url: str, destination: Path, token: str | None) -> tuple[int, str]:
+    """Télécharge et renvoie (taille, sha256) en un seul passage."""
+    headers = {"User-Agent": USER_AGENT, "Accept": "application/octet-stream"}
+    if token and url.startswith(GITHUB_API):
+        headers["Authorization"] = f"Bearer {token}"
+    request = urllib.request.Request(url, headers=headers)
+    digest = hashlib.sha256()
+    size = 0
+    with urllib.request.urlopen(request, timeout=300) as response, destination.open(
+        "wb"
+    ) as handle:
+        while True:
+            chunk = response.read(1024 * 1024)
+            if not chunk:
+                break
+            digest.update(chunk)
+            handle.write(chunk)
+            size += len(chunk)
+    return size, digest.hexdigest()
+
+
+def gh_available() -> bool:
+    return shutil.which("gh") is not None
+
+
+def gh(*args: str, token: str | None) -> subprocess.CompletedProcess:
+    environment = dict(os.environ)
+    if token:
+        environment["GH_TOKEN"] = token
+        environment["GITHUB_TOKEN"] = token
+    return subprocess.run(
+        ["gh", *args], capture_output=True, text=True, env=environment, timeout=600
+    )
+
+
+def publish_mirror(
+    mirror_repo: str,
+    app_id: str,
+    tag: str,
+    source_repo: str,
+    file_path: Path,
+    token: str | None,
+) -> str:
+    """Publie l'asset dans une release de notre dépôt. Retourne le tag du miroir."""
+    mirror_tag = f"assets-{app_id}-{tag}"
+    title = f"{app_id} {tag} — miroir"
+    notes = f"Miroir de https://github.com/{source_repo}/releases/tag/{tag}"
+
+    if not gh_available():
+        return rest_publish_mirror(
+            mirror_repo, mirror_tag, title, notes, file_path, token
+        )
+
+    view = gh("release", "view", mirror_tag, "--repo", mirror_repo, token=token)
+    if view.returncode != 0:
+        created = gh(
+            "release", "create", mirror_tag,
+            "--repo", mirror_repo,
+            "--title", title,
+            "--notes", notes,
+            token=token,
+        )
+        if created.returncode != 0:
+            raise RuntimeError(created.stderr.strip() or "gh release create a échoué")
+    uploaded = gh(
+        "release", "upload", mirror_tag, str(file_path),
+        "--repo", mirror_repo,
+        "--clobber",
+        token=token,
+    )
+    if uploaded.returncode != 0:
+        raise RuntimeError(uploaded.stderr.strip() or "gh release upload a échoué")
+    return mirror_tag
+
+
+def rest_publish_mirror(
+    mirror_repo: str,
+    mirror_tag: str,
+    title: str,
+    notes: str,
+    file_path: Path,
+    token: str | None,
+) -> str:
+    if not token:
+        raise RuntimeError("ni gh ni GITHUB_TOKEN : impossible de publier le miroir")
+
+    release: dict | None = None
+    try:
+        data, _ = api_get(f"{GITHUB_API}/repos/{mirror_repo}/releases/tags/{mirror_tag}", token)
+        if isinstance(data, dict):
+            release = data
+    except urllib.error.HTTPError as error:
+        if error.code != 404:
+            raise
+
+    if release is None:
+        body = json.dumps(
+            {"tag_name": mirror_tag, "name": title, "body": notes}
+        ).encode("utf-8")
+        request = urllib.request.Request(
+            f"{GITHUB_API}/repos/{mirror_repo}/releases",
+            data=body,
+            method="POST",
+            headers={
+                "User-Agent": USER_AGENT,
+                "Authorization": f"Bearer {token}",
+                "Accept": "application/vnd.github+json",
+                "Content-Type": "application/json",
+            },
+        )
+        with urllib.request.urlopen(request, timeout=60) as response:
+            release = json.load(response)
+    if not isinstance(release, dict) or "id" not in release:
+        raise RuntimeError("réponse GitHub invalide à la création de la release")
+
+    payload = file_path.read_bytes()
+    upload_url = (
+        f"https://uploads.github.com/repos/{mirror_repo}/releases/"
+        f"{release['id']}/assets?name={urllib.parse.quote(file_path.name)}"
+    )
+    request = urllib.request.Request(
+        upload_url,
+        data=payload,
+        method="POST",
+        headers={
+            "User-Agent": USER_AGENT,
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/octet-stream",
+            "Content-Length": str(len(payload)),
+        },
+    )
+    with urllib.request.urlopen(request, timeout=600) as response:
+        json.load(response)
+    return mirror_tag
+
+
+# ---------------------------------------------------------------------------
+# Synchronisation
+# ---------------------------------------------------------------------------
+def mirror_url_for(mirror_repo: str, app_id: str, tag: str, filename: str) -> str:
+    return (
+        f"https://github.com/{mirror_repo}/releases/download/"
+        f"assets-{app_id}-{tag}/{urllib.parse.quote(filename)}"
+    )
+
+
+def sync_app(
+    app: dict,
+    defaults: dict,
+    catalog: dict,
+    options: argparse.Namespace,
+) -> tuple[str, str]:
+    """Traite une application. Retourne (statut, message)."""
+    app_id = app["id"]
+    repo = app.get("repo")
+    if not repo:
+        return "skip", "aucun dépôt (BIOS / externe)"
+
+    existing = catalog["entries"].get(app_id)
+    include_prerelease = bool(
+        app.get("include_prerelease", defaults.get("include_prerelease", False))
+    )
+    try:
+        release = fetch_release(repo, include_prerelease, options.token)
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return "warn", "aucune release GitHub publiée pour ce dépôt"
+        return "error", f"API GitHub : {error}"
+    except Exception as error:  # noqa: BLE001 - on isole chaque application
+        return "error", f"API GitHub : {error}"
+
+    tag = str(release.get("tag_name") or "").strip()
+    if not tag:
+        return "error", "release sans tag"
+
+    asset = pick_asset(release, app.get("asset_pattern"))
+    if asset is None:
+        return "warn", (
+            f"aucun asset ne correspond à « {app.get('asset_pattern')} » ({tag}) "
+            "— l'entrée reste dans la liste"
+        )
+
+    # Version affichée / comparée : le tag, sauf pour les releases roulantes.
+    version = tag
+    if tag.lower() in ROLLING_TAGS or tag.startswith("build-"):
+        stamp = str(asset.get("updated_at") or release.get("published_at") or "")[:10]
+        if stamp:
+            version = f"{tag}-{stamp}"
+
+    if (
+        existing
+        and existing.get("version") == version
+        and existing.get("assets")
+        and not options.force
+    ):
+        return "skip", f"déjà à jour ({version})"
+
+    declared_size = int(asset.get("size") or 0)
+    if declared_size > options.max_size:
+        return "warn", (
+            f"asset trop volumineux ({declared_size} octets > {options.max_size}), "
+            "non mirroré"
+        )
+
+    if options.dry_run:
+        return "dry", f"{tag} → {asset['name']} ({declared_size} octets)"
+
+    with tempfile.TemporaryDirectory(prefix=f"emu-center-{app_id}-") as temporary:
+        destination = Path(temporary) / asset["name"]
+        try:
+            size, digest = download_asset(
+                asset["browser_download_url"], destination, options.token
+            )
+        except Exception as error:  # noqa: BLE001
+            return "error", f"téléchargement : {error}"
+
+        mirror_ok = False
+        mirror_tag = None
+        mirror_url = None
+        mirror_error = None
+
+        if app.get("mirror", defaults.get("mirror", True)):
+            try:
+                mirror_tag = publish_mirror(
+                    options.repo, app_id, tag, repo, destination, options.token
+                )
+                mirror_ok = True
+                mirror_url = mirror_url_for(options.repo, app_id, tag, asset["name"])
+            except Exception as error:  # noqa: BLE001
+                mirror_error = str(error)
+
+    platform = defaults.get("platform", "linux-x86_64")
+    catalog["entries"][app_id] = {
+        "version": version,
+        "tag": tag,
+        "published_at": release.get("published_at"),
+        "notes_url": release.get("html_url"),
+        "mirror_tag": mirror_tag,
+        "assets": [
+            {
+                "platform": platform,
+                "file": asset["name"],
+                "size": size,
+                "sha256": digest,
+                "mirror_url": mirror_url,
+                "upstream_url": asset["browser_download_url"],
+                "mirrored_at": now() if mirror_ok else None,
+                "mirror_ok": mirror_ok,
+            }
+        ],
+    }
+    save_catalog(catalog)
+
+    if mirror_error:
+        return "error", f"{tag} : miroir impossible ({mirror_error}) — upstream seul"
+    if mirror_ok:
+        return "ok", f"{tag} → {asset['name']} ({size} octets) mirroré"
+    return "ok", f"{tag} → {asset['name']} ({size} octets), miroir désactivé"
+
+
+def write_summary(results: list[tuple[str, str, str]]) -> None:
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not summary_path:
+        return
+    counts = {"ok": 0, "skip": 0, "dry": 0, "warn": 0, "error": 0}
+    for status, _app_id, _message in results:
+        counts[status] = counts.get(status, 0) + 1
+    lines = [
+        "## Sync assets Emu Center",
+        "",
+        f"- ✅ mis à jour : **{counts['ok']}**",
+        f"- ⏭ ignorés : **{counts['skip']}**",
+        f"- 👀 dry-run : **{counts['dry']}**",
+        f"- ⚠ sans asset : **{counts['warn']}**",
+        f"- ❌ erreurs : **{counts['error']}**",
+        "",
+    ]
+    for status, app_id, message in results:
+        icon = {"ok": "✅", "skip": "⏭", "dry": "👀", "warn": "⚠", "error": "❌"}.get(
+            status, "•"
+        )
+        lines.append(f"- {icon} `{app_id}` — {message}")
+    with open(summary_path, "a", encoding="utf-8") as handle:
+        handle.write("\n".join(lines) + "\n")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--emit-plugins", action="store_true",
+                        help="génère seulement les plugins (aucun réseau)")
+    parser.add_argument("--only", action="append", default=[], metavar="ID",
+                        help="limite la synchro à un ou plusieurs ids")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="n'écrit rien et ne publie rien")
+    parser.add_argument("--force", action="store_true",
+                        help="retraite même si la version est déjà connue")
+    parser.add_argument("--max-size", type=int, default=2 * 1024 * 1024 * 1024,
+                        help="taille maximale d'un asset mirroré (octets)")
+    parser.add_argument("--token", default=os.environ.get("GITHUB_TOKEN") or None)
+    parser.add_argument("--repo", default=DEFAULT_REPO,
+                        help="dépôt qui héberge les miroirs")
+    options = parser.parse_args()
+
+    defaults, all_apps = load_sources()
+    log(f"→ {len(all_apps)} entrées dans sources.yml")
+
+    apps = all_apps
+    if options.only:
+        unknown = set(options.only) - {app["id"] for app in all_apps}
+        if unknown:
+            log(f"⚠ ids inconnus : {', '.join(sorted(unknown))}")
+        apps = [app for app in all_apps if app["id"] in options.only]
+
+    # L'index des plugins doit toujours refléter sources.yml en entier,
+    # même avec --only : on génère donc toutes les entrées.
+    emit_plugins(defaults, all_apps, dry_run=options.dry_run)
+
+    if options.emit_plugins:
+        return 0
+
+    catalog = load_catalog()
+    results: list[tuple[str, str, str]] = []
+    for app in apps:
+        status, message = sync_app(app, defaults, catalog, options)
+        icon = {"ok": "✅", "skip": "⏭", "dry": "👀", "warn": "⚠", "error": "❌"}[
+            status
+        ]
+        log(f"{icon} {app['id']} — {message}")
+        results.append((status, app["id"], message))
+
+    if not options.dry_run:
+        save_catalog(catalog)
+
+    errors = sum(1 for status, _i, _m in results if status == "error")
+    warnings = sum(1 for status, _i, _m in results if status == "warn")
+    write_summary(results)
+    log(
+        f"— terminé : {len(results)} traités, {warnings} sans asset, "
+        f"{errors} erreur(s) —"
+    )
+    # Succès partiel volontaire : un dépôt cassé ne doit pas bloquer les autres.
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

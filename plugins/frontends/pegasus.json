@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "pegasus",
+  "kind": "frontend",
+  "name": "Pegasus",
+  "publisher": "Mátyás Mustoha",
+  "description": "Front-end personnalisable basé sur Qt.",
+  "description_en": "Customisable Qt-based front-end.",
+  "category": "frontend",
+  "systems": [
+    "Multi-systèmes"
+  ],
+  "homepage": "https://pegasus-frontend.org/",
+  "repo": "mmatyas/pegasus-frontend",
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "release": {
+    "asset_pattern": "linux.*x86_64.*(\\.AppImage|\\.zip)$",
+    "include_prerelease": true
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "pegasus-fe.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/pegasus-frontend",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "67abe7d44383"
+}

@@ -1,0 +1,648 @@
+# =============================================================================
+#  Emu Center — liste des dépôts suivis
+# =============================================================================
+#  C'EST LE SEUL FICHIER À ÉDITER pour ajouter un émulateur, un front-end,
+#  un utilitaire ou un pack de BIOS.
+#
+#  1. Ajoutez une entrée dans `apps:` (copiez-en une et adaptez-la).
+#  2. Commit + push sur `main`.
+#  3. Le workflow « Sync assets » génère plugins/<catégorie>/<id>.json,
+#     télécharge le dernier asset Linux, le republie dans nos releases
+#     (miroir) et met à jour catalog/index.json.
+#
+#  Champs obligatoires : id, name, kind, et repo (sauf kind: bios).
+#  `id` est unique, en minuscules, chiffres et tirets. Il sert de nom de
+#  dossier d'installation et de nom de fichier plugin : ne le changez pas.
+#
+#  kind :
+#    emulator  → page « Émulateurs »
+#    frontend  → page « Front-ends »
+#    tool      → page « Utilitaires »
+#    bios      → page « BIOS » (fichiers fournis par l'utilisateur, aucun
+#                téléchargement : ne mettez JAMAIS d'URL de BIOS)
+#
+#  mode :
+#    appimage  → l'asset est une AppImage, installée telle quelle
+#    archive   → l'asset est un .tar.gz / .zip à extraire
+#    flatpak   → installation via Flatpak (exec.flatpak_id)
+#    script    → hook d'installation (hooks.post_install)
+#    external  → rien à installer (BIOS, logiciel déjà présent)
+#
+#  mirror :
+#    true  → l'asset est recopié dans NOS releases (secours si l'upstream
+#            supprime ses binaires). Laisser true par défaut.
+#    false → installation uniquement depuis le dépôt original (licence,
+#            redistribution interdite, ou fichier trop volumineux).
+#
+#  asset_pattern : expression régulière appliquée aux noms d'assets de la
+#  release GitHub (ex. '\.AppImage$', 'linux.*\.tar\.gz$', '\.zip$').
+#
+#  dirs : chemins des dossiers de l'application (config, data, bios).
+#  `bios` : ce que l'utilisateur doit fournir lui-même (nom de fichier,
+#  empreinte SHA-256 si connue, note). Aucun de ces fichiers n'est hébergé.
+# =============================================================================
+
+version: 1
+
+defaults:
+  platform: linux-x86_64
+  mirror: true
+  include_prerelease: false
+  mode: appimage
+  desktop_entry: true
+
+apps:
+  # ---------------------------------------------------------------------------
+  # ÉMULATEURS
+  # ---------------------------------------------------------------------------
+  - id: rpcs3
+    name: RPCS3
+    kind: emulator
+    category: playstation
+    systems: [PS3]
+    description: "Émulateur open source de PlayStation 3."
+    description_en: "Open-source PlayStation 3 emulator."
+    publisher: RPCS3 Team
+    homepage: https://rpcs3.net/
+    # Les releases de RPCS3/rpcs3 ne contiennent pas de binaire : les builds
+    # Linux vivent dans le dépôt rpcs3-binaries-linux (tag build-<sha>).
+    repo: RPCS3/rpcs3-binaries-linux
+    license: GPL-2.0
+    asset_pattern: '_linux64\.AppImage$'
+    mode: appimage
+    binary_name: rpcs3.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    dirs:
+      config: "~/.config/rpcs3"
+      data: null
+      bios: "~/.config/rpcs3/dev_hdd0"
+    bios:
+      required: true
+      files:
+        - path: "dev_flash/sys/external/*"
+          sha256: null
+          note: "Firmware PS3 officiel (fichier PUP), fourni par l'utilisateur."
+      notes_fr: "RPCS3 a besoin du firmware officiel PS3. Installez-le depuis le menu de RPCS3 avec votre propre fichier PUP."
+      notes_en: "RPCS3 needs the official PS3 firmware. Install it from the RPCS3 menu using your own PUP file."
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: pcsx2
+    name: PCSX2
+    kind: emulator
+    category: playstation
+    systems: [PS2]
+    description: "Émulateur PlayStation 2."
+    description_en: "PlayStation 2 emulator."
+    publisher: PCSX2 Team
+    homepage: https://pcsx2.net/
+    repo: PCSX2/pcsx2
+    license: GPL-3.0
+    asset_pattern: '\.AppImage$'
+    mode: appimage
+    binary_name: pcsx2.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    dirs:
+      config: "~/.config/PCSX2"
+      data: null
+      bios: "~/.config/PCSX2/bios"
+    bios:
+      required: true
+      files:
+        - path: "scph10000.bin"
+          sha256: null
+          note: "BIOS PS2 (dumb de votre console)."
+        - path: "scph39001.bin"
+          sha256: null
+          note: "BIOS PS2 américain, si votre console est NTSC-U."
+      notes_fr: "Le BIOS PS2 doit être extrait de votre propre console. PCSX2 le détecte dans son dossier bios."
+      notes_en: "The PS2 BIOS must be dumped from your own console. PCSX2 detects it in its bios folder."
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: duckstation
+    name: DuckStation
+    kind: emulator
+    category: playstation
+    systems: [PS1]
+    description: "Émulateur PlayStation 1 moderne et précis."
+    description_en: "Modern, accurate PlayStation 1 emulator."
+    publisher: Stenzek
+    homepage: https://www.duckstation.org/
+    repo: stenzek/duckstation
+    license: CC-BY-NC-ND-4.0
+    asset_pattern: 'DuckStation-x64\.AppImage$'
+    mode: appimage
+    binary_name: DuckStation.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    dirs:
+      config: "~/.config/duckstation"
+      data: null
+      bios: "~/.config/duckstation/bios"
+    bios:
+      required: true
+      files:
+        - path: "scph5501.bin"
+          sha256: null
+          note: "BIOS PS1 NTSC-U."
+        - path: "scph5502.bin"
+          sha256: null
+          note: "BIOS PS1 PAL."
+      notes_fr: "Placez votre BIOS PS1 dans le dossier bios de DuckStation."
+      notes_en: "Place your PS1 BIOS in DuckStation's bios folder."
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: ppsspp
+    name: PPSSPP
+    kind: emulator
+    category: playstation
+    systems: [PSP]
+    description: "Émulateur PlayStation Portable."
+    description_en: "PlayStation Portable emulator."
+    publisher: PPSSPP Team
+    homepage: https://www.ppsspp.org/
+    repo: hrydgard/ppsspp
+    license: GPL-2.0
+    asset_pattern: '\.AppImage$'
+    mode: appimage
+    binary_name: PPSSPP.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    dirs:
+      config: "~/.config/ppsspp"
+      data: null
+      bios: null
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: dolphin
+    name: Dolphin
+    kind: emulator
+    category: nintendo
+    systems: [GameCube, Wii]
+    description: "Émulateur GameCube et Wii."
+    description_en: "GameCube and Wii emulator."
+    publisher: Dolphin Team
+    homepage: https://dolphin-emu.org/
+    repo: dolphin-emu/dolphin
+    license: GPL-2.0
+    # Dolphin ne publie pas de release GitHub avec binaire Linux (builds sur
+    # dolphin-emu.org). L'entrée reste prête : le workflow signalera l'absence
+    # d'asset tant qu'une source GitHub n'existera pas.
+    asset_pattern: '\.AppImage$'
+    mode: appimage
+    binary_name: dolphin-emu.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    dirs:
+      config: "~/.config/dolphin-emu"
+      data: null
+      bios: null
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: cemu
+    name: Cemu
+    kind: emulator
+    category: nintendo
+    systems: [Wii U]
+    description: "Émulateur Wii U."
+    description_en: "Wii U emulator."
+    publisher: Cemu Team
+    homepage: https://cemu.info/
+    repo: cemu-project/Cemu
+    license: MPL-2.0
+    asset_pattern: '\.AppImage$'
+    mode: appimage
+    binary_name: Cemu.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    dirs:
+      config: "~/.config/Cemu"
+      data: null
+      bios: null
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: xemu
+    name: xemu
+    kind: emulator
+    category: xbox
+    systems: [Xbox]
+    description: "Émulateur Xbox original."
+    description_en: "Original Xbox emulator."
+    publisher: xemu Project
+    homepage: https://xemu.app/
+    repo: xemu-project/xemu
+    license: GPL-2.0
+    asset_pattern: '\.AppImage$'
+    mode: appimage
+    binary_name: xemu.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    dirs:
+      config: "~/.config/xemu"
+      data: null
+      bios: "~/.local/share/xemu/xemu"
+    bios:
+      required: true
+      files:
+        - path: "mcpx_1.0.bin"
+          sha256: null
+          note: "MCPX boot ROM, extrait de votre console."
+        - path: "Complex_4627v1.03.bin"
+          sha256: null
+          note: "BIOS Xbox."
+      notes_fr: "xemu exige le MCPX et le BIOS de votre propre Xbox."
+      notes_en: "xemu requires the MCPX and BIOS dumped from your own Xbox."
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: flycast
+    name: Flycast
+    kind: emulator
+    category: sega
+    systems: [Dreamcast, NAOMI]
+    description: "Émulateur Dreamcast, NAOMI et Atomiswave."
+    description_en: "Dreamcast, NAOMI and Atomiswave emulator."
+    publisher: Flyinghead
+    homepage: https://github.com/flyinghead/flycast
+    repo: flyinghead/flycast
+    license: GPL-2.0
+    asset_pattern: '\.AppImage$'
+    mode: appimage
+    binary_name: flycast.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    dirs:
+      config: "~/.config/flycast"
+      data: null
+      bios: "~/.local/share/flycast"
+    bios:
+      required: true
+      files:
+        - path: "dc_boot.bin"
+          sha256: null
+          note: "BIOS Dreamcast."
+        - path: "dc_flash.bin"
+          sha256: null
+          note: "Flash Dreamcast."
+      notes_fr: "Extrayez le BIOS de votre Dreamcast ; placez-le dans le dossier data de Flycast."
+      notes_en: "Dump the BIOS from your Dreamcast; place it in Flycast's data folder."
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: melonds
+    name: melonDS
+    kind: emulator
+    category: nintendo
+    systems: [Nintendo DS]
+    description: "Émulateur Nintendo DS."
+    description_en: "Nintendo DS emulator."
+    publisher: melonDS Team
+    homepage: https://melonds.kuribo64.net/
+    repo: melonDS-emu/melonDS
+    license: GPL-3.0
+    # melonDS publie l'AppImage dans une archive zip.
+    asset_pattern: 'appimage-x86_64\.zip$'
+    mode: archive
+    binary_name: melonDS.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    dirs:
+      config: "~/.config/melonDS"
+      data: null
+      bios: null
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: mame
+    name: MAME
+    kind: emulator
+    category: arcade
+    systems: [Arcade]
+    description: "Émulateur d'arcade de référence (multi-systèmes)."
+    description_en: "Reference multi-system arcade emulator."
+    publisher: MAME Team
+    homepage: https://www.mamedev.org/
+    repo: mamedev/mame
+    license: GPL-2.0
+    # mameXXXXlx.zip = binaire Linux x86_64.
+    asset_pattern: 'lx\.zip$'
+    mode: archive
+    binary_name: mame
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    dirs:
+      config: "~/.mame"
+      data: null
+      bios: "~/.mame/roms"
+    bios:
+      required: false
+      files: []
+      notes_fr: "Les ROMs d'arcade et les BIOS Neo-Geo/CPS doivent être fournis par l'utilisateur."
+      notes_en: "Arcade ROMs and Neo-Geo/CPS BIOS must be user-provided."
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: vita3k
+    name: Vita3K
+    kind: emulator
+    category: playstation
+    systems: [PS Vita]
+    description: "Émulateur PlayStation Vita."
+    description_en: "PlayStation Vita emulator."
+    publisher: Vita3K Team
+    homepage: https://vita3k.org/
+    repo: Vita3K/Vita3K
+    license: GPL-2.0
+    asset_pattern: '\.AppImage$'
+    mode: appimage
+    binary_name: Vita3K.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    dirs:
+      config: "~/.config/Vita3K"
+      data: null
+      bios: "~/.local/share/Vita3K"
+    bios:
+      required: true
+      files:
+        - path: "ux0/…"
+          sha256: null
+          note: "Firmware PS Vita (PUP) fourni par l'utilisateur."
+      notes_fr: "Vita3K installe le firmware PS Vita depuis votre propre fichier PUP."
+      notes_en: "Vita3K installs the PS Vita firmware from your own PUP file."
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: azahar
+    name: Azahar
+    kind: emulator
+    category: nintendo
+    systems: [Nintendo 3DS]
+    description: "Émulateur Nintendo 3DS (successeur de Citra)."
+    description_en: "Nintendo 3DS emulator (Citra successor)."
+    publisher: Azahar Team
+    homepage: https://azahar-emu.org/
+    repo: azahar-emu/azahar
+    license: GPL-2.0
+    asset_pattern: '\.AppImage$'
+    mode: appimage
+    binary_name: azahar.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    dirs:
+      config: "~/.config/azahar"
+      data: null
+      bios: "~/.local/share/azahar/sysdata"
+    bios:
+      required: true
+      files:
+        - path: "sysdata/…"
+          sha256: null
+          note: "Fichiers système 3DS extraits de votre console."
+      notes_fr: "Azahar a besoin des fichiers système de votre 3DS (fournis par l'utilisateur)."
+      notes_en: "Azahar needs system files dumped from your own 3DS (user-provided)."
+    hooks: {post_install: null, pre_uninstall: null}
+
+  # ---------------------------------------------------------------------------
+  # FRONT-ENDS
+  # ---------------------------------------------------------------------------
+  - id: es-de
+    name: EmulationStation Desktop Edition
+    kind: frontend
+    category: frontend
+    systems: [Multi-systèmes]
+    description: "Front-end graphique pour toute votre bibliothèque de jeux."
+    description_en: "Graphical front-end for your whole game library."
+    publisher: ES-DE Team
+    homepage: https://es-de.org/
+    # ES-DE ne publie pas ses binaires sur GitHub (téléchargement sur es-de.org).
+    # L'entrée reste prête pour le jour où une release GitHub existera.
+    repo: RetroPie/EmulationStation-DE
+    license: MIT
+    asset_pattern: '\.AppImage$'
+    mode: appimage
+    binary_name: ES-DE.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    dirs:
+      config: "~/.emulationstation"
+      data: null
+      bios: null
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: pegasus
+    name: Pegasus
+    kind: frontend
+    category: frontend
+    systems: [Multi-systèmes]
+    description: "Front-end personnalisable basé sur Qt."
+    description_en: "Customisable Qt-based front-end."
+    publisher: Mátyás Mustoha
+    homepage: https://pegasus-frontend.org/
+    repo: mmatyas/pegasus-frontend
+    license: GPL-3.0
+    # Les releases Pegasus ne contiennent pas de binaire Linux pour l'instant.
+    asset_pattern: 'linux.*x86_64.*(\.AppImage|\.zip)$'
+    include_prerelease: true
+    mode: appimage
+    binary_name: pegasus-fe.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    dirs:
+      config: "~/.config/pegasus-frontend"
+      data: null
+      bios: null
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: retroarch
+    name: RetroArch
+    kind: frontend
+    category: frontend
+    systems: [Multi-systèmes]
+    description: "Front-end libretro multi-systèmes (cores à part)."
+    description_en: "Multi-system libretro front-end (cores separate)."
+    publisher: Libretro
+    homepage: https://www.retroarch.com/
+    repo: libretro/RetroArch
+    license: GPL-3.0
+    # RetroArch ne publie que les sources sur GitHub ; les AppImage sont sur
+    # buildbot.libretro.com. Pas de miroir pour cette entrée.
+    asset_pattern: '\.AppImage$'
+    mode: appimage
+    binary_name: RetroArch.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: false
+    dirs:
+      config: "~/.config/retroarch"
+      data: null
+      bios: "~/.config/retroarch/system"
+    bios:
+      required: false
+      files: []
+      notes_fr: "Certains cores ont besoin de BIOS (fournis par l'utilisateur) dans le dossier system."
+      notes_en: "Some cores need BIOS files (user-provided) in the system folder."
+    hooks: {post_install: null, pre_uninstall: null}
+
+  # ---------------------------------------------------------------------------
+  # UTILITAIRES
+  # ---------------------------------------------------------------------------
+  - id: steam-rom-manager
+    name: Steam ROM Manager
+    kind: tool
+    category: outil
+    systems: []
+    description: "Ajoute vos jeux émulés comme raccourcis Steam."
+    description_en: "Adds your emulated games as Steam shortcuts."
+    publisher: SteamGridDB
+    homepage: https://github.com/SteamGridDB/steam-rom-manager
+    repo: SteamGridDB/steam-rom-manager
+    license: GPL-3.0
+    asset_pattern: '\.AppImage$'
+    mode: appimage
+    binary_name: steam-rom-manager.AppImage
+    desktop_categories: "Game;Utility;"
+    mirror: true
+    dirs:
+      config: "~/.config/steam-rom-manager"
+      data: null
+      bios: null
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: ludusavi
+    name: Ludusavi
+    kind: tool
+    category: outil
+    systems: []
+    description: "Sauvegarde et restauration des sauvegardes de jeux."
+    description_en: "Game save backup and restore."
+    publisher: mtkennerly
+    homepage: https://github.com/mtkennerly/ludusavi
+    repo: mtkennerly/ludusavi
+    license: MIT
+    asset_pattern: 'linux.*\.tar\.gz$'
+    mode: archive
+    binary_name: ludusavi
+    desktop_categories: "Utility;"
+    mirror: true
+    dirs:
+      config: "~/.config/ludusavi"
+      data: null
+      bios: null
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: skyscraper
+    name: Skyscraper
+    kind: tool
+    category: outil
+    systems: []
+    description: "Scraper de jaquettes et métadonnées pour votre bibliothèque."
+    description_en: "Artwork and metadata scraper for your library."
+    publisher: Gemba
+    homepage: https://github.com/Gemba/skyscraper
+    repo: Gemba/skyscraper
+    license: GPL-3.0
+    asset_pattern: 'x86_64\.AppImage$'
+    mode: appimage
+    binary_name: Skyscraper.AppImage
+    desktop_categories: "Utility;"
+    mirror: true
+    dirs:
+      config: "~/.skyscraper"
+      data: null
+      bios: null
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
+
+  # ---------------------------------------------------------------------------
+  # BIOS — fichiers fournis par l'utilisateur, JAMAIS téléchargés
+  # ---------------------------------------------------------------------------
+  - id: bios-ps1
+    name: BIOS PlayStation
+    kind: bios
+    category: bios
+    systems: [PS1]
+    description: "Fichiers BIOS PlayStation 1 attendus par les émulateurs PS1."
+    description_en: "PlayStation 1 BIOS files expected by PS1 emulators."
+    publisher: Sony (non redistribuable)
+    homepage: null
+    repo: null
+    license: Propriétaire
+    mode: external
+    mirror: false
+    dirs:
+      config: null
+      data: null
+      bios: "~/.config/duckstation/bios"
+    bios:
+      required: true
+      files:
+        - path: "scph5501.bin"
+          sha256: null
+          note: "BIOS PS1 NTSC-U (dumb de votre console)."
+        - path: "scph5502.bin"
+          sha256: null
+          note: "BIOS PS1 PAL."
+      notes_fr: "Aucun BIOS n'est distribué par Emu Center. Extrayez-le de votre propre console et déposez-le dans le dossier affiché."
+      notes_en: "Emu Center does not distribute BIOS files. Dump it from your own console and drop it in the folder shown."
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: bios-ps2
+    name: BIOS PlayStation 2
+    kind: bios
+    category: bios
+    systems: [PS2]
+    description: "Fichiers BIOS PlayStation 2 attendus par PCSX2."
+    description_en: "PlayStation 2 BIOS files expected by PCSX2."
+    publisher: Sony (non redistribuable)
+    homepage: null
+    repo: null
+    license: Propriétaire
+    mode: external
+    mirror: false
+    dirs:
+      config: null
+      data: null
+      bios: "~/.config/PCSX2/bios"
+    bios:
+      required: true
+      files:
+        - path: "scph10000.bin"
+          sha256: null
+          note: "BIOS PS2 Japon."
+        - path: "scph39001.bin"
+          sha256: null
+          note: "BIOS PS2 NTSC-U."
+      notes_fr: "Aucun BIOS n'est distribué par Emu Center. Extrayez-le de votre propre console."
+      notes_en: "Emu Center does not distribute BIOS files. Dump it from your own console."
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: bios-ps3
+    name: Firmware PlayStation 3
+    kind: bios
+    category: bios
+    systems: [PS3]
+    description: "Firmware PS3 (PUP) attendu par RPCS3."
+    description_en: "PS3 firmware (PUP) expected by RPCS3."
+    publisher: Sony (non redistribuable)
+    homepage: null
+    repo: null
+    license: Propriétaire
+    mode: external
+    mirror: false
+    dirs:
+      config: null
+      data: null
+      bios: "~/.config/rpcs3/dev_hdd0"
+    bios:
+      required: true
+      files:
+        - path: "dev_flash/sys/external/*"
+          sha256: null
+          note: "Firmware PS3 installé depuis un fichier PUP fourni par l'utilisateur."
+      notes_fr: "Aucun firmware n'est distribué. Utilisez votre propre fichier PUP PS3 via le menu de RPCS3."
+      notes_en: "No firmware is distributed. Use your own PS3 PUP file from the RPCS3 menu."
+    hooks: {post_install: null, pre_uninstall: null}

@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "duckstation",
+  "kind": "emulator",
+  "name": "DuckStation",
+  "publisher": "Stenzek",
+  "description": "Émulateur PlayStation 1 moderne et précis.",
+  "description_en": "Modern, accurate PlayStation 1 emulator.",
+  "category": "playstation",
+  "systems": [
+    "PS1"
+  ],
+  "homepage": "https://www.duckstation.org/",
+  "repo": "stenzek/duckstation",
+  "license": "CC-BY-NC-ND-4.0",
+  "icon": null,
+  "mirror": true,
+  "release": {
+    "asset_pattern": "DuckStation-x64\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "DuckStation.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/duckstation",
+    "data": null,
+    "bios": "~/.config/duckstation/bios"
+  },
+  "bios": {
+    "required": true,
+    "files": [
+      {
+        "path": "scph5501.bin",
+        "sha256": null,
+        "note": "BIOS PS1 NTSC-U."
+      },
+      {
+        "path": "scph5502.bin",
+        "sha256": null,
+        "note": "BIOS PS1 PAL."
+      }
+    ],
+    "notes_fr": "Placez votre BIOS PS1 dans le dossier bios de DuckStation.",
+    "notes_en": "Place your PS1 BIOS in DuckStation's bios folder."
+  },
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "87a84b210f6e"
+}

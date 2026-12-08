@@ -1,0 +1,114 @@
+name: Sync assets
+
+# Lit sources.yml, génère plugins/, récupère les assets des dépôts upstream,
+# les republie dans nos releases (miroir) et met à jour catalog/index.json.
+
+on:
+  schedule:
+    # Tous les jours à 04:00 UTC.
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "IDs à traiter (séparés par des espaces, vide = tout)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Simulation : ne rien écrire ni publier"
+        type: boolean
+        default: false
+      force:
+        description: "Retraiter même si la version est déjà connue"
+        type: boolean
+        default: false
+  push:
+    paths:
+      - "sources.yml"
+      - "tools/**"
+      - "plugins/**"
+      - ".github/workflows/sync-assets.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-assets
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install pyyaml
+
+      - name: Validate plugins
+        run: python tools/validate_plugins.py
+
+      - name: Sync assets
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_ONLY: ${{ inputs.only }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          INPUT_FORCE: ${{ inputs.force }}
+        run: |
+          set -euo pipefail
+          args=(--repo "${{ github.repository }}")
+          if [ -n "${INPUT_ONLY:-}" ]; then
+            for app_id in ${INPUT_ONLY}; do
+              args+=(--only "${app_id}")
+            done
+          fi
+          if [ "${INPUT_DRY_RUN:-false}" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          if [ "${INPUT_FORCE:-false}" = "true" ]; then
+            args+=(--force)
+          fi
+          python tools/sync_assets.py "${args[@]}"
+
+      - name: Commit catalog and plugins
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Aucun changement à committer."
+            exit 0
+          fi
+          git add sources.yml plugins catalog
+          git commit -m "chore(catalog): sync assets $(date -u +%Y-%m-%d)"
+          git push
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "### Sync assets" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f catalog/index.json ]; then
+            python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          data = json.loads(Path("catalog/index.json").read_text(encoding="utf-8"))
+          entries = data.get("entries") or {}
+          print(f"- Entrées catalogue : **{len(entries)}**")
+          print(f"- Généré : `{data.get('generated_at')}`")
+          mirrored = sum(
+              1 for entry in entries.values()
+              if any(asset.get("mirror_ok") for asset in entry.get("assets", []))
+          )
+          print(f"- Assets mirrorés : **{mirrored}**")
+          PY
+          fi

@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "bios-ps1",
+  "kind": "bios",
+  "name": "BIOS PlayStation",
+  "publisher": "Sony (non redistribuable)",
+  "description": "Fichiers BIOS PlayStation 1 attendus par les émulateurs PS1.",
+  "description_en": "PlayStation 1 BIOS files expected by PS1 emulators.",
+  "category": "bios",
+  "systems": [
+    "PS1"
+  ],
+  "homepage": null,
+  "repo": null,
+  "license": "Propriétaire",
+  "icon": null,
+  "mirror": false,
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "external",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": null,
+    "data": null,
+    "bios": "~/.config/duckstation/bios"
+  },
+  "bios": {
+    "required": true,
+    "files": [
+      {
+        "path": "scph5501.bin",
+        "sha256": null,
+        "note": "BIOS PS1 NTSC-U (dumb de votre console)."
+      },
+      {
+        "path": "scph5502.bin",
+        "sha256": null,
+        "note": "BIOS PS1 PAL."
+      }
+    ],
+    "notes_fr": "Aucun BIOS n'est distribué par Emu Center. Extrayez-le de votre propre console et déposez-le dans le dossier affiché.",
+    "notes_en": "Emu Center does not distribute BIOS files. Dump it from your own console and drop it in the folder shown."
+  },
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "2ae61fb3d85e"
+}

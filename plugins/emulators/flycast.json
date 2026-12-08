@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "id": "flycast",
+  "kind": "emulator",
+  "name": "Flycast",
+  "publisher": "Flyinghead",
+  "description": "Émulateur Dreamcast, NAOMI et Atomiswave.",
+  "description_en": "Dreamcast, NAOMI and Atomiswave emulator.",
+  "category": "sega",
+  "systems": [
+    "Dreamcast",
+    "NAOMI"
+  ],
+  "homepage": "https://github.com/flyinghead/flycast",
+  "repo": "flyinghead/flycast",
+  "license": "GPL-2.0",
+  "icon": null,
+  "mirror": true,
+  "release": {
+    "asset_pattern": "\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "flycast.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/flycast",
+    "data": null,
+    "bios": "~/.local/share/flycast"
+  },
+  "bios": {
+    "required": true,
+    "files": [
+      {
+        "path": "dc_boot.bin",
+        "sha256": null,
+        "note": "BIOS Dreamcast."
+      },
+      {
+        "path": "dc_flash.bin",
+        "sha256": null,
+        "note": "Flash Dreamcast."
+      }
+    ],
+    "notes_fr": "Extrayez le BIOS de votre Dreamcast ; placez-le dans le dossier data de Flycast.",
+    "notes_en": "Dump the BIOS from your Dreamcast; place it in Flycast's data folder."
+  },
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "3dc10eeb2a5a"
+}

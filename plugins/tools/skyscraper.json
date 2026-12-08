@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "skyscraper",
+  "kind": "tool",
+  "name": "Skyscraper",
+  "publisher": "Gemba",
+  "description": "Scraper de jaquettes et métadonnées pour votre bibliothèque.",
+  "description_en": "Artwork and metadata scraper for your library.",
+  "category": "outil",
+  "systems": [],
+  "homepage": "https://github.com/Gemba/skyscraper",
+  "repo": "Gemba/skyscraper",
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "release": {
+    "asset_pattern": "x86_64\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "Skyscraper.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Utility;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.skyscraper",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "d52071e58df1"
+}

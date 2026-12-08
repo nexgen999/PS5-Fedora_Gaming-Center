@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "rpcs3",
+  "kind": "emulator",
+  "name": "RPCS3",
+  "publisher": "RPCS3 Team",
+  "description": "Émulateur open source de PlayStation 3.",
+  "description_en": "Open-source PlayStation 3 emulator.",
+  "category": "playstation",
+  "systems": [
+    "PS3"
+  ],
+  "homepage": "https://rpcs3.net/",
+  "repo": "RPCS3/rpcs3-binaries-linux",
+  "license": "GPL-2.0",
+  "icon": null,
+  "mirror": true,
+  "release": {
+    "asset_pattern": "_linux64\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "rpcs3.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/rpcs3",
+    "data": null,
+    "bios": "~/.config/rpcs3/dev_hdd0"
+  },
+  "bios": {
+    "required": true,
+    "files": [
+      {
+        "path": "dev_flash/sys/external/*",
+        "sha256": null,
+        "note": "Firmware PS3 officiel (fichier PUP), fourni par l'utilisateur."
+      }
+    ],
+    "notes_fr": "RPCS3 a besoin du firmware officiel PS3. Installez-le depuis le menu de RPCS3 avec votre propre fichier PUP.",
+    "notes_en": "RPCS3 needs the official PS3 firmware. Install it from the RPCS3 menu using your own PUP file."
+  },
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "b73995fb3905"
+}

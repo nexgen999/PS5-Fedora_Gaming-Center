@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nexgen999/PS5-Fedora_Emu-Center/plugins/schema/plugin.schema.json",
+  "title": "Emu Center plugin",
+  "description": "Manifeste généré depuis sources.yml. Ne pas éditer à la main.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "plugin_version", "kind", "name", "install"],
+  "properties": {
+    "schema": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "plugin_version": { "type": "string", "pattern": "^[a-f0-9]{12}$" },
+    "kind": { "enum": ["emulator", "frontend", "bios", "tool"] },
+    "name": { "type": "string", "minLength": 1 },
+    "publisher": { "type": ["string", "null"] },
+    "description": { "type": ["string", "null"] },
+    "description_en": { "type": ["string", "null"] },
+    "category": { "type": ["string", "null"] },
+    "systems": { "type": "array", "items": { "type": "string" } },
+    "homepage": { "type": ["string", "null"] },
+    "repo": { "type": ["string", "null"] },
+    "license": { "type": ["string", "null"] },
+    "icon": { "type": ["string", "null"] },
+    "mirror": { "type": "boolean" },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "asset_pattern": { "type": ["string", "null"] },
+        "include_prerelease": { "type": "boolean" }
+      }
+    },
+    "install": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": {
+        "mode": { "enum": ["appimage", "archive", "flatpak", "script", "external"] },
+        "binary_name": { "type": ["string", "null"] },
+        "desktop_entry": { "type": "boolean" },
+        "desktop_categories": { "type": ["string", "null"] },
+        "launch_args": { "type": "array", "items": { "type": "string" } },
+        "extract": { "type": ["object", "null"] }
+      }
+    },
+    "exec": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "flatpak_id": { "type": ["string", "null"] },
+        "command": { "type": ["string", "null"] }
+      }
+    },
+    "dirs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "config": { "type": ["string", "null"] },
+        "data": { "type": ["string", "null"] },
+        "bios": { "type": ["string", "null"] }
+      }
+    },
+    "bios": {
+      "type": ["object", "null"],
+      "properties": {
+        "required": { "type": "boolean" },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "path": { "type": "string" },
+              "sha256": { "type": ["string", "null"] },
+              "note": { "type": ["string", "null"] }
+            },
+            "required": ["path"]
+          }
+        },
+        "notes_fr": { "type": ["string", "null"] },
+        "notes_en": { "type": ["string", "null"] }
+      }
+    },
+    "hooks": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "post_install": { "type": ["string", "null"] },
+        "pre_uninstall": { "type": ["string", "null"] },
+        "update": { "type": ["string", "null"] }
+      }
+    },
+    "requires": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "packages": { "type": "array", "items": { "type": "string" } },
+        "arch": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "es-de",
+  "kind": "frontend",
+  "name": "EmulationStation Desktop Edition",
+  "publisher": "ES-DE Team",
+  "description": "Front-end graphique pour toute votre bibliothèque de jeux.",
+  "description_en": "Graphical front-end for your whole game library.",
+  "category": "frontend",
+  "systems": [
+    "Multi-systèmes"
+  ],
+  "homepage": "https://es-de.org/",
+  "repo": "RetroPie/EmulationStation-DE",
+  "license": "MIT",
+  "icon": null,
+  "mirror": true,
+  "release": {
+    "asset_pattern": "\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "ES-DE.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.emulationstation",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "7f27cd0fd3b3"
+}

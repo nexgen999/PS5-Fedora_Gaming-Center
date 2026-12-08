@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Page « Distributions disponibles » : icônes d'environnement de bureau
+   Bloc de taille fixe, centré, suivi d'un titre centré.
+   ========================================================================== */
+
+.typography img.de-icon,
+article img.de-icon {
+  display: block;
+  box-sizing: border-box;
+  width: 12.5rem; /* 200px : même taille que le PNG Budgie d'origine */
+  height: 12.5rem;
+  max-width: 60vw;
+  max-height: 60vw;
+  margin: 2.5rem auto 1rem;
+  padding: 1rem;
+  border-radius: 1.25rem;
+  background: #eef3fa;
+  border: 1px solid #ccd8ea;
+  object-fit: contain;
+}
+
+/* Titre du build, centré sous son icône */
+.typography h2.de-title,
+.typography h3.de-title,
+article h2.de-title,
+article h3.de-title {
+  text-align: center;
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 40rem) {
+  .typography img.de-icon,
+  article img.de-icon {
+    width: 9rem;
+    height: 9rem;
+    margin-top: 2rem;
+  }
+}

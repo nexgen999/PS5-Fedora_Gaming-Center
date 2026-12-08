@@ -1,0 +1,70 @@
+name: Validate
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python et plugins
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install pyyaml
+
+      - name: Compile application
+        run: |
+          if [ -d app ]; then
+            python -m compileall -q app
+            echo "app/ compilé"
+          else
+            echo "app/ absent — étape ignorée"
+          fi
+
+      - name: Validate generated plugins
+        run: python tools/validate_plugins.py
+
+      - name: Check sources.yml / plugins consistency
+        run: |
+          cp -r plugins /tmp/plugins-before
+          python tools/sync_assets.py --emit-plugins
+          if ! diff -r /tmp/plugins-before plugins; then
+            echo "::error::plugins/ n'est pas à jour : lancez tools/sync_assets.py --emit-plugins et committez le résultat."
+            exit 1
+          fi
+
+  wiki:
+    name: Wiki MkDocs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Build wiki
+        run: |
+          if [ -f wiki/mkdocs.yml ]; then
+            pip install -r wiki/requirements.txt
+            cd wiki
+            mkdocs build --strict
+          else
+            echo "wiki/ absent — étape ignorée"
+          fi

@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "plugins": [
+    {
+      "id": "azahar",
+      "kind": "emulator",
+      "path": "plugins/emulators/azahar.json",
+      "plugin_version": "5ee8035a544a",
+      "sha256": "743369bbc2519d6aca59b6c9708baf1bea49d10a80324f31b50ef59e05ade9e3"
+    },
+    {
+      "id": "bios-ps1",
+      "kind": "bios",
+      "path": "plugins/bios/bios-ps1.json",
+      "plugin_version": "2ae61fb3d85e",
+      "sha256": "20c933658601f861bdd52c0f8edc9a86684aac9bf0880cbacc00a75dc7cbb4ef"
+    },
+    {
+      "id": "bios-ps2",
+      "kind": "bios",
+      "path": "plugins/bios/bios-ps2.json",
+      "plugin_version": "683192d9b08a",
+      "sha256": "75d71c134e410426d02c8bce0c760da9c5415a90c57cbad4b52021fa656757c2"
+    },
+    {
+      "id": "bios-ps3",
+      "kind": "bios",
+      "path": "plugins/bios/bios-ps3.json",
+      "plugin_version": "1bfcc9c1f1bf",
+      "sha256": "e0f871712ad23f778347f21890aeb1abe96bba552a207dd05f9aca227b2f5398"
+    },
+    {
+      "id": "cemu",
+      "kind": "emulator",
+      "path": "plugins/emulators/cemu.json",
+      "plugin_version": "875caf56ad60",
+      "sha256": "cbc2f6e44fab909bb13e85c68a254a0d0fcbd94f10ea0af1627ab58414cc5320"
+    },
+    {
+      "id": "dolphin",
+      "kind": "emulator",
+      "path": "plugins/emulators/dolphin.json",
+      "plugin_version": "3809d808f6d4",
+      "sha256": "a438aca62c2b33bda1818fd56f4ee64fc919f94e17e71790ee5ede3c6d3ae840"
+    },
+    {
+      "id": "duckstation",
+      "kind": "emulator",
+      "path": "plugins/emulators/duckstation.json",
+      "plugin_version": "87a84b210f6e",
+      "sha256": "ae07cf3a430ecf756f5540d64e010d0ca99bd3421471a79c8f388af0ca250a9c"
+    },
+    {
+      "id": "es-de",
+      "kind": "frontend",
+      "path": "plugins/frontends/es-de.json",
+      "plugin_version": "7f27cd0fd3b3",
+      "sha256": "32e5ecb00f0b0e83c95a5a6290f0695c1dc6079e08927c624c21e269b448a681"
+    },
+    {
+      "id": "flycast",
+      "kind": "emulator",
+      "path": "plugins/emulators/flycast.json",
+      "plugin_version": "3dc10eeb2a5a",
+      "sha256": "8a2f5dabfd44ec0e83603cfa0dfdc25b820668350c44f2148f3f8ae588f22bd6"
+    },
+    {
+      "id": "ludusavi",
+      "kind": "tool",
+      "path": "plugins/tools/ludusavi.json",
+      "plugin_version": "e4f8adef8da5",
+      "sha256": "ee6ebc7b9f0e3b0e5d56dc7e1ed191a0def69f2cacb55a9aa0505fad6464d6fa"
+    },
+    {
+      "id": "mame",
+      "kind": "emulator",
+      "path": "plugins/emulators/mame.json",
+      "plugin_version": "7f0e40ce2a67",
+      "sha256": "e20bfd3882c67600a00a856ef3e49b40b001267a140a78470e15a38cf2047582"
+    },
+    {
+      "id": "melonds",
+      "kind": "emulator",
+      "path": "plugins/emulators/melonds.json",
+      "plugin_version": "499e2b9baf62",
+      "sha256": "ba4d63c514b9bbb8447e60418110b3eeead590f5dde7cf04e7b053622a7635cf"
+    },
+    {
+      "id": "pcsx2",
+      "kind": "emulator",
+      "path": "plugins/emulators/pcsx2.json",
+      "plugin_version": "7ced90409918",
+      "sha256": "1f8ddd6e5741d4ebbc2b8093a1db0331b277c94ea1a83629edb83bb45cd5f594"
+    },
+    {
+      "id": "pegasus",
+      "kind": "frontend",
+      "path": "plugins/frontends/pegasus.json",
+      "plugin_version": "67abe7d44383",
+      "sha256": "76f0adcf0a7fb15fda481eddd6d0baa870e5bbd0b0233116022bbb58025ae040"
+    },
+    {
+      "id": "ppsspp",
+      "kind": "emulator",
+      "path": "plugins/emulators/ppsspp.json",
+      "plugin_version": "4105407d2aa9",
+      "sha256": "4d4bbf34bed51110dabbcf9cd6fd80a9079ea46b859cf9d5bd35b9523239ff12"
+    },
+    {
+      "id": "retroarch",
+      "kind": "frontend",
+      "path": "plugins/frontends/retroarch.json",
+      "plugin_version": "7a9fd800ef3e",
+      "sha256": "536094e02981e86698bef2bd45e7a0fd35e38467d587c7c41148593ab90fe2ab"
+    },
+    {
+      "id": "rpcs3",
+      "kind": "emulator",
+      "path": "plugins/emulators/rpcs3.json",
+      "plugin_version": "b73995fb3905",
+      "sha256": "ed42ba753802f7733202ff201987f1b773243612d8942868dfece5be1e6f5086"
+    },
+    {
+      "id": "skyscraper",
+      "kind": "tool",
+      "path": "plugins/tools/skyscraper.json",
+      "plugin_version": "d52071e58df1",
+      "sha256": "cd82f3fd8883715669a94fea39986eb5d76c81d0e7af3739331d95c20df3f957"
+    },
+    {
+      "id": "steam-rom-manager",
+      "kind": "tool",
+      "path": "plugins/tools/steam-rom-manager.json",
+      "plugin_version": "dc2813690537",
+      "sha256": "a531bc3fdbb62114a62423b7c0702c26bbc25b26bcc243b85a3bed7bcec14ee2"
+    },
+    {
+      "id": "vita3k",
+      "kind": "emulator",
+      "path": "plugins/emulators/vita3k.json",
+      "plugin_version": "333c1c4557e3",
+      "sha256": "171b932dae9e795790f34b7f2e41e404a6c628396b442044db472cddcc3a8d83"
+    },
+    {
+      "id": "xemu",
+      "kind": "emulator",
+      "path": "plugins/emulators/xemu.json",
+      "plugin_version": "e85bacb3d017",
+      "sha256": "e0c875242fbf0fc4eeb1e7fa9753166f8ff8944bb1bf9377e5af8718c0aceb90"
+    }
+  ]
+}

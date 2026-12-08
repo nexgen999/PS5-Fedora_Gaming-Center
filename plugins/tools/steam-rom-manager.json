@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "steam-rom-manager",
+  "kind": "tool",
+  "name": "Steam ROM Manager",
+  "publisher": "SteamGridDB",
+  "description": "Ajoute vos jeux émulés comme raccourcis Steam.",
+  "description_en": "Adds your emulated games as Steam shortcuts.",
+  "category": "outil",
+  "systems": [],
+  "homepage": "https://github.com/SteamGridDB/steam-rom-manager",
+  "repo": "SteamGridDB/steam-rom-manager",
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "release": {
+    "asset_pattern": "\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "steam-rom-manager.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Utility;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/steam-rom-manager",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "dc2813690537"
+}

@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "vita3k",
+  "kind": "emulator",
+  "name": "Vita3K",
+  "publisher": "Vita3K Team",
+  "description": "Émulateur PlayStation Vita.",
+  "description_en": "PlayStation Vita emulator.",
+  "category": "playstation",
+  "systems": [
+    "PS Vita"
+  ],
+  "homepage": "https://vita3k.org/",
+  "repo": "Vita3K/Vita3K",
+  "license": "GPL-2.0",
+  "icon": null,
+  "mirror": true,
+  "release": {
+    "asset_pattern": "\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "Vita3K.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/Vita3K",
+    "data": null,
+    "bios": "~/.local/share/Vita3K"
+  },
+  "bios": {
+    "required": true,
+    "files": [
+      {
+        "path": "ux0/…",
+        "sha256": null,
+        "note": "Firmware PS Vita (PUP) fourni par l'utilisateur."
+      }
+    ],
+    "notes_fr": "Vita3K installe le firmware PS Vita depuis votre propre fichier PUP.",
+    "notes_en": "Vita3K installs the PS Vita firmware from your own PUP file."
+  },
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "333c1c4557e3"
+}

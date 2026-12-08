@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "ludusavi",
+  "kind": "tool",
+  "name": "Ludusavi",
+  "publisher": "mtkennerly",
+  "description": "Sauvegarde et restauration des sauvegardes de jeux.",
+  "description_en": "Game save backup and restore.",
+  "category": "outil",
+  "systems": [],
+  "homepage": "https://github.com/mtkennerly/ludusavi",
+  "repo": "mtkennerly/ludusavi",
+  "license": "MIT",
+  "icon": null,
+  "mirror": true,
+  "release": {
+    "asset_pattern": "linux.*\\.tar\\.gz$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "archive",
+    "binary_name": "ludusavi",
+    "desktop_entry": true,
+    "desktop_categories": "Utility;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/ludusavi",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "e4f8adef8da5"
+}

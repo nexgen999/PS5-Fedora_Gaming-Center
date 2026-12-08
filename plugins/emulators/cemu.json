@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "cemu",
+  "kind": "emulator",
+  "name": "Cemu",
+  "publisher": "Cemu Team",
+  "description": "Émulateur Wii U.",
+  "description_en": "Wii U emulator.",
+  "category": "nintendo",
+  "systems": [
+    "Wii U"
+  ],
+  "homepage": "https://cemu.info/",
+  "repo": "cemu-project/Cemu",
+  "license": "MPL-2.0",
+  "icon": null,
+  "mirror": true,
+  "release": {
+    "asset_pattern": "\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "Cemu.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/Cemu",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "875caf56ad60"
+}

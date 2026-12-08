@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Emu Center
+Comment=Installer et gérer vos émulateurs, front-ends, BIOS et utilitaires
+Exec=emu-center
+Icon=emu-center
+Terminal=false
+Categories=Game;Emulator;Utility;
+Keywords=emulation;emulator;bios;appimage;frontend;
+StartupNotify=true

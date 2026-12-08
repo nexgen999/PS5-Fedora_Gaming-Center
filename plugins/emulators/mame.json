@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "mame",
+  "kind": "emulator",
+  "name": "MAME",
+  "publisher": "MAME Team",
+  "description": "Émulateur d'arcade de référence (multi-systèmes).",
+  "description_en": "Reference multi-system arcade emulator.",
+  "category": "arcade",
+  "systems": [
+    "Arcade"
+  ],
+  "homepage": "https://www.mamedev.org/",
+  "repo": "mamedev/mame",
+  "license": "GPL-2.0",
+  "icon": null,
+  "mirror": true,
+  "release": {
+    "asset_pattern": "lx\\.zip$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "archive",
+    "binary_name": "mame",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.mame",
+    "data": null,
+    "bios": "~/.mame/roms"
+  },
+  "bios": {
+    "required": false,
+    "files": [],
+    "notes_fr": "Les ROMs d'arcade et les BIOS Neo-Geo/CPS doivent être fournis par l'utilisateur.",
+    "notes_en": "Arcade ROMs and Neo-Geo/CPS BIOS must be user-provided."
+  },
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "7f0e40ce2a67"
+}

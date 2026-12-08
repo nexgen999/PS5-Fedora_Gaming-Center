@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "azahar",
+  "kind": "emulator",
+  "name": "Azahar",
+  "publisher": "Azahar Team",
+  "description": "Émulateur Nintendo 3DS (successeur de Citra).",
+  "description_en": "Nintendo 3DS emulator (Citra successor).",
+  "category": "nintendo",
+  "systems": [
+    "Nintendo 3DS"
+  ],
+  "homepage": "https://azahar-emu.org/",
+  "repo": "azahar-emu/azahar",
+  "license": "GPL-2.0",
+  "icon": null,
+  "mirror": true,
+  "release": {
+    "asset_pattern": "\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "azahar.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/azahar",
+    "data": null,
+    "bios": "~/.local/share/azahar/sysdata"
+  },
+  "bios": {
+    "required": true,
+    "files": [
+      {
+        "path": "sysdata/…",
+        "sha256": null,
+        "note": "Fichiers système 3DS extraits de votre console."
+      }
+    ],
+    "notes_fr": "Azahar a besoin des fichiers système de votre 3DS (fournis par l'utilisateur).",
+    "notes_en": "Azahar needs system files dumped from your own 3DS (user-provided)."
+  },
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "5ee8035a544a"
+}

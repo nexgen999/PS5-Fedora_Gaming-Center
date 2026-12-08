@@ -1,0 +1,403 @@
+"""Fenêtre principale : barre latérale, navigation, journal et tâches en fond."""
+
+from __future__ import annotations
+
+import threading
+
+import gi
+
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+
+from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
+
+from . import catalog as catalog_module  # noqa: E402
+from . import installer, i18n, launcher, paths, plugins as plugins_module, updater  # noqa: E402
+from .i18n import T  # noqa: E402
+from .journal import Journal  # noqa: E402
+from .pages import about, bios, collection, common, detail, home, journalpage, manager  # noqa: E402
+from .sections import KIND_SECTIONS, SECTIONS  # noqa: E402
+
+
+class MainWindow(Adw.ApplicationWindow):
+    def __init__(self, application, config: dict, theme) -> None:
+        super().__init__(
+            application=application,
+            title=paths.APP_NAME,
+            default_width=1160,
+            default_height=760,
+        )
+        self.config = config
+        self.theme = theme
+        self.journal = Journal()
+        self.plugins = plugins_module.load()
+        self.catalog = catalog_module.load()
+        self.app_update = updater.AppUpdate()
+        self.busy = False
+        self.active_section = "home"
+        self.sidebar_rows: dict[str, Adw.ActionRow] = {}
+        self.log_window = None
+
+        self.spinner = Gtk.Spinner(valign=Gtk.Align.CENTER)
+        self.overlay = Adw.ToastOverlay()
+        self.split = Adw.NavigationSplitView()
+        self.split.set_min_sidebar_width(260)
+        self.split.set_max_sidebar_width(330)
+
+        breakpoint = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 720sp"))
+        breakpoint.add_setter(self.split, "collapsed", True)
+        self.add_breakpoint(breakpoint)
+
+        self.split.set_sidebar(self._build_sidebar())
+        self.split.set_content(self._build_content())
+        self.overlay.set_child(self.split)
+        self.set_content(self.overlay)
+
+        self._select_section("home")
+        if self.config.get("check_updates", True):
+            self.start_background_checks()
+
+    # ------------------------------------------------------------------ sidebar
+
+    def _build_sidebar(self) -> Adw.NavigationPage:
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+
+        header = Adw.HeaderBar()
+        header.set_show_end_title_buttons(False)
+        self.header_title = Gtk.Label(label=paths.APP_NAME, css_classes=["title"])
+        header.set_title_widget(self.header_title)
+        header.pack_start(self.spinner)
+
+        search_button = Gtk.ToggleButton(icon_name="system-search-symbolic")
+        search_button.set_tooltip_text(T("search.placeholder"))
+        self.search_button = search_button
+        header.pack_start(search_button)
+
+        menu_button = Gtk.MenuButton(icon_name="open-menu-symbolic")
+        self.menu_button = menu_button
+        self._install_menu()
+        header.pack_end(menu_button)
+        box.append(header)
+
+        self.search_entry = Gtk.SearchEntry(placeholder_text=T("search.placeholder"))
+        search_bar = Gtk.SearchBar(child=self.search_entry)
+        search_bar.connect_entry(self.search_entry)
+        search_button.bind_property(
+            "active", search_bar, "search-mode-enabled", 2
+        )
+        self.search_entry.connect("search-changed", lambda *_: self.sidebar_list.invalidate_filter())
+        box.append(search_bar)
+
+        self.sidebar_list = Gtk.ListBox(css_classes=["navigation-sidebar"])
+        self.sidebar_list.set_selection_mode(Gtk.SelectionMode.SINGLE)
+        self.sidebar_list.set_filter_func(self._filter_row)
+        self.sidebar_list.connect("row-activated", self._on_row_activated)
+
+        previous_group = 1
+        for section in SECTIONS:
+            if section.group != previous_group:
+                separator = Gtk.Separator(
+                    orientation=Gtk.Orientation.HORIZONTAL,
+                    valign=Gtk.Align.CENTER,
+                    vexpand=False,
+                )
+                separator_row = Gtk.ListBoxRow(
+                    selectable=False, activatable=False, focusable=False
+                )
+                separator_row.set_child(separator)
+                separator_row.is_separator = True  # type: ignore[attr-defined]
+                self.sidebar_list.append(separator_row)
+                previous_group = section.group
+
+            row = Adw.ActionRow(title=T(section.label_key), activatable=True)
+            row.add_prefix(Gtk.Image.new_from_icon_name(section.icon))
+            row.section_id = section.id  # type: ignore[attr-defined]
+            row.label_key = section.label_key  # type: ignore[attr-defined]
+            self.sidebar_rows[section.id] = row
+            self.sidebar_list.append(row)
+
+        scroll = Gtk.ScrolledWindow(child=self.sidebar_list, hexpand=True, vexpand=True)
+        box.append(scroll)
+        return Adw.NavigationPage(child=box, title=paths.APP_NAME)
+
+    def _install_menu(self) -> None:
+        if not getattr(self, "_actions_ready", False):
+            for name, callback in (
+                ("about", lambda *_: self.select_section("about")),
+                ("check", lambda *_: self.check_app_update()),
+                ("journal", lambda *_: self.open_log_window()),
+                ("quit", lambda *_: self.get_application().quit()),
+            ):
+                action = Gio.SimpleAction.new(name, None)
+                action.connect("activate", callback)
+                self.add_action(action)
+            self._actions_ready = True
+
+        menu = Gio.Menu()
+        menu.append(T("menu.check"), "win.check")
+        menu.append(T("menu.journal"), "win.journal")
+        menu.append(T("menu.about"), "win.about")
+        menu.append(T("menu.quit"), "win.quit")
+        self.menu_model = menu
+        self.menu_button.set_menu_model(menu)
+
+    def _filter_row(self, row: Gtk.ListBoxRow) -> bool:
+        query = self.search_entry.get_text().strip().lower()
+        if not query:
+            return True
+        if getattr(row, "is_separator", False):
+            return False
+        section_id = getattr(row, "section_id", "")
+        label_key = getattr(row, "label_key", "")
+        title = T(label_key).lower() if label_key else ""
+        return query in title or query in section_id
+
+    def _on_row_activated(self, _list_box, row: Gtk.ListBoxRow) -> None:
+        section_id = getattr(row, "section_id", None)
+        if section_id:
+            self._select_section(section_id)
+            self.split.set_show_content(True)
+
+    # ------------------------------------------------------------------ content
+
+    def _build_content(self) -> Adw.NavigationPage:
+        self.nav = Adw.NavigationView()
+        return Adw.NavigationPage(child=self.nav, title=paths.APP_NAME)
+
+    def _build_section_page(self, section_id: str):
+        if section_id in KIND_SECTIONS:
+            return collection.build(
+                self, KIND_SECTIONS[section_id], T(f"section.{section_id}")
+            )
+        if section_id == "home":
+            return home.build(self)
+        if section_id == "bios":
+            return bios.build(self)
+        if section_id == "manager":
+            return manager.build(self)
+        if section_id == "journal":
+            return journalpage.build(self)
+        if section_id == "about":
+            return about.build(self)
+        return home.build(self)
+
+    def _select_section(self, section_id: str) -> None:
+        self.active_section = section_id
+        page = self._build_section_page(section_id)
+        row = self.sidebar_rows.get(section_id)
+        if row is not None:
+            self.sidebar_list.select_row(row)
+        self.nav.replace([page])
+
+    def select_section(self, section_id: str) -> None:
+        self._select_section(section_id)
+        self.split.set_show_content(True)
+
+    def refresh_section(self) -> None:
+        self.plugins = plugins_module.load()
+        stack = self.nav.get_navigation_stack()
+        if stack.get_n_items() <= 1:
+            self._select_section(self.active_section)
+
+    def pop_to_root(self) -> None:
+        while self.nav.get_navigation_stack().get_n_items() > 1:
+            self.nav.pop()
+
+    def open_detail(self, plugin) -> None:
+        self.nav.push(detail.build(self, plugin))
+
+    # ------------------------------------------------------------------ actions
+
+    def toast(self, message: str) -> None:
+        if not message:
+            return
+        toast = Adw.Toast(title=message, timeout=4)
+        self.overlay.add_toast(toast)
+
+    def run_task(self, title: str, task, on_done=None) -> None:
+        if self.busy:
+            self.toast(T("state.busy"))
+            return
+        self.busy = True
+        self.spinner.start()
+        self.open_log_window(title)
+
+        def worker() -> None:
+            try:
+                ok, message = task(self.journal)
+            except Exception as exc:  # noqa: BLE001 - remonté dans le journal et le toast
+                self.journal.emit(str(exc), "error")
+                ok, message = False, str(exc)
+            GLib.idle_add(self._finish_task, ok, message, on_done)
+
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _finish_task(self, ok: bool, message: str, on_done) -> bool:
+        self.busy = False
+        self.spinner.stop()
+        self.toast(message)
+        if on_done:
+            try:
+                on_done(ok, message)
+            except Exception as exc:  # noqa: BLE001
+                self.journal.emit(str(exc), "error")
+        return False
+
+    def open_log_window(self, title: str | None = None) -> None:
+        if self.log_window is not None:
+            self.log_window.present()
+            return
+        self.log_window = common.LogWindow(self, self.journal, title or T("journal.title"))
+        self.log_window.connect("destroy", self._on_log_destroyed)
+        self.log_window.present()
+
+    def _on_log_destroyed(self, *_args) -> None:
+        self.log_window = None
+
+    def clear_journal(self) -> None:
+        self.journal.clear()
+        self.refresh_section()
+
+    def set_config(self, key: str, value) -> None:
+        self.config[key] = value
+        paths.save_config(self.config)
+
+    def set_language(self, code: str) -> None:
+        i18n.set_language(code)
+        self.set_config("language", code)
+        self._apply_language()
+
+    def _apply_language(self) -> None:
+        self.header_title.set_label(T("app.title"))
+        self.search_entry.set_placeholder_text(T("search.placeholder"))
+        self.search_button.set_tooltip_text(T("search.placeholder"))
+        for section in SECTIONS:
+            row = self.sidebar_rows.get(section.id)
+            if row is not None:
+                row.set_title(T(section.label_key))
+        self._install_menu()
+        self._select_section(self.active_section)
+
+    # ------------------------------------------------------------------ plugins
+
+    def quick_install(self, plugin) -> None:
+        source = str(self.config.get("source") or "mirror")
+
+        def task(journal):
+            try:
+                result = installer.install(plugin, self.catalog, source=source, journal=journal)
+                return result.ok, result.message
+            except installer.InstallError as exc:
+                return False, str(exc)
+
+        def after(ok: bool, _message: str) -> None:
+            if ok:
+                self.pop_to_root()
+                self.refresh_section()
+
+        self.run_task(T("action.install"), task, after)
+
+    def launch_plugin(self, plugin) -> None:
+        ok, message = launcher.launch(plugin)
+        self.toast(message)
+
+    def open_folder(self, plugin, key: str) -> None:
+        ok, message = launcher.open_folder(plugin, key)
+        if not ok:
+            self.toast(message)
+
+    def update_all(self, pending) -> None:
+        if not pending:
+            self.toast(T("manager.pending_none"))
+            return
+        source = str(self.config.get("source") or "mirror")
+
+        def task(journal):
+            successes = 0
+            failures: list[str] = []
+            for plugin, _current, _available in pending:
+                try:
+                    result = installer.install(plugin, self.catalog, source=source, journal=journal)
+                    if result.ok:
+                        successes += 1
+                    else:
+                        failures.append(plugin.name)
+                except installer.InstallError as exc:
+                    journal.emit(f"{plugin.name} : {exc}", "error")
+                    failures.append(plugin.name)
+            if not failures:
+                return True, T("home.update_done", count=successes)
+            return False, T("home.update_partial", count=successes, failed=len(failures))
+
+        self.run_task(T("action.update_all"), task, lambda *_: self.refresh_section())
+
+    # ------------------------------------------------------------------ manager
+
+    def check_app_update(self) -> None:
+        def task(journal):
+            self.app_update = updater.check(journal)
+            if self.app_update.error:
+                return False, self.app_update.error
+            if self.app_update.available:
+                return True, T("manager.update_found", version=self.app_update.version)
+            return True, T("manager.up_to_date")
+
+        self.run_task(T("manager.check"), task, lambda *_: self.refresh_section())
+
+    def update_app(self) -> None:
+        def task(journal):
+            return updater.apply(journal)
+
+        self.run_task(T("manager.update_app"), task)
+
+    def confirm_uninstall_self(self) -> None:
+        dialog = Adw.AlertDialog(
+            heading=T("dialog.uninstall_self.title"),
+            body=T("dialog.uninstall_self.body"),
+        )
+        dialog.add_response("cancel", T("action.cancel"))
+        dialog.add_response("uninstall", T("action.uninstall"))
+        dialog.set_response_appearance("uninstall", Adw.ResponseAppearance.DESTRUCTIVE)
+        dialog.set_close_response("cancel")
+        dialog.set_default_response("cancel")
+
+        def on_response(_dialog, response: str) -> None:
+            if response != "uninstall":
+                return
+
+            def task(_journal):
+                return updater.uninstall_self()
+
+            def after(ok: bool, _message: str) -> None:
+                if ok:
+                    self.get_application().quit()
+
+            self.run_task(T("action.uninstall"), task, after)
+
+        dialog.connect("response", on_response)
+        dialog.present(self)
+
+    def refresh_catalog(self) -> None:
+        def task(journal):
+            self.catalog = catalog_module.refresh(journal)
+            return True, T("manager.catalog_refreshed")
+
+        self.run_task(T("manager.refresh_catalog"), task, lambda *_: self.refresh_section())
+
+    def refresh_plugins(self) -> None:
+        def task(journal):
+            updated = plugins_module.refresh(journal)
+            return True, T("manager.plugins_refreshed", count=updated)
+
+        self.run_task(T("manager.refresh_plugins"), task, lambda *_: self.refresh_section())
+
+    def start_background_checks(self) -> None:
+        def worker() -> None:
+            try:
+                self.catalog = catalog_module.refresh(self.journal)
+                self.app_update = updater.check(self.journal)
+            finally:
+                GLib.idle_add(self.refresh_section)
+
+        threading.Thread(target=worker, daemon=True).start()
+

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "retroarch",
+  "kind": "frontend",
+  "name": "RetroArch",
+  "publisher": "Libretro",
+  "description": "Front-end libretro multi-systèmes (cores à part).",
+  "description_en": "Multi-system libretro front-end (cores separate).",
+  "category": "frontend",
+  "systems": [
+    "Multi-systèmes"
+  ],
+  "homepage": "https://www.retroarch.com/",
+  "repo": "libretro/RetroArch",
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": false,
+  "release": {
+    "asset_pattern": "\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "RetroArch.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/retroarch",
+    "data": null,
+    "bios": "~/.config/retroarch/system"
+  },
+  "bios": {
+    "required": false,
+    "files": [],
+    "notes_fr": "Certains cores ont besoin de BIOS (fournis par l'utilisateur) dans le dossier system.",
+    "notes_en": "Some cores need BIOS files (user-provided) in the system folder."
+  },
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "7a9fd800ef3e"
+}

@@ -1,0 +1,372 @@
+"""Installation, mise à jour et désinstallation des logiciels du catalogue."""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import shutil
+import subprocess
+import tarfile
+import zipfile
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Callable
+
+from . import net, paths
+from .i18n import _L
+from .plugins import Plugin, hook_path
+
+Progress = Callable[[int, int | None], None]
+
+ICONS = {
+    "emulator": "applications-games",
+    "frontend": "applications-multimedia",
+    "tool": "applications-utilities",
+    "bios": "drive-harddisk",
+}
+
+
+class InstallError(RuntimeError):
+    """Erreur d'installation avec un message destiné à l'utilisateur."""
+
+
+@dataclass
+class InstallResult:
+    ok: bool
+    message: str
+    version: str = ""
+
+
+def read_manifest(plugin_id: str) -> dict[str, Any] | None:
+    try:
+        data = json.loads(paths.install_manifest(plugin_id).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def installed_version(plugin_id: str) -> str:
+    manifest = read_manifest(plugin_id)
+    return str(manifest.get("version") or "") if manifest else ""
+
+
+def installed_binary(plugin_id: str) -> Path | None:
+    manifest = read_manifest(plugin_id)
+    if not manifest:
+        return None
+    value = manifest.get("binary")
+    if not value:
+        return None
+    binary = paths.installed_dir(plugin_id) / str(value)
+    return binary if binary.exists() else None
+
+
+def is_installed(plugin_id: str) -> bool:
+    return installed_binary(plugin_id) is not None
+
+
+def needs_update(plugin: Plugin, catalog) -> bool:
+    current = installed_version(plugin.id)
+    available = catalog.version(plugin.id)
+    return bool(current and available and current != available)
+
+
+def _select_asset(plugin: Plugin, catalog, source: str) -> tuple[dict[str, Any], list[str]]:
+    assets = catalog.assets(plugin.id)
+    if not assets:
+        raise InstallError(
+            _L(
+                "Aucun asset dans le catalogue pour ce logiciel. Actualise le catalogue "
+                "ou attends le prochain passage du workflow.",
+                "No asset in the catalog for this app. Refresh the catalog or wait for "
+                "the next workflow run.",
+            )
+        )
+    asset = catalog.asset(plugin.id) or assets[0]
+    mirror = asset.get("mirror_url")
+    upstream = asset.get("upstream_url")
+    ordered = [upstream, mirror] if source == "upstream" else [mirror, upstream]
+    urls = [str(url) for url in ordered if url]
+    if not urls:
+        raise InstallError(_L("Aucune URL téléchargeable.", "No downloadable URL."))
+    return asset, urls
+
+
+def _download(
+    plugin: Plugin,
+    asset: dict[str, Any],
+    urls: list[str],
+    journal,
+    progress: Progress | None,
+) -> Path:
+    filename = str(asset.get("file") or Path(urls[0]).name)
+    target = paths.DOWNLOADS_DIR / f"{plugin.id}-{os.path.basename(filename)}"
+    digest = str(asset.get("sha256") or "")
+    size = asset.get("size")
+
+    if target.is_file() and digest and net.sha256_file(target) == digest.lower():
+        journal.emit(_L(f"Archive déjà téléchargée : {target.name}", f"Already downloaded: {target.name}"))
+        return target
+
+    last_error = ""
+    for url in urls:
+        journal.emit(_L(f"Téléchargement de {filename}…", f"Downloading {filename}…"))
+        try:
+            net.download(
+                url,
+                target,
+                sha256=digest or None,
+                expected_size=int(size) if size else None,
+                progress=progress,
+            )
+            journal.emit(
+                _L(f"Téléchargé et vérifié : {target.name}", f"Downloaded and verified: {target.name}"),
+                "done",
+            )
+            return target
+        except net.NetError as exc:
+            last_error = str(exc)
+            journal.emit(last_error, "warning")
+            target.unlink(missing_ok=True)
+
+    raise InstallError(
+        _L(
+            f"Téléchargement impossible : {last_error}",
+            f"Download failed: {last_error}",
+        )
+    )
+
+
+def _extract(archive: Path, destination: Path) -> None:
+    destination.mkdir(parents=True, exist_ok=True)
+    if zipfile.is_zipfile(archive):
+        with zipfile.ZipFile(archive) as bundle:
+            bundle.extractall(destination)
+        return
+    if tarfile.is_tarfile(archive):
+        with tarfile.open(archive) as bundle:
+            try:
+                bundle.extractall(destination, filter="data")
+            except TypeError:  # Python < 3.12
+                bundle.extractall(destination)
+        return
+    raise InstallError(
+        _L(f"Format d'archive non reconnu : {archive.name}", f"Unsupported archive: {archive.name}")
+    )
+
+
+def _find_binary(root: Path, name: str) -> Path | None:
+    if not root.is_dir():
+        return None
+    candidates: list[Path] = []
+    for path in root.rglob("*"):
+        if not path.is_file():
+            continue
+        if name and path.name == name:
+            candidates.append(path)
+        elif path.suffix == ".AppImage":
+            candidates.append(path)
+    if not candidates and name:
+        for path in root.rglob(f"*{name}*"):
+            if path.is_file():
+                candidates.append(path)
+    if not candidates:
+        executables = [path for path in root.rglob("*") if path.is_file() and os.access(path, os.X_OK)]
+        candidates = executables
+    if not candidates:
+        return None
+    candidates.sort(key=lambda path: (len(path.parts), path.name))
+    binary = candidates[0]
+    if not os.access(binary, os.X_OK):
+        os.chmod(binary, 0o755)
+    return binary
+
+
+def _desktop_entry(plugin: Plugin, binary: Path) -> None:
+    if not plugin.install.get("desktop_entry", True):
+        return
+    categories = str(plugin.install.get("desktop_categories") or "Game;")
+    icon = ICONS.get(plugin.kind, "applications-games")
+    comment = plugin.description.replace("\n", " ").strip()
+    content = (
+        "[Desktop Entry]\n"
+        "Type=Application\n"
+        "Version=1.0\n"
+        f"Name={plugin.name}\n"
+        f"Comment={comment}\n"
+        f'Exec="{binary}"\n'
+        f"Icon={icon}\n"
+        "Terminal=false\n"
+        f"Categories={categories}\n"
+        f"X-EmuCenter-Id={plugin.id}\n"
+    )
+    desktop = paths.desktop_entry_path(plugin.id)
+    desktop.parent.mkdir(parents=True, exist_ok=True)
+    desktop.write_text(content, encoding="utf-8")
+    os.chmod(desktop, 0o644)
+    try:
+        subprocess.run(
+            ["update-desktop-database", str(desktop.parent)],
+            capture_output=True,
+            timeout=10,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        pass
+
+
+def _run_hook(plugin: Plugin, key: str, journal) -> None:
+    script = hook_path(plugin, key)
+    if script is None:
+        return
+    journal.emit(_L(f"Hook {key} : {script.name}", f"{key} hook: {script.name}"))
+    code = journal.run(
+        ["bash", str(script)],
+        env={
+            "EMU_CENTER_ID": plugin.id,
+            "EMU_CENTER_DIR": str(paths.installed_dir(plugin.id)),
+            "EMU_CENTER_CONFIG": str(plugin.dir_path("config") or ""),
+            "EMU_CENTER_BIOS": str(plugin.dir_path("bios") or ""),
+        },
+    )
+    if code:
+        journal.emit(_L(f"Hook {key} terminé avec le code {code}", f"{key} hook exited {code}"), "warning")
+
+
+def install(
+    plugin: Plugin,
+    catalog,
+    *,
+    source: str = "mirror",
+    journal,
+    progress: Progress | None = None,
+) -> InstallResult:
+    """Installe ou met à jour un logiciel. Lève ``InstallError`` en cas d'échec."""
+    paths.ensure_dirs()
+    mode = plugin.mode
+    if mode in ("external", "bios"):
+        raise InstallError(
+            _L(
+                "Cette entrée ne s'installe pas : les fichiers sont fournis par l'utilisateur.",
+                "This entry is not installable: files are user-provided.",
+            )
+        )
+    if mode == "flatpak":
+        flatpak_id = str((plugin.data.get("exec") or {}).get("flatpak_id") or "")
+        if not flatpak_id:
+            raise InstallError(_L("Identifiant Flatpak manquant.", "Missing Flatpak ID."))
+        code = journal.run(["flatpak", "install", "--user", "-y", flatpak_id])
+        if code:
+            raise InstallError(_L("L'installation Flatpak a échoué.", "Flatpak installation failed."))
+        return InstallResult(True, _L(f"{plugin.name} installé.", f"{plugin.name} installed."), flatpak_id)
+
+    if mode == "script":
+        if hook_path(plugin, "post_install") is None:
+            raise InstallError(_L("Aucun script d'installation fourni.", "No install script provided."))
+        _run_hook(plugin, "post_install", journal)
+        return InstallResult(True, _L(f"{plugin.name} installé.", f"{plugin.name} installed."))
+
+    version = catalog.version(plugin.id)
+    if not version:
+        raise InstallError(
+            _L("Version inconnue : le catalogue n'a pas encore cette entrée.", "Unknown version: catalog has no entry yet.")
+        )
+
+    asset, urls = _select_asset(plugin, catalog, source)
+    archive = _download(plugin, asset, urls, journal, progress)
+
+    target = paths.installed_dir(plugin.id)
+    target.mkdir(parents=True, exist_ok=True)
+    update = bool(installed_version(plugin.id))
+
+    if mode == "appimage":
+        name = plugin.binary_name or str(asset.get("file") or "application.AppImage")
+        binary = target / name
+        shutil.copy2(archive, binary)
+        os.chmod(binary, 0o755)
+    elif mode == "archive":
+        files_dir = target / "files"
+        if files_dir.exists():
+            shutil.rmtree(files_dir)
+        journal.emit(_L("Extraction de l'archive…", "Extracting archive…"))
+        _extract(archive, files_dir)
+        found = _find_binary(files_dir, plugin.binary_name)
+        if found is None:
+            raise InstallError(
+                _L(
+                    "Binaire introuvable dans l'archive ; vérifie le nom du fichier dans le plugin.",
+                    "Binary not found in the archive; check the plugin binary name.",
+                )
+            )
+        binary = found
+    else:
+        raise InstallError(
+            _L(f"Mode d'installation non pris en charge : {mode}", f"Unsupported install mode: {mode}")
+        )
+
+    manifest = {
+        "schema": 1,
+        "id": plugin.id,
+        "name": plugin.name,
+        "version": version,
+        "mode": mode,
+        "source": (asset.get("mirror_url") if source != "upstream" else asset.get("upstream_url")) or "",
+        "file": archive.name,
+        "sha256": str(asset.get("sha256") or ""),
+        "size": asset.get("size"),
+        "binary": str(binary.relative_to(target)),
+        "installed_at": dt.datetime.now().isoformat(timespec="seconds"),
+        "plugin_version": plugin.version,
+    }
+    paths.install_manifest(plugin.id).write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    _desktop_entry(plugin, binary)
+    _run_hook(plugin, "post_install", journal)
+
+    message = (
+        _L(f"{plugin.name} mis à jour vers {version}.", f"{plugin.name} updated to {version}.")
+        if update
+        else _L(f"{plugin.name} {version} installé.", f"{plugin.name} {version} installed.")
+    )
+    journal.emit(message, "done")
+    return InstallResult(True, message, version)
+
+
+def _safe_remove(path: Path) -> bool:
+    """Supprime un dossier de données uniquement s'il est sous le home de l'utilisateur."""
+    try:
+        resolved = path.resolve()
+        home = Path.home().resolve()
+    except OSError:
+        return False
+    if resolved == home or home not in resolved.parents:
+        return False
+    if resolved.is_dir():
+        shutil.rmtree(resolved, ignore_errors=True)
+    elif resolved.exists():
+        resolved.unlink(missing_ok=True)
+    return True
+
+
+def uninstall(plugin: Plugin, *, remove_data: bool = False, journal=None) -> InstallResult:
+    target = paths.installed_dir(plugin.id)
+    desktop = paths.desktop_entry_path(plugin.id)
+    if not target.exists() and not desktop.exists():
+        return InstallResult(False, _L(f"{plugin.name} n'est pas installé.", f"{plugin.name} is not installed."))
+
+    if journal:
+        _run_hook(plugin, "pre_uninstall", journal)
+    desktop.unlink(missing_ok=True)
+    if target.exists():
+        shutil.rmtree(target, ignore_errors=True)
+    if remove_data:
+        for key in ("config", "data", "bios"):
+            path = plugin.dir_path(key)
+            if path and _safe_remove(path) and journal:
+                journal.emit(_L(f"Dossier supprimé : {path}", f"Removed folder: {path}"))
+
+    if journal:
+        journal.emit(_L(f"{plugin.name} désinstallé.", f"{plugin.name} uninstalled."), "done")
+    return InstallResult(True, _L(f"{plugin.name} désinstallé.", f"{plugin.name} uninstalled."))

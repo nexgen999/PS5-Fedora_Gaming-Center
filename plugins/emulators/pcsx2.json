@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "pcsx2",
+  "kind": "emulator",
+  "name": "PCSX2",
+  "publisher": "PCSX2 Team",
+  "description": "Émulateur PlayStation 2.",
+  "description_en": "PlayStation 2 emulator.",
+  "category": "playstation",
+  "systems": [
+    "PS2"
+  ],
+  "homepage": "https://pcsx2.net/",
+  "repo": "PCSX2/pcsx2",
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "release": {
+    "asset_pattern": "\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "pcsx2.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/PCSX2",
+    "data": null,
+    "bios": "~/.config/PCSX2/bios"
+  },
+  "bios": {
+    "required": true,
+    "files": [
+      {
+        "path": "scph10000.bin",
+        "sha256": null,
+        "note": "BIOS PS2 (dumb de votre console)."
+      },
+      {
+        "path": "scph39001.bin",
+        "sha256": null,
+        "note": "BIOS PS2 américain, si votre console est NTSC-U."
+      }
+    ],
+    "notes_fr": "Le BIOS PS2 doit être extrait de votre propre console. PCSX2 le détecte dans son dossier bios.",
+    "notes_en": "The PS2 BIOS must be dumped from your own console. PCSX2 detects it in its bios folder."
+  },
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "7ced90409918"
+}

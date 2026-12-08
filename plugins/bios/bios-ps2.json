@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "bios-ps2",
+  "kind": "bios",
+  "name": "BIOS PlayStation 2",
+  "publisher": "Sony (non redistribuable)",
+  "description": "Fichiers BIOS PlayStation 2 attendus par PCSX2.",
+  "description_en": "PlayStation 2 BIOS files expected by PCSX2.",
+  "category": "bios",
+  "systems": [
+    "PS2"
+  ],
+  "homepage": null,
+  "repo": null,
+  "license": "Propriétaire",
+  "icon": null,
+  "mirror": false,
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "external",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": null,
+    "data": null,
+    "bios": "~/.config/PCSX2/bios"
+  },
+  "bios": {
+    "required": true,
+    "files": [
+      {
+        "path": "scph10000.bin",
+        "sha256": null,
+        "note": "BIOS PS2 Japon."
+      },
+      {
+        "path": "scph39001.bin",
+        "sha256": null,
+        "note": "BIOS PS2 NTSC-U."
+      }
+    ],
+    "notes_fr": "Aucun BIOS n'est distribué par Emu Center. Extrayez-le de votre propre console.",
+    "notes_en": "Emu Center does not distribute BIOS files. Dump it from your own console."
+  },
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "683192d9b08a"
+}

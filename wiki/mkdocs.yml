@@ -1,0 +1,158 @@
+site_name: Emu Center Wiki
+site_description: Documentation d'Emu Center — émulateurs, front-ends, BIOS et utilitaires sous Fedora.
+site_url: https://nexgen999.github.io/PS5-Fedora_Emu-Center/wiki/
+repo_url: https://github.com/nexgen999/PS5-Fedora_Emu-Center
+repo_name: nexgen999/PS5-Fedora_Emu-Center
+
+theme:
+  name: shadcn
+  custom_dir: overrides
+  icon: assets/fedora.svg
+  locale: fr
+  show_title: true
+  show_stargazers: true
+  hide_source_files: true
+  pygments_style:
+    light: shadcn-light
+    dark: github-dark
+  # Requis : avec `pymdownx.arithmatex`, le thème plante si katex_options vaut null.
+  katex_options: {}
+  accent: "#3C6EB4"
+
+extra_css:
+  - css/emu-center.css
+  - css/builds.css
+
+extra_javascript:
+  - js/lang-switch.js
+
+nav:
+  - "Accueil": index.md
+  - "Bienvenue":
+    - "Présentation du projet": bienvenue/presentation.md
+    - "Fonctionnalités": bienvenue/fonctionnalites.md
+    - "Liens utiles": bienvenue/liens-utiles.md
+  - "Installation":
+    - "Prérequis": installation/prerequis.md
+    - "Installer Emu Center": installation/installation.md
+    - "Premier lancement": installation/premier-lancement.md
+    - "Désinstallation": installation/desinstallation.md
+  - "Utilisation":
+    - "L'interface": utilisation/interface.md
+    - "Émulateurs": utilisation/emulateurs.md
+    - "Front-ends": utilisation/frontends.md
+    - "BIOS": utilisation/bios.md
+    - "Utilitaires": utilisation/utilitaires.md
+    - "Dossiers": utilisation/dossiers.md
+  - "Catalogue et plugins":
+    - "Fonctionnement": catalogue/fonctionnement.md
+    - "Ajouter un dépôt": catalogue/ajouter-un-depot.md
+    - "Miroir des assets": catalogue/miroir.md
+    - "Workflow": catalogue/workflow.md
+  - "Plugins":
+    - "Écrire un plugin": plugins/ecrire-un-plugin.md
+    - "Schéma d'un plugin": plugins/schema.md
+    - "Hooks": plugins/hooks.md
+  - "Mises à jour":
+    - "Application": mises-a-jour/application.md
+    - "Catalogue": mises-a-jour/catalogue.md
+    - "Dépannage": mises-a-jour/depannage.md
+  - "FAQ": faq.md
+  - "Contribuer": contribuer.md
+  - "Le wiki":
+    - "Installation du wiki": le-wiki/installation.md
+    - "Personnalisation": le-wiki/personnalisation.md
+    - "Écrire une page": le-wiki/redaction.md
+
+plugins:
+  - search:
+      lang: [fr, en]
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: false
+      reconfigure_search: true
+      languages:
+        - locale: fr
+          name: Français
+          default: true
+          build: true
+        - locale: en
+          name: English
+          build: true
+          theme:
+            locale: en
+          nav_translations:
+            "Accueil": "Home"
+            "Bienvenue": "Welcome"
+            "Présentation du projet": "Project overview"
+            "Fonctionnalités": "Features"
+            "Liens utiles": "Useful links"
+            "Installation": "Installation"
+            "Prérequis": "Requirements"
+            "Installer Emu Center": "Installing Emu Center"
+            "Premier lancement": "First launch"
+            "Désinstallation": "Uninstallation"
+            "Utilisation": "Usage"
+            "L'interface": "The interface"
+            "Émulateurs": "Emulators"
+            "Front-ends": "Front-ends"
+            "BIOS": "BIOS"
+            "Utilitaires": "Utilities"
+            "Dossiers": "Folders"
+            "Catalogue et plugins": "Catalog and plugins"
+            "Fonctionnement": "How it works"
+            "Ajouter un dépôt": "Adding a repository"
+            "Miroir des assets": "Asset mirror"
+            "Workflow": "Workflow"
+            "Plugins": "Plugins"
+            "Écrire un plugin": "Writing a plugin"
+            "Schéma d'un plugin": "Plugin schema"
+            "Hooks": "Hooks"
+            "Mises à jour": "Updates"
+            "Application": "Application"
+            "Catalogue": "Catalog"
+            "Dépannage": "Troubleshooting"
+            "FAQ": "FAQ"
+            "Contribuer": "Contributing"
+            "Le wiki": "The wiki"
+            "Installation du wiki": "Wiki setup"
+            "Personnalisation": "Customization"
+            "Écrire une page": "Writing a page"
+
+  # mkdocs-video doit passer avant glightbox, sinon la vidéo est aussi
+  # transformée en lien de lightbox (iframe dans un <a>).
+  - mkdocs-video:
+      is_video: false
+  - glightbox:
+      skip_classes: ["de-icon"]
+      touchNavigation: true
+      loop: false
+      effect: zoom
+      slide_effect: slide
+      zoomable: true
+      draggable: true
+      auto_caption: true
+  - minify:
+      minify_html: true
+      minify_css: true
+      minify_js: true
+
+markdown_extensions:
+  - attr_list
+  - admonition
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - fenced_code
+  - codehilite:
+      guess_lang: false
+      css_class: codehilite
+  - pymdownx.snippets
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.blocks.caption
+  - pymdownx.blocks.details
+  - pymdownx.blocks.tab

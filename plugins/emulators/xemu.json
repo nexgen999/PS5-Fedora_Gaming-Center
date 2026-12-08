@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "xemu",
+  "kind": "emulator",
+  "name": "xemu",
+  "publisher": "xemu Project",
+  "description": "Émulateur Xbox original.",
+  "description_en": "Original Xbox emulator.",
+  "category": "xbox",
+  "systems": [
+    "Xbox"
+  ],
+  "homepage": "https://xemu.app/",
+  "repo": "xemu-project/xemu",
+  "license": "GPL-2.0",
+  "icon": null,
+  "mirror": true,
+  "release": {
+    "asset_pattern": "\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "xemu.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/xemu",
+    "data": null,
+    "bios": "~/.local/share/xemu/xemu"
+  },
+  "bios": {
+    "required": true,
+    "files": [
+      {
+        "path": "mcpx_1.0.bin",
+        "sha256": null,
+        "note": "MCPX boot ROM, extrait de votre console."
+      },
+      {
+        "path": "Complex_4627v1.03.bin",
+        "sha256": null,
+        "note": "BIOS Xbox."
+      }
+    ],
+    "notes_fr": "xemu exige le MCPX et le BIOS de votre propre Xbox.",
+    "notes_en": "xemu requires the MCPX and BIOS dumped from your own Xbox."
+  },
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "e85bacb3d017"
+}

@@ -1,0 +1,70 @@
+{% if nav|length > 1 %}
+
+{% if config.theme.topbar_sections %}
+{% set current = nav|active_section|attr('children') %}
+{% else %}
+{% set current = nav %}
+{% endif %}
+
+{% if not current %}
+{# when there is not active section, keep only the top level pages #}
+{% set current = nav|selectattr("is_page") %}
+{% endif %}
+
+{% set pages = current|selectattr("is_page")|sort(attribute="meta.order") %}
+{% set sections = current|rejectattr("is_page")|list %}
+
+{% if pages|length > 0 %}
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2 pt-6">
+    <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+        <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+            {% for p in pages %}
+            {# warning: do not use 'page' attribute to avoid conflicts. It is used for url filter notably #}
+            {% with sidebar_item = p %}
+            {% include "templates/sidebar_item.html" %}
+            {% endwith %}
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endif %}
+
+{% for section in sections %}
+{% if section.children %}
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    {# Surcharge locale : la catégorie de premier niveau est un bouton
+       dépliable, ouvert seulement quand elle est active. #}
+    <button data-slot="sidebar-group-label" data-sidebar="group-label" type="button"
+        class="peer/menu-button group/menu-button flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground w-full cursor-pointer"
+        aria-expanded="{{ 'true' if section.active else 'false' }}"
+        data-state="{% if section.active %}open{% else %}closed{% endif %}"
+        onclick="this.setAttribute('data-state', this.getAttribute('data-state') === 'closed' ? 'open' : 'closed'); this.setAttribute('aria-expanded', this.getAttribute('data-state') === 'open')">
+        <span class="min-w-0 flex-1 truncate">{{ section.title }}</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-chevron-right ml-auto transition-[stroke,rotate] duration-200 group-data-[state=open]/menu-button:rotate-90 group-data-[state=closed]/menu-button:stroke-muted-foreground">
+            <path d="m9 18 6-6-6-6"></path>
+        </svg>
+    </button>
+    <div data-state="open" data-slot="collapsible-content"
+        class="grid grid-rows-[0fr] transition-[grid-template-rows] peer-data-[state=open]/menu-button:grid-rows-[1fr] py-0.5">
+        <ul data-slot="sidebar-menu" data-sidebar="menu"
+            class="flex w-full min-w-0 flex-col gap-0.5 overflow-hidden">
+            {% for sidebar_item in section.children %}
+            {% if sidebar_item.children %}
+            {% include "templates/sidebar_section.html" %}
+            {% else %}
+            {% include "templates/sidebar_item.html" %}
+            {% endif %}
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endif %}
+{% endfor %}
+
+
+{% endif %}
+<div
+    class="sticky -bottom-1 z-10 h-16 shrink-0 bg-gradient-to-t from-background via-background/80 to-background/50 blur-xs">
+</div>

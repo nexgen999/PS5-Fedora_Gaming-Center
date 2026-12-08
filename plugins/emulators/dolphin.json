@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "id": "dolphin",
+  "kind": "emulator",
+  "name": "Dolphin",
+  "publisher": "Dolphin Team",
+  "description": "Émulateur GameCube et Wii.",
+  "description_en": "GameCube and Wii emulator.",
+  "category": "nintendo",
+  "systems": [
+    "GameCube",
+    "Wii"
+  ],
+  "homepage": "https://dolphin-emu.org/",
+  "repo": "dolphin-emu/dolphin",
+  "license": "GPL-2.0",
+  "icon": null,
+  "mirror": true,
+  "release": {
+    "asset_pattern": "\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "dolphin-emu.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/dolphin-emu",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "3809d808f6d4"
+}

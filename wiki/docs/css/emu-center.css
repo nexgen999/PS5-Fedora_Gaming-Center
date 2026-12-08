@@ -1,0 +1,416 @@
+/* ==========================================================================
+   Thème Emu Center Wiki — palette Fedora, typographie et mise en page
+   ========================================================================== */
+
+/* Polices Fedora : Montserrat pour les titres, Open Sans pour le texte */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap");
+
+/* --- Palette Fedora (couleurs officielles de la marque) -------------------
+   Fedora Dark Blue  #294172   Fedora Blue       #3C6EB4
+   New Fedora Blue   #51A2DA   Fedora Blue 5     #E8EFF8
+   Friends Magenta   #DB3279   Features Orange   #E59728
+   ------------------------------------------------------------------------- */
+
+:root {
+  --background: #ffffff;
+  --foreground: #1c2740;
+  --card: #ffffff;
+  --card-foreground: #1c2740;
+  --popover: #ffffff;
+  --popover-foreground: #1c2740;
+
+  /* Liens, boutons, éléments actifs : Fedora Blue (5.1:1 sur blanc) */
+  --primary: #3c6eb4;
+  --primary-foreground: #ffffff;
+
+  --secondary: #e8eff8;
+  --secondary-foreground: #294172;
+  --muted: #f1f5fb;
+  --muted-foreground: #566a8c;
+  --accent: #e8eff8;
+  --accent-foreground: #294172;
+  --destructive: #db3279;
+  --border: #d8e1ee;
+  --input: #d8e1ee;
+  --ring: #51a2da;
+
+  --sidebar: #f4f7fc;
+  --sidebar-foreground: #294172;
+  --sidebar-primary: #3c6eb4;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e8eff8;
+  --sidebar-accent-foreground: #294172;
+  --sidebar-border: #d8e1ee;
+  --sidebar-ring: #51a2da;
+}
+
+.dark {
+  --background: #101827;
+  --foreground: #e8eff8;
+  --card: #16203a;
+  --card-foreground: #e8eff8;
+  --popover: #16203a;
+  --popover-foreground: #e8eff8;
+
+  /* En sombre, New Fedora Blue garde un contraste confortable */
+  --primary: #51a2da;
+  --primary-foreground: #0b1220;
+
+  --secondary: #1f2c4a;
+  --secondary-foreground: #e8eff8;
+  --muted: #1a2438;
+  --muted-foreground: #a8b6cc;
+  --accent: #1f2c4a;
+  --accent-foreground: #e8eff8;
+  --destructive: #db3279;
+  --border: rgba(232, 239, 248, 0.14);
+  --input: rgba(232, 239, 248, 0.18);
+  --ring: #51a2da;
+
+  --sidebar: #14203a;
+  --sidebar-foreground: #d8e1ee;
+  --sidebar-primary: #51a2da;
+  --sidebar-primary-foreground: #0b1220;
+  --sidebar-accent: #1f2c4a;
+  --sidebar-accent-foreground: #e8eff8;
+  --sidebar-border: rgba(232, 239, 248, 0.14);
+  --sidebar-ring: #51a2da;
+}
+
+/* Accent Fedora pour le bouton « copier la page » et les badges */
+:root {
+  --theme-accent: #3c6eb4;
+}
+
+/* --- Mise en page : grande zone de documentation -------------------------
+   Le thème fixe la colonne de navigation à 288 px (style inline sur
+   [data-slot="sidebar-wrapper"]) et ajoute une colonne de sommaire à droite.
+   On ramène la navigation à 240 px et on masque le sommaire « Sur cette page »
+   pour que la documentation occupe toute la largeur restante.
+   ------------------------------------------------------------------------- */
+[data-slot="sidebar-wrapper"] {
+  --sidebar-width: 16rem !important; /* 256px : les menus profonds restent lisibles */
+}
+
+[data-slot="sidebar"] {
+  --sidebar-menu-width: 100% !important;
+}
+
+/* Sommaire « Sur cette page » désactivé (ce n'est pas obligatoire) */
+[data-slot="docs"] > .ml-auto {
+  display: none;
+}
+
+/* Le contenu prend toute la place restante, avec une marge de respiration */
+[data-slot="docs"] > .flex {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+[data-slot="docs"] article {
+  max-width: none;
+}
+
+/* --- Typographie ---------------------------------------------------------- */
+/* Le thème annule la marge de tous les h2 du contenu
+   (`article .typography>div:first-child>h2`), pas seulement celle du premier :
+   les titres se retrouvent collés au paragraphe précédent. On rétablit une marge
+   au-dessus des titres de section, sauf pour le tout premier. */
+article .typography > div:first-child > h2 {
+  margin-top: 2.5rem;
+}
+
+article .typography > div:first-child > h2:first-child {
+  margin-top: 0;
+}
+:root {
+  --font-sans: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+/* Texte de documentation un peu plus grand et plus aéré, pour la lecture */
+[data-slot="docs"] {
+  font-size: 1.0625rem; /* 17px au lieu de 15px */
+  line-height: 1.7;
+}
+
+.typography p,
+.typography li,
+.typography blockquote,
+.typography td,
+.typography th {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.typography h1,
+.typography h2,
+.typography h3,
+.typography h4,
+.typography h5,
+.typography h6,
+#page-header h1,
+[data-slot="sidebar-group-label"] {
+  font-family: "Montserrat", var(--font-sans);
+  letter-spacing: -0.01em;
+}
+
+/* Navigation latérale un peu plus lisible */
+[data-slot="sidebar"] {
+  font-size: 0.95rem;
+}
+
+[data-slot="sidebar"] [data-slot="sidebar-menu"],
+[data-slot="sidebar"] a {
+  font-size: 0.95rem;
+}
+
+/* --- Barre latérale : libellés longs et menus profonds --------------------
+   Le thème fige la hauteur des entrées (30 px) et des catégories (32 px) : dès
+   qu'un libellé passe sur deux lignes, il déborde sur l'entrée suivante. On
+   rend les hauteurs extensibles, on garde un interligne serré, on resserre
+   l'indentation des sous-niveaux et on aère la colonne.
+   ------------------------------------------------------------------------- */
+[data-slot="sidebar"] [data-slot="sidebar-menu-button"],
+[data-slot="sidebar"] [data-slot="collapsible-trigger"] {
+  height: auto;
+  min-height: 1.875rem;
+  padding-block: 0.25rem;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+[data-slot="sidebar"] [data-slot="collapsible-trigger"] {
+  min-height: 2rem;
+  padding-block: 0.3rem;
+}
+
+/* Catégories de premier niveau : cliquables, collantes pendant le défilement */
+[data-slot="sidebar"] [data-slot="sidebar-group-label"] {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: auto;
+  min-height: 2rem;
+  padding-block: 0.35rem;
+  line-height: 1.25;
+  width: 100%;
+  gap: 0.25rem;
+  cursor: pointer;
+  text-align: left;
+  background-color: var(--background);
+}
+
+[data-slot="sidebar"] [data-slot="sidebar-group-label"]:hover {
+  color: var(--sidebar-accent-foreground);
+  background-color: var(--sidebar-accent);
+}
+
+/* Un peu d'air entre deux entrées quand un libellé occupe deux lignes */
+[data-slot="sidebar"] [data-slot="sidebar-menu"],
+[data-slot="sidebar"] [data-slot="sidebar-menu-sub"] {
+  gap: 0.2rem;
+}
+
+/* Indentation plus douce : les niveaux 4 et 5 gardent de la largeur */
+[data-slot="sidebar"] [data-slot="sidebar-menu-sub"] {
+  margin-left: 0.5rem;
+  padding-left: 0.4rem;
+}
+
+/* --- Blocs de code : cadre, coloration et bouton « copier » ---------------- */
+.typography .codehilite,
+.typography .highlight {
+  position: relative;
+  margin: 1.5rem 0;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--muted);
+  overflow: hidden;
+}
+
+.typography .codehilite pre,
+.typography .highlight pre {
+  margin: 0;
+  padding: 1rem 3rem 1rem 1.1rem;
+  overflow-x: auto;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  background: transparent;
+}
+
+/* Bouton « copier » du thème, calé en haut à droite du bloc */
+.typography .codehilite > button,
+.typography .highlight > button {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--muted-foreground);
+  opacity: 0.85;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.typography .codehilite > button:hover,
+.typography .highlight > button:hover {
+  opacity: 1;
+  color: var(--primary);
+  background: var(--accent);
+}
+
+/* --- Boutons (téléchargements, liens d'action) ---------------------------- */
+.fedora-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.6rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.fedora-button:hover {
+  background: #294172;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.dark .fedora-button:hover {
+  background: #3c6eb4;
+  color: #ffffff;
+}
+
+/* --- Sélecteur de langue FR / EN (injecté par js/lang-switch.js) ---------- */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--muted);
+}
+
+.lang-switch a {
+  padding: 0.1rem 0.45rem;
+  border-radius: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+  text-decoration: none;
+}
+
+.lang-switch a:hover {
+  color: var(--primary);
+}
+
+.lang-switch a[aria-current="true"] {
+  background: var(--background);
+  color: var(--primary);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* --- En-tête : barre de recherche centrée ---------------------------------
+   Le thème place la recherche dans le groupe de droite avec une largeur fixe
+   (10rem à 16rem) et le libellé français, plus long, déborde du bouton puis
+   passe sous le sélecteur FR/EN. On sort donc la recherche du flux pour la
+   centrer dans l'en-tête, en tronquant le libellé proprement.
+   ------------------------------------------------------------------------- */
+header .container-wrapper > div {
+  position: relative;
+}
+
+header .ml-auto > div:has(#search-dialog) {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  /* Sous 1024 px le libellé est court et le logo occupe la gauche :
+     une largeur modeste évite de coller au titre du site. */
+  width: 11rem;
+}
+
+@media (min-width: 64rem) {
+  header .ml-auto > div:has(#search-dialog) {
+    width: clamp(18rem, 30vw, 24rem);
+  }
+}
+
+header .ml-auto > div:has(#search-dialog) > div,
+header button.search {
+  width: 100%;
+}
+
+header button.search {
+  overflow: hidden;
+}
+
+header button.search > span {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Libellé court sous 1024 px (point de rupture lg du thème), long au-dessus */
+header button.search > span:first-child {
+  display: none;
+}
+
+header button.search > span:last-child {
+  display: block;
+}
+
+@media (min-width: 64rem) {
+  header button.search > span:first-child {
+    display: block;
+  }
+
+  header button.search > span:last-child {
+    display: none;
+  }
+}
+
+/* Logo Fedora un peu plus visible dans la barre du haut */
+svg[role="img"] {
+  width: 1.5rem !important;
+  height: 1.5rem !important;
+  flex-shrink: 0 !important;
+}
+
+/* Lecteurs vidéo de la page « Vidéos guide » */
+.ps5-video {
+  margin: 1rem 0 2rem;
+}
+
+.ps5-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  background: #000;
+}
+
+.ps5-video img {
+  display: none;
+}
+

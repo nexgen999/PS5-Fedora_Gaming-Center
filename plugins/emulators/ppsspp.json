@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "ppsspp",
+  "kind": "emulator",
+  "name": "PPSSPP",
+  "publisher": "PPSSPP Team",
+  "description": "Émulateur PlayStation Portable.",
+  "description_en": "PlayStation Portable emulator.",
+  "category": "playstation",
+  "systems": [
+    "PSP"
+  ],
+  "homepage": "https://www.ppsspp.org/",
+  "repo": "hrydgard/ppsspp",
+  "license": "GPL-2.0",
+  "icon": null,
+  "mirror": true,
+  "release": {
+    "asset_pattern": "\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "PPSSPP.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/ppsspp",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "4105407d2aa9"
+}

@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "bios-ps3",
+  "kind": "bios",
+  "name": "Firmware PlayStation 3",
+  "publisher": "Sony (non redistribuable)",
+  "description": "Firmware PS3 (PUP) attendu par RPCS3.",
+  "description_en": "PS3 firmware (PUP) expected by RPCS3.",
+  "category": "bios",
+  "systems": [
+    "PS3"
+  ],
+  "homepage": null,
+  "repo": null,
+  "license": "Propriétaire",
+  "icon": null,
+  "mirror": false,
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "external",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": null,
+    "data": null,
+    "bios": "~/.config/rpcs3/dev_hdd0"
+  },
+  "bios": {
+    "required": true,
+    "files": [
+      {
+        "path": "dev_flash/sys/external/*",
+        "sha256": null,
+        "note": "Firmware PS3 installé depuis un fichier PUP fourni par l'utilisateur."
+      }
+    ],
+    "notes_fr": "Aucun firmware n'est distribué. Utilisez votre propre fichier PUP PS3 via le menu de RPCS3.",
+    "notes_en": "No firmware is distributed. Use your own PS3 PUP file from the RPCS3 menu."
+  },
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "1bfcc9c1f1bf"
+}
