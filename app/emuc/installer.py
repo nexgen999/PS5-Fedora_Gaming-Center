@@ -421,7 +421,10 @@ def uninstall(plugin: Plugin, *, remove_data: bool = False, journal=None) -> Ins
             )
             journal.run(command)
         else:
-            subprocess.run(command, capture_output=True, check=False)
+            try:
+                subprocess.run(command, capture_output=True, check=False)
+            except OSError:
+                pass
     desktop.unlink(missing_ok=True)
     if target.exists():
         shutil.rmtree(target, ignore_errors=True)
