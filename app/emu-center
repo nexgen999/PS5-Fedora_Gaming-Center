@@ -1,10 +1,20 @@
 #!/usr/bin/env python3
 """Lanceur d'Emu Center."""
 
+import os
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+# Le paquet `emuc` vit à côté du lanceur ; un lanceur copié ailleurs
+# (/usr/local/bin) doit quand même retrouver l'installation.
+CANDIDATES = [
+    Path(__file__).resolve().parent,
+    Path(os.environ.get("EMU_CENTER_APP_DIR") or "/opt/emu-center/app"),
+]
+for candidate in CANDIDATES:
+    if (candidate / "emuc" / "__init__.py").is_file():
+        sys.path.insert(0, str(candidate))
+        break
 
 from emuc.app import main  # noqa: E402
 

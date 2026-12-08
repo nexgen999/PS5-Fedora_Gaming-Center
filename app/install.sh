@@ -88,7 +88,9 @@ if [ -d "$REPO_ROOT/catalog" ]; then
     cp -a "$REPO_ROOT/catalog" "$PREFIX/app/bundled/catalog"
 fi
 
-install -m 0755 "$PREFIX/app/emu-center" "$BIN"
+# Lien symbolique, pas une copie : le lanceur résout son chemin réel et
+# retrouve ainsi le paquet emuc installé dans $PREFIX/app.
+ln -sfn "$PREFIX/app/emu-center" "$BIN"
 install -m 0644 "$PREFIX/app/emu-center.desktop" "$DESKTOP"
 chmod 0755 "$PREFIX/app/emu-center"
 
@@ -106,4 +108,11 @@ update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
 
 VERSION="$(cat "$PREFIX/app/version.txt" 2>/dev/null || echo "0.0.0")"
 echo "Emu Center $VERSION installé dans $PREFIX."
+# Vérification rapide : le lanceur doit trouver le paquet emuc.
+if "$BIN" --version >/dev/null 2>&1; then
+    echo "Lanceur vérifié : emu-center $VERSION"
+else
+    echo "Attention : le lanceur n'a pas répondu correctement." >&2
+    echo "Diagnostic : python3 -c 'import gi' && $BIN --version" >&2
+fi
 echo "Lance-le depuis le menu des applications ou avec : emu-center"
