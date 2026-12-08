@@ -33,7 +33,7 @@
     "extract": null
   },
   "exec": {
-    "flatpak_id": null,
+    "flatpak_id": "io.github.ryubing.Ryujinx",
     "command": null
   },
   "dirs": {
@@ -69,5 +69,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "3763a170e78e"
+  "plugin_version": "71c12bdf11c8"
 }

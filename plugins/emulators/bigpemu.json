@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "bigpemu",
+  "kind": "emulator",
+  "name": "BigPEmu",
+  "publisher": "Rich Whitehouse",
+  "description": "Émulateur Atari Jaguar.",
+  "description_en": "Atari Jaguar emulator.",
+  "category": "other",
+  "systems": [
+    "Atari Jaguar"
+  ],
+  "homepage": "https://richwhitehouse.com/index.php?content=inc_projects.php",
+  "repo": null,
+  "license": "Propriétaire (gratuit)",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "com.richwhitehouse.BigPEmu",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/com.richwhitehouse.BigPEmu",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "2bb3151e1876"
+}

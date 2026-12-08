@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "pokemmo",
+  "kind": "pcapp",
+  "name": "PokeMMO",
+  "publisher": "PokeMMO",
+  "description": "MMO multijoueur basé sur les jeux Pokémon.",
+  "description_en": "Multiplayer MMO based on Pokémon games.",
+  "category": "pcapp",
+  "systems": [
+    "NDS",
+    "GBA"
+  ],
+  "homepage": "https://pokemmo.com/",
+  "repo": null,
+  "license": "Propriétaire (gratuit)",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "com.pokemmo.PokeMMO",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/com.pokemmo.PokeMMO",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "daf83186bb12"
+}

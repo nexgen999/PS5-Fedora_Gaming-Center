@@ -2,11 +2,32 @@
   "schema": 1,
   "plugins": [
     {
+      "id": "amiberry",
+      "kind": "emulator",
+      "path": "plugins/emulators/amiberry.json",
+      "plugin_version": "1d687c6e395f",
+      "sha256": "98d24e05aa4f3189694900f50e33b6cd764831da7db0ac8bc3f54f77360837bc"
+    },
+    {
+      "id": "ares",
+      "kind": "emulator",
+      "path": "plugins/emulators/ares.json",
+      "plugin_version": "533f2965a979",
+      "sha256": "5264d7b85fa83760c8c543bcfc76492fb8ed2573a64439c076642c8a514889fe"
+    },
+    {
       "id": "azahar",
       "kind": "emulator",
       "path": "plugins/emulators/azahar.json",
       "plugin_version": "b3a0af7ee525",
       "sha256": "43201b1c4d094a0f8ff278901e7bb1931bfdf21231884f1269d976b38d66f8d1"
+    },
+    {
+      "id": "bigpemu",
+      "kind": "emulator",
+      "path": "plugins/emulators/bigpemu.json",
+      "plugin_version": "2bb3151e1876",
+      "sha256": "9880952ee761515b1cc85bf870bb126842046c096e92efc98c15430d8d7df4fd"
     },
     {
       "id": "bios-ps1",
@@ -30,6 +51,13 @@
       "sha256": "7ae0c9c305eefe87b13a6c215dcff365979c10a1f3e84272bb8f4f78c2059d3f"
     },
     {
+      "id": "blastem",
+      "kind": "emulator",
+      "path": "plugins/emulators/blastem.json",
+      "plugin_version": "555b19006a25",
+      "sha256": "03764b87a28bd15acc0d820e6e8dfa6a7a8ab2b2269a89e4f246c699449b5edd"
+    },
+    {
       "id": "bottles",
       "kind": "pcapp",
       "path": "plugins/pcapps/bottles.json",
@@ -42,6 +70,13 @@
       "path": "plugins/tools/boxbuddy.json",
       "plugin_version": "6346fb70aa6c",
       "sha256": "fe11ef5e4b5f45e9d2f13bcbd1d33075874e77f2804250456375f3a508a3fda0"
+    },
+    {
+      "id": "bsnes",
+      "kind": "emulator",
+      "path": "plugins/emulators/bsnes.json",
+      "plugin_version": "5b96ef2106c2",
+      "sha256": "4f3bc14cb4fac428eb4b2c4e0e8528a0901e27112907277ff78cdfff149f2adc"
     },
     {
       "id": "cemu",
@@ -79,6 +114,13 @@
       "sha256": "8362be397653c731841703f6307b1ea4f2b040691b790dc70cb10eff48da3888"
     },
     {
+      "id": "dosbox",
+      "kind": "emulator",
+      "path": "plugins/emulators/dosbox.json",
+      "plugin_version": "fcbd744e17aa",
+      "sha256": "8d1914532876d5e9a5ab0bb1585bb259609037c33b689485f201a732ef18726f"
+    },
+    {
       "id": "dosbox-x",
       "kind": "emulator",
       "path": "plugins/emulators/dosbox-x.json",
@@ -96,8 +138,8 @@
       "id": "eden",
       "kind": "emulator",
       "path": "plugins/emulators/eden.json",
-      "plugin_version": "43eeb640e9d1",
-      "sha256": "ea07be6e31d0ae55fb692cf2a7e30b430d0cdfc52202a6a19e0ac0dec74d7b7a"
+      "plugin_version": "37942a731559",
+      "sha256": "02650571ecdea502a05f94cd8b4448df2f2b03727ff9227b2354d4360a69f931"
     },
     {
       "id": "eden-nightly",
@@ -107,11 +149,25 @@
       "sha256": "4c53a314854b686415d43d84ce81b6fa79c2850f53f59080fb91a56bbf665eb7"
     },
     {
+      "id": "emulicious",
+      "kind": "emulator",
+      "path": "plugins/emulators/emulicious.json",
+      "plugin_version": "c7140c8d8d37",
+      "sha256": "1d698a4a296b1e3ac6e3d957b56a89f997c9588741d493098278df67ba048937"
+    },
+    {
       "id": "es-de",
       "kind": "frontend",
       "path": "plugins/frontends/es-de.json",
       "plugin_version": "380829c01e28",
       "sha256": "73a994ff5103ad5fedbf434aa60fc0a2ee196b7a406799469c6eee47f60fdd3f"
+    },
+    {
+      "id": "fightcade",
+      "kind": "pcapp",
+      "path": "plugins/pcapps/fightcade.json",
+      "plugin_version": "823d2401f5b4",
+      "sha256": "eccabfd39ba07e841e8ad06f37f4912572e0edd2bc976f5927fac6012511e528"
     },
     {
       "id": "flatseal",
@@ -135,6 +191,20 @@
       "sha256": "fbe378dd819248a754a0b7746eb625d35317d374bf2f388d6e70519e4523fa53"
     },
     {
+      "id": "gbe-plus",
+      "kind": "emulator",
+      "path": "plugins/emulators/gbe-plus.json",
+      "plugin_version": "e4ac7e7860ac",
+      "sha256": "eaf4d13c4d848a4d6485638cbd87a88a4e91fe5e7c3f44b18f83c422d075dc8c"
+    },
+    {
+      "id": "gopher64",
+      "kind": "emulator",
+      "path": "plugins/emulators/gopher64.json",
+      "plugin_version": "8251ac74767d",
+      "sha256": "0e919c1bf35080d019a090e581af3ec3b93ec9b794bbd71ff12eaee0c5735266"
+    },
+    {
       "id": "goverlay",
       "kind": "pcapp",
       "path": "plugins/pcapps/goverlay.json",
@@ -154,6 +224,13 @@
       "path": "plugins/pcapps/itch.json",
       "plugin_version": "b63505ee036c",
       "sha256": "5a2438ac43ca0385ac80679d778ac6cc886d0fe7ad7c0f51a460d6e490c987d6"
+    },
+    {
+      "id": "kega-fusion",
+      "kind": "emulator",
+      "path": "plugins/emulators/kega-fusion.json",
+      "plugin_version": "d55d146eb626",
+      "sha256": "bca4f52bcf74bcf5518b39d9c73a91d8be2c430dcf46c08e5788fc652a1f1fd2"
     },
     {
       "id": "lichii",
@@ -177,11 +254,25 @@
       "sha256": "17105bc8b660671394ad16f84cd7e728b4cd7537217242356b8122bcb01fd03a"
     },
     {
+      "id": "m64py",
+      "kind": "frontend",
+      "path": "plugins/frontends/m64py.json",
+      "plugin_version": "1f3c7d572ce2",
+      "sha256": "163c4993e8b32958115666669d43956e62f998d72aedacbdf829a36e5835b96b"
+    },
+    {
       "id": "mame",
       "kind": "emulator",
       "path": "plugins/emulators/mame.json",
       "plugin_version": "050c10be35de",
       "sha256": "56c447a6d864317c11b253f2503ec97d68ca8913dde5bb8a967c47dfd2189ec8"
+    },
+    {
+      "id": "mednaffe",
+      "kind": "frontend",
+      "path": "plugins/frontends/mednaffe.json",
+      "plugin_version": "f5745923143a",
+      "sha256": "e4177093d234a18ecf5b2290dab118d4a6b88889b5e367ccf0f66e5589ddf9c7"
     },
     {
       "id": "melonds",
@@ -203,6 +294,20 @@
       "path": "plugins/pcapps/minigalaxy.json",
       "plugin_version": "e78fef1f4c0e",
       "sha256": "d8bb94a8014aafa85e103dfe4ae9947c64f3d3efa5f3bd1448b0228fd33c9acc"
+    },
+    {
+      "id": "missingno",
+      "kind": "emulator",
+      "path": "plugins/emulators/missingno.json",
+      "plugin_version": "7ee800fb60f6",
+      "sha256": "ddcf121328b6994cfe3f8b66b966ac8f0564dbb583ebad6df44af525be430f8f"
+    },
+    {
+      "id": "modloader64",
+      "kind": "tool",
+      "path": "plugins/tools/modloader64.json",
+      "plugin_version": "fdd464cad8db",
+      "sha256": "bfeacf014153e363a2270417f3c4dc4e1f6d0b3a06df6455778691d5cb47d642"
     },
     {
       "id": "neostation",
@@ -233,6 +338,13 @@
       "sha256": "ceeb891017cfff65e79c3b862dae0c2c3f1bc35c2afbe3829dbb7187eb4d46b4"
     },
     {
+      "id": "parallel-launcher",
+      "kind": "emulator",
+      "path": "plugins/emulators/parallel-launcher.json",
+      "plugin_version": "37c5f8130103",
+      "sha256": "10a03e774109c68dd4a57a474f04e8f694efb6a381b04038f9bfb2ff4c6581e5"
+    },
+    {
       "id": "pcsx2",
       "kind": "emulator",
       "path": "plugins/emulators/pcsx2.json",
@@ -252,6 +364,13 @@
       "path": "plugins/emulators/play-emu.json",
       "plugin_version": "e74e70456772",
       "sha256": "0729aff664fcbed181b58f62d38afa6ec7e7ba2a114dc53153b48417e3aeae1f"
+    },
+    {
+      "id": "pokemmo",
+      "kind": "pcapp",
+      "path": "plugins/pcapps/pokemmo.json",
+      "plugin_version": "daf83186bb12",
+      "sha256": "680ce5c5e403e08e3ace61d0fdeb802d6a15fbc75a85592507cfd9e40423dff2"
     },
     {
       "id": "ppsspp",
@@ -282,6 +401,13 @@
       "sha256": "92fad54bc448ed263ddfb0dcfcfb79b5a239d1d43aa4eaab9e78469d9d80a8ff"
     },
     {
+      "id": "punes",
+      "kind": "emulator",
+      "path": "plugins/emulators/punes.json",
+      "plugin_version": "ef62efdee6c8",
+      "sha256": "d849078a2d1b4b5fe7a4797d927dd3a5242e05f56729d2b043310d6e4d2ff9f6"
+    },
+    {
       "id": "retroarch",
       "kind": "frontend",
       "path": "plugins/frontends/retroarch.json",
@@ -306,8 +432,15 @@
       "id": "ryubing",
       "kind": "emulator",
       "path": "plugins/emulators/ryubing.json",
-      "plugin_version": "3763a170e78e",
-      "sha256": "0719c1ee21150662d10da424c67410de43501093ce5715074b39adedac7ae048"
+      "plugin_version": "71c12bdf11c8",
+      "sha256": "dfb9bafe16adeaa66cf536d0fc6f6fe3a1421c781651102080633599f25ca23c"
+    },
+    {
+      "id": "sameboy",
+      "kind": "emulator",
+      "path": "plugins/emulators/sameboy.json",
+      "plugin_version": "1efd1b2f3238",
+      "sha256": "2fdeaa04bfd3f36cdd9acbc148cfa7498a23949cc546b1677c66351c0b624eed"
     },
     {
       "id": "shadps4",
@@ -357,6 +490,27 @@
       "path": "plugins/emulators/stella.json",
       "plugin_version": "0f1c85f90b20",
       "sha256": "948efdd97d177f6109882d10130e5ae725ca5047ad23b75ad4e9742f67ac13c5"
+    },
+    {
+      "id": "supermodel",
+      "kind": "emulator",
+      "path": "plugins/emulators/supermodel.json",
+      "plugin_version": "0f131bda93d8",
+      "sha256": "a92881ceb133c8aca1ee15c21de0c2655f93301afc424266bc30b1dd325181c3"
+    },
+    {
+      "id": "vbam",
+      "kind": "emulator",
+      "path": "plugins/emulators/vbam.json",
+      "plugin_version": "44a37f0f3e80",
+      "sha256": "aa7e862ae697bb7c55edbad3942f528f1064996924586cdde10a159620fd4973"
+    },
+    {
+      "id": "vice",
+      "kind": "emulator",
+      "path": "plugins/emulators/vice.json",
+      "plugin_version": "3d00b8b4da44",
+      "sha256": "9f6c43f4db469eba202f525394d06ef90e7d8a4766b234b626b420e7569d78a2"
     },
     {
       "id": "vita3k",

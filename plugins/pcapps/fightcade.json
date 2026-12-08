@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "fightcade",
+  "kind": "pcapp",
+  "name": "Fightcade",
+  "publisher": "Fightcade",
+  "description": "Jeu en ligne sur les classiques de l'arcade.",
+  "description_en": "Play arcade classics online.",
+  "category": "pcapp",
+  "systems": [
+    "Arcade"
+  ],
+  "homepage": "https://www.fightcade.com/",
+  "repo": null,
+  "license": "Propriétaire (gratuit)",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "com.fightcade.Fightcade",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/com.fightcade.Fightcade",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "823d2401f5b4"
+}

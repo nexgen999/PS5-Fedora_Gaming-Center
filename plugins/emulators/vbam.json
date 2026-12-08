@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "vbam",
+  "kind": "emulator",
+  "name": "VisualBoyAdvance-M",
+  "publisher": "VBA-M Team",
+  "description": "Émulateur Game Boy Advance compatible et mature.",
+  "description_en": "Mature, high-compatibility Game Boy Advance emulator.",
+  "category": "nintendo",
+  "systems": [
+    "GBA",
+    "GB",
+    "GBC"
+  ],
+  "homepage": "https://vba-m.com/",
+  "repo": null,
+  "license": "GPL-2.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "com.vba_m.visualboyadvance-m",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/com.vba_m.visualboyadvance-m",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "44a37f0f3e80"
+}

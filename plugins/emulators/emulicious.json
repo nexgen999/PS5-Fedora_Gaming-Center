@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "id": "emulicious",
+  "kind": "emulator",
+  "name": "Emulicious",
+  "publisher": "Emulicious",
+  "description": "Émulateur multi-systèmes avec débogueur.",
+  "description_en": "Multi-system emulator with debugger.",
+  "category": "other",
+  "systems": [
+    "GB",
+    "GBC",
+    "GBA",
+    "Master System",
+    "Game Gear",
+    "MSX"
+  ],
+  "homepage": "https://emulicious.net/",
+  "repo": null,
+  "license": "Propriétaire (gratuit)",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "net.emulicious.Emulicious",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/net.emulicious.Emulicious",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "c7140c8d8d37"
+}

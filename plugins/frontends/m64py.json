@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "m64py",
+  "kind": "frontend",
+  "name": "M64Py",
+  "publisher": "Mupen64Plus",
+  "description": "Interface graphique pour Mupen64Plus.",
+  "description_en": "Graphical front-end for Mupen64Plus.",
+  "category": "frontend",
+  "systems": [
+    "N64"
+  ],
+  "homepage": "https://github.com/mupen64plus/mupen64plus-ui-python",
+  "repo": null,
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "net.sourceforge.m64py.M64Py",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/net.sourceforge.m64py.M64Py",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "1f3c7d572ce2"
+}

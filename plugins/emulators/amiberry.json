@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "amiberry",
+  "kind": "emulator",
+  "name": "Amiberry",
+  "publisher": "BlitterStudio",
+  "description": "Émulateur Amiga optimisé.",
+  "description_en": "Optimized Amiga emulator.",
+  "category": "other",
+  "systems": [
+    "Amiga"
+  ],
+  "homepage": "https://amiberry.com/",
+  "repo": null,
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "com.blitterstudio.amiberry",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/com.blitterstudio.amiberry",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "1d687c6e395f"
+}

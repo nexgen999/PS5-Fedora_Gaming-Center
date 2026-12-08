@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "gbe-plus",
+  "kind": "emulator",
+  "name": "GB Enhanced+",
+  "publisher": "shonumi",
+  "description": "Émulateur Game Boy avec fonctions réseau et périphériques.",
+  "description_en": "Game Boy family emulator with networking and peripherals.",
+  "category": "nintendo",
+  "systems": [
+    "GB",
+    "GBC",
+    "GBA"
+  ],
+  "homepage": "https://github.com/shonumi/gbe-plus",
+  "repo": null,
+  "license": "GPL-2.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "com.github.shonumi.gbe-plus",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/com.github.shonumi.gbe-plus",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "e4ac7e7860ac"
+}

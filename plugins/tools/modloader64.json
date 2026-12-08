@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "modloader64",
+  "kind": "tool",
+  "name": "ModLoader64",
+  "publisher": "Hylian Modding",
+  "description": "Chargement de mods en réseau pour jeux Nintendo 64.",
+  "description_en": "Network-capable mod loading for Nintendo 64 games.",
+  "category": "outil",
+  "systems": [
+    "N64"
+  ],
+  "homepage": "https://modloader64.com/",
+  "repo": null,
+  "license": "MIT",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;Utility;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "com.hylianmodding.modloader64",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/com.hylianmodding.modloader64",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "fdd464cad8db"
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "sameboy",
+  "kind": "emulator",
+  "name": "SameBoy",
+  "publisher": "Lior Halphon",
+  "description": "Émulateur Game Boy et Game Boy Color très précis.",
+  "description_en": "Accurate Game Boy and Game Boy Color emulator.",
+  "category": "nintendo",
+  "systems": [
+    "GB",
+    "GBC"
+  ],
+  "homepage": "https://sameboy.github.io/",
+  "repo": null,
+  "license": "MIT",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "io.github.sameboy.SameBoy",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/io.github.sameboy.SameBoy",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "1efd1b2f3238"
+}

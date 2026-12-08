@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "vice",
+  "kind": "emulator",
+  "name": "VICE",
+  "publisher": "VICE Team",
+  "description": "Émulateur Commodore polyvalent.",
+  "description_en": "Versatile Commodore emulator.",
+  "category": "other",
+  "systems": [
+    "Commodore 64",
+    "C128",
+    "VIC-20"
+  ],
+  "homepage": "https://vice-emu.sourceforge.io/",
+  "repo": null,
+  "license": "GPL-2.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "net.sf.VICE",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/net.sf.VICE",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "3d00b8b4da44"
+}

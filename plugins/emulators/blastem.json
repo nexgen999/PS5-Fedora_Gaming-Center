@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "blastem",
+  "kind": "emulator",
+  "name": "BlastEm",
+  "publisher": "retrodev",
+  "description": "Émulateur Sega Mega Drive et Master System.",
+  "description_en": "Sega Mega Drive and Master System emulator.",
+  "category": "sega",
+  "systems": [
+    "Mega Drive",
+    "Master System"
+  ],
+  "homepage": "https://www.retrodev.com/blastem/",
+  "repo": null,
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "com.retrodev.blastem",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/com.retrodev.blastem",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "555b19006a25"
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "ares",
+  "kind": "emulator",
+  "name": "ares",
+  "publisher": "ares emulator",
+  "description": "Suite d'émulation multi-consoles (Nintendo, Sega…).",
+  "description_en": "Multi-system console emulation suite.",
+  "category": "multi",
+  "systems": [
+    "Multi-systèmes"
+  ],
+  "homepage": "https://ares-emu.net/",
+  "repo": null,
+  "license": "ISC",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "dev.ares.ares",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/dev.ares.ares",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "533f2965a979"
+}

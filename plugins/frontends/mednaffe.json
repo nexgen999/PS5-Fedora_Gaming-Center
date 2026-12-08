@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "mednaffe",
+  "kind": "frontend",
+  "name": "Mednaffe",
+  "publisher": "AmatCoder",
+  "description": "Interface graphique pour Mednafen.",
+  "description_en": "Graphical front-end for Mednafen.",
+  "category": "frontend",
+  "systems": [
+    "Multi-systèmes"
+  ],
+  "homepage": "https://github.com/AmatCoder/mednaffe",
+  "repo": null,
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "com.github.AmatCoder.mednaffe",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/com.github.AmatCoder.mednaffe",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "f5745923143a"
+}

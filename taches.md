@@ -313,8 +313,8 @@ uninstall: True | reste: False | desktop: False
   arcade/autres), **Installés**, **Addons**.
 - Bouton **Télécharger** avec choix de la source : AppImage du dépôt d'origine,
   miroir du projet, ou Flatpak Flathub.
-- `sources.yml` : 55 entrées (+9 émulateurs Flathub, +13 apps PC & Gaming, +4 outils,
-  +RetroDECK), catégories `sony`/`microsoft`, icônes `plugins/icons/<id>.png`.
+- `sources.yml` : 77 entrées (33 émulateurs Flathub, 15 apps PC & Gaming, 8 outils,
+  7 front-ends, 3 BIOS), catégories `sony`/`microsoft`, icônes `plugins/icons/<id>.png`.
 - Miroir repensé : tous les assets dans la release **`latest`**, copie de secours dans
   **`backup`**, release **`addons`** pour les packs BIOS/jeux ; un dépôt disparu
   conserve son dernier asset (`frozen`).

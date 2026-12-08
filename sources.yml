@@ -435,6 +435,7 @@ apps:
 
   # --- Nintendo Switch / Switch 2 --------------------------------------------
   - id: eden
+    flatpak_id: dev.eden_emu.eden
     name: Eden (stable)
     kind: emulator
     category: nintendo
@@ -502,6 +503,7 @@ apps:
     hooks: {post_install: null, pre_uninstall: null}
 
   - id: ryubing
+    flatpak_id: io.github.ryubing.Ryujinx
     name: Ryubing (Ryujinx)
     kind: emulator
     category: nintendo
@@ -1292,3 +1294,336 @@ apps:
     mode: flatpak
     desktop_categories: "Game;Emulator;"
     dirs: {config: "~/.var/app/com.dosbox_x.DOSBox-X", data: null, bios: null}
+
+  # ---------------------------------------------------------------------------
+  # CATALOGUE FLATHUB COMPLÉMENTAIRE (émulateurs, front-ends, gaming)
+  # ---------------------------------------------------------------------------
+  - id: bsnes
+    name: bsnes
+    kind: emulator
+    category: nintendo
+    systems: [SNES]
+    description: "Émulateur Super Nintendo orienté précision."
+    description_en: "Accuracy-focused Super Nintendo emulator."
+    publisher: bsnes-emu
+    homepage: https://github.com/bsnes-emu/bsnes
+    license: GPL-3.0
+    flatpak_id: dev.bsnes.bsnes
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/dev.bsnes.bsnes", data: null, bios: null}
+
+  - id: punes
+    name: puNES
+    kind: emulator
+    category: nintendo
+    systems: [NES]
+    description: "Émulateur NES cycle-exact."
+    description_en: "Cycle-accurate NES emulator."
+    publisher: puNES
+    homepage: https://github.com/punesemu/puNES
+    license: GPL-2.0
+    flatpak_id: io.github.punesemu.puNES
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/io.github.punesemu.puNES", data: null, bios: null}
+
+  - id: sameboy
+    name: SameBoy
+    kind: emulator
+    category: nintendo
+    systems: [GB, GBC]
+    description: "Émulateur Game Boy et Game Boy Color très précis."
+    description_en: "Accurate Game Boy and Game Boy Color emulator."
+    publisher: Lior Halphon
+    homepage: https://sameboy.github.io/
+    license: MIT
+    flatpak_id: io.github.sameboy.SameBoy
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/io.github.sameboy.SameBoy", data: null, bios: null}
+
+  - id: gbe-plus
+    name: GB Enhanced+
+    kind: emulator
+    category: nintendo
+    systems: [GB, GBC, GBA]
+    description: "Émulateur Game Boy avec fonctions réseau et périphériques."
+    description_en: "Game Boy family emulator with networking and peripherals."
+    publisher: shonumi
+    homepage: https://github.com/shonumi/gbe-plus
+    license: GPL-2.0
+    flatpak_id: com.github.shonumi.gbe-plus
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/com.github.shonumi.gbe-plus", data: null, bios: null}
+
+  - id: vbam
+    name: VisualBoyAdvance-M
+    kind: emulator
+    category: nintendo
+    systems: [GBA, GB, GBC]
+    description: "Émulateur Game Boy Advance compatible et mature."
+    description_en: "Mature, high-compatibility Game Boy Advance emulator."
+    publisher: VBA-M Team
+    homepage: https://vba-m.com/
+    license: GPL-2.0
+    flatpak_id: com.vba_m.visualboyadvance-m
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/com.vba_m.visualboyadvance-m", data: null, bios: null}
+
+  - id: gopher64
+    name: Gopher64
+    kind: emulator
+    category: nintendo
+    systems: [N64]
+    description: "Émulateur Nintendo 64 moderne avec netplay."
+    description_en: "Modern Nintendo 64 emulator with netplay."
+    publisher: gopher64
+    homepage: https://github.com/gopher64/gopher64
+    license: GPL-3.0
+    flatpak_id: io.github.gopher64.gopher64
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/io.github.gopher64.gopher64", data: null, bios: null}
+
+  - id: parallel-launcher
+    name: Parallel Launcher
+    kind: emulator
+    category: nintendo
+    systems: [N64]
+    description: "Launcher et émulateur N64 avec netplay."
+    description_en: "N64 launcher and emulator with netplay."
+    publisher: Parallel Launcher
+    homepage: https://parallel-launcher.ca/
+    license: GPL-3.0
+    flatpak_id: ca.parallel_launcher.ParallelLauncher
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/ca.parallel_launcher.ParallelLauncher", data: null, bios: null}
+
+  - id: blastem
+    name: BlastEm
+    kind: emulator
+    category: sega
+    systems: [Mega Drive, Master System]
+    description: "Émulateur Sega Mega Drive et Master System."
+    description_en: "Sega Mega Drive and Master System emulator."
+    publisher: retrodev
+    homepage: https://www.retrodev.com/blastem/
+    license: GPL-3.0
+    flatpak_id: com.retrodev.blastem
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/com.retrodev.blastem", data: null, bios: null}
+
+  - id: kega-fusion
+    name: Kega Fusion
+    kind: emulator
+    category: sega
+    systems: [Mega Drive, Master System, Game Gear]
+    description: "Émulateur Sega 8 et 16 bits."
+    description_en: "Sega 8 and 16-bit console emulator."
+    publisher: Steve Snake
+    homepage: https://www.carpeludum.com/kega-fusion/
+    license: "Propriétaire (gratuit)"
+    flatpak_id: com.carpeludum.KegaFusion
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/com.carpeludum.KegaFusion", data: null, bios: null}
+
+  - id: supermodel
+    name: Supermodel
+    kind: emulator
+    category: arcade
+    systems: [Model 3]
+    description: "Émulateur d'arcade Sega Model 3."
+    description_en: "Sega Model 3 arcade emulator."
+    publisher: Supermodel3
+    homepage: https://www.supermodel3.com/
+    license: GPL-3.0
+    flatpak_id: com.supermodel3.Supermodel
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/com.supermodel3.Supermodel", data: null, bios: null}
+
+  - id: bigpemu
+    name: BigPEmu
+    kind: emulator
+    category: other
+    systems: [Atari Jaguar]
+    description: "Émulateur Atari Jaguar."
+    description_en: "Atari Jaguar emulator."
+    publisher: Rich Whitehouse
+    homepage: https://richwhitehouse.com/index.php?content=inc_projects.php
+    license: "Propriétaire (gratuit)"
+    flatpak_id: com.richwhitehouse.BigPEmu
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/com.richwhitehouse.BigPEmu", data: null, bios: null}
+
+  - id: emulicious
+    name: Emulicious
+    kind: emulator
+    category: other
+    systems: [GB, GBC, GBA, Master System, Game Gear, MSX]
+    description: "Émulateur multi-systèmes avec débogueur."
+    description_en: "Multi-system emulator with debugger."
+    publisher: Emulicious
+    homepage: https://emulicious.net/
+    license: "Propriétaire (gratuit)"
+    flatpak_id: net.emulicious.Emulicious
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/net.emulicious.Emulicious", data: null, bios: null}
+
+  - id: amiberry
+    name: Amiberry
+    kind: emulator
+    category: other
+    systems: [Amiga]
+    description: "Émulateur Amiga optimisé."
+    description_en: "Optimized Amiga emulator."
+    publisher: BlitterStudio
+    homepage: https://amiberry.com/
+    license: GPL-3.0
+    flatpak_id: com.blitterstudio.amiberry
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/com.blitterstudio.amiberry", data: null, bios: null}
+
+  - id: ares
+    name: ares
+    kind: emulator
+    category: multi
+    systems: [Multi-systèmes]
+    description: "Suite d'émulation multi-consoles (Nintendo, Sega…)."
+    description_en: "Multi-system console emulation suite."
+    publisher: ares emulator
+    homepage: https://ares-emu.net/
+    license: ISC
+    flatpak_id: dev.ares.ares
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/dev.ares.ares", data: null, bios: null}
+
+  - id: missingno
+    name: Missingno
+    kind: emulator
+    category: multi
+    systems: [Multi-systèmes]
+    description: "Émulateur multi-systèmes avec débogueur."
+    description_en: "Multi-system emulator and debugger."
+    publisher: andyofniall
+    homepage: https://github.com/leadweedy/missingno
+    license: GPL-3.0
+    flatpak_id: net.andyofniall.missingno
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/net.andyofniall.missingno", data: null, bios: null}
+
+  - id: vice
+    name: VICE
+    kind: emulator
+    category: other
+    systems: [Commodore 64, C128, VIC-20]
+    description: "Émulateur Commodore polyvalent."
+    description_en: "Versatile Commodore emulator."
+    publisher: VICE Team
+    homepage: https://vice-emu.sourceforge.io/
+    license: GPL-2.0
+    flatpak_id: net.sf.VICE
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/net.sf.VICE", data: null, bios: null}
+
+  - id: dosbox
+    name: DOSBox
+    kind: emulator
+    category: other
+    systems: [DOS]
+    description: "Émulateur DOS classique pour les jeux d'époque."
+    description_en: "Classic DOS emulator for retro games."
+    publisher: DOSBox Team
+    homepage: https://www.dosbox.com/
+    license: GPL-2.0
+    flatpak_id: com.dosbox.DOSBox
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/com.dosbox.DOSBox", data: null, bios: null}
+
+  - id: mednaffe
+    name: Mednaffe
+    kind: frontend
+    category: frontend
+    systems: [Multi-systèmes]
+    description: "Interface graphique pour Mednafen."
+    description_en: "Graphical front-end for Mednafen."
+    publisher: AmatCoder
+    homepage: https://github.com/AmatCoder/mednaffe
+    license: GPL-3.0
+    flatpak_id: com.github.AmatCoder.mednaffe
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/com.github.AmatCoder.mednaffe", data: null, bios: null}
+
+  - id: m64py
+    name: M64Py
+    kind: frontend
+    category: frontend
+    systems: [N64]
+    description: "Interface graphique pour Mupen64Plus."
+    description_en: "Graphical front-end for Mupen64Plus."
+    publisher: Mupen64Plus
+    homepage: https://github.com/mupen64plus/mupen64plus-ui-python
+    license: GPL-3.0
+    flatpak_id: net.sourceforge.m64py.M64Py
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/net.sourceforge.m64py.M64Py", data: null, bios: null}
+
+  - id: modloader64
+    name: ModLoader64
+    kind: tool
+    category: outil
+    systems: [N64]
+    description: "Chargement de mods en réseau pour jeux Nintendo 64."
+    description_en: "Network-capable mod loading for Nintendo 64 games."
+    publisher: Hylian Modding
+    homepage: https://modloader64.com/
+    license: MIT
+    flatpak_id: com.hylianmodding.modloader64
+    mode: flatpak
+    desktop_categories: "Game;Utility;"
+    dirs: {config: "~/.var/app/com.hylianmodding.modloader64", data: null, bios: null}
+
+  - id: fightcade
+    name: Fightcade
+    kind: pcapp
+    category: pcapp
+    systems: [Arcade]
+    description: "Jeu en ligne sur les classiques de l'arcade."
+    description_en: "Play arcade classics online."
+    publisher: Fightcade
+    homepage: https://www.fightcade.com/
+    license: "Propriétaire (gratuit)"
+    flatpak_id: com.fightcade.Fightcade
+    mode: flatpak
+    desktop_categories: "Game;"
+    dirs: {config: "~/.var/app/com.fightcade.Fightcade", data: null, bios: null}
+
+  - id: pokemmo
+    name: PokeMMO
+    kind: pcapp
+    category: pcapp
+    systems: [NDS, GBA]
+    description: "MMO multijoueur basé sur les jeux Pokémon."
+    description_en: "Multiplayer MMO based on Pokémon games."
+    publisher: PokeMMO
+    homepage: https://pokemmo.com/
+    license: "Propriétaire (gratuit)"
+    flatpak_id: com.pokemmo.PokeMMO
+    mode: flatpak
+    desktop_categories: "Game;"
+    dirs: {config: "~/.var/app/com.pokemmo.PokeMMO", data: null, bios: null}

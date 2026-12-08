@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "dosbox",
+  "kind": "emulator",
+  "name": "DOSBox",
+  "publisher": "DOSBox Team",
+  "description": "Émulateur DOS classique pour les jeux d'époque.",
+  "description_en": "Classic DOS emulator for retro games.",
+  "category": "other",
+  "systems": [
+    "DOS"
+  ],
+  "homepage": "https://www.dosbox.com/",
+  "repo": null,
+  "license": "GPL-2.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "com.dosbox.DOSBox",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/com.dosbox.DOSBox",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "fcbd744e17aa"
+}

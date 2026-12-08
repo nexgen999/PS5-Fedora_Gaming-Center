@@ -33,7 +33,7 @@
     "extract": null
   },
   "exec": {
-    "flatpak_id": null,
+    "flatpak_id": "dev.eden_emu.eden",
     "command": null
   },
   "dirs": {
@@ -64,5 +64,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "43eeb640e9d1"
+  "plugin_version": "37942a731559"
 }
