@@ -208,21 +208,21 @@ def _find_binary(root: Path, name: str) -> Path | None:
 
 
 def _install_icon(plugin: Plugin) -> str:
-    """Copie l'icône du logiciel en hicolor : le dock affiche le bon logo."""
+    """Copie l'icône du logiciel et renvoie son chemin absolu pour le raccourci."""
     from . import icons  # import tardif : icons dépend de GTK
 
     source = icons.icon_path(plugin)
     fallback = ICONS.get(plugin.kind, "applications-games")
     if source is None:
         return fallback
-    name = f"{paths.APP_SLUG}-{plugin.id}"
-    target = paths.user_icon_path(name)
+    target = paths.user_icon_path(f"{paths.APP_SLUG}-{plugin.id}")
     try:
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
     except OSError:
         return fallback
-    return name
+    # Chemin absolu : le menu et le dock lisent l'icône sans cache de thème.
+    return str(target)
 
 
 def _desktop_entry(plugin: Plugin, binary: Path) -> None:
@@ -241,7 +241,7 @@ def _desktop_entry(plugin: Plugin, binary: Path) -> None:
         f"Icon={icon}\n"
         "Terminal=false\n"
         f"Categories={categories}\n"
-        f"StartupWMClass={binary.name}\n"
+        f"StartupWMClass={binary.stem or binary.name}\n"
         f"X-EmuCenter-Id={plugin.id}\n"
     )
     desktop = paths.desktop_entry_path(plugin.id)
