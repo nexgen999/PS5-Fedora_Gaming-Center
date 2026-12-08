@@ -112,10 +112,15 @@ def check_plugin(path: Path, data: object) -> None:
             if value.startswith(("http", "www.")):
                 error(f"{label} : aucun lien de téléchargement de BIOS n'est autorisé")
     else:
-        if not repo:
-            error(f"{label} : repo manquant pour kind={kind}")
-        elif not re.match(r"^[\w.-]+/[\w.-]+$", str(repo)):
+        source = data.get("source") or {}
+        direct_url = str(source.get("url") or "")
+        # Téléchargement direct accepté quand l'upstream n'a pas de releases.
+        if not repo and not direct_url:
+            error(f"{label} : repo ou source.url manquant pour kind={kind}")
+        if repo and not re.match(r"^[\w.-]+/[\w.-]+$", str(repo)):
             error(f"{label} : repo doit être au format owner/name (« {repo} »)")
+        if direct_url and not URL_RE.match(direct_url):
+            error(f"{label} : source.url invalide (« {direct_url} »)")
 
     dirs = data.get("dirs") or {}
     for key in ("config", "data", "bios"):

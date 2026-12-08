@@ -40,6 +40,25 @@
 #  dirs : chemins des dossiers de l'application (config, data, bios).
 #  `bios` : ce que l'utilisateur doit fournir lui-même (nom de fichier,
 #  empreinte SHA-256 si connue, note). Aucun de ces fichiers n'est hébergé.
+#
+#  host : domaine de l'instance Gitea/Forgejo qui héberge les releases quand le
+#  dépôt n'est pas sur GitHub (ex. git.eden-emu.dev, git.ryujinx.app).
+#  Vide = GitHub.
+#
+#  url + version : téléchargement direct, sans API de releases (ex. ES-DE).
+#  `version` est la version affichée et comparée : changez-la à la main pour
+#  publier une nouvelle version.
+#
+#  url_regex : certaines CI (Forgejo) publient une release sans asset et mettent
+#  les liens dans le corps du texte. On y cherche alors la première URL qui
+#  correspond (ex. Eden nightly).
+#
+#  rolling : true quand le tag change à chaque build (commit, nightly). La
+#  version affichée devient « <tag>-<date de publication> ».
+#
+#  flatpak_id : identifiant Flathub si l'application y est publiée. L'app
+#  propose alors AppImage (prioritaire) ET Flatpak. Vérifiez l'identifiant sur
+#  https://flathub.org avant de l'ajouter ; absent = pas de Flatpak.
 # =============================================================================
 
 version: 1
@@ -68,6 +87,7 @@ apps:
     # Linux vivent dans le dépôt rpcs3-binaries-linux (tag build-<sha>).
     repo: RPCS3/rpcs3-binaries-linux
     license: GPL-2.0
+    flatpak_id: net.rpcs3.RPCS3
     asset_pattern: '_linux64\.AppImage$'
     mode: appimage
     binary_name: rpcs3.AppImage
@@ -98,6 +118,7 @@ apps:
     homepage: https://pcsx2.net/
     repo: PCSX2/pcsx2
     license: GPL-3.0
+    flatpak_id: net.pcsx2.PCSX2
     asset_pattern: '\.AppImage$'
     mode: appimage
     binary_name: pcsx2.AppImage
@@ -131,6 +152,7 @@ apps:
     homepage: https://www.duckstation.org/
     repo: stenzek/duckstation
     license: CC-BY-NC-ND-4.0
+    flatpak_id: org.duckstation.DuckStation
     asset_pattern: 'DuckStation-x64\.AppImage$'
     mode: appimage
     binary_name: DuckStation.AppImage
@@ -164,6 +186,7 @@ apps:
     homepage: https://www.ppsspp.org/
     repo: hrydgard/ppsspp
     license: GPL-2.0
+    flatpak_id: org.ppsspp.PPSSPP
     asset_pattern: '\.AppImage$'
     mode: appimage
     binary_name: PPSSPP.AppImage
@@ -187,6 +210,7 @@ apps:
     homepage: https://dolphin-emu.org/
     repo: dolphin-emu/dolphin
     license: GPL-2.0
+    flatpak_id: org.DolphinEmu.dolphin-emu
     # Dolphin ne publie pas de release GitHub avec binaire Linux (builds sur
     # dolphin-emu.org). L'entrée reste prête : le workflow signalera l'absence
     # d'asset tant qu'une source GitHub n'existera pas.
@@ -213,6 +237,7 @@ apps:
     homepage: https://cemu.info/
     repo: cemu-project/Cemu
     license: MPL-2.0
+    flatpak_id: info.cemu.Cemu
     asset_pattern: '\.AppImage$'
     mode: appimage
     binary_name: Cemu.AppImage
@@ -236,6 +261,7 @@ apps:
     homepage: https://xemu.app/
     repo: xemu-project/xemu
     license: GPL-2.0
+    flatpak_id: app.xemu.xemu
     asset_pattern: '\.AppImage$'
     mode: appimage
     binary_name: xemu.AppImage
@@ -269,6 +295,7 @@ apps:
     homepage: https://github.com/flyinghead/flycast
     repo: flyinghead/flycast
     license: GPL-2.0
+    flatpak_id: org.flycast.Flycast
     asset_pattern: '\.AppImage$'
     mode: appimage
     binary_name: flycast.AppImage
@@ -302,6 +329,7 @@ apps:
     homepage: https://melonds.kuribo64.net/
     repo: melonDS-emu/melonDS
     license: GPL-3.0
+    flatpak_id: net.kuribo64.melonDS
     # melonDS publie l'AppImage dans une archive zip.
     asset_pattern: 'appimage-x86_64\.zip$'
     mode: archive
@@ -326,6 +354,7 @@ apps:
     homepage: https://www.mamedev.org/
     repo: mamedev/mame
     license: GPL-2.0
+    flatpak_id: org.mamedev.MAME
     # mameXXXXlx.zip = binaire Linux x86_64.
     asset_pattern: 'lx\.zip$'
     mode: archive
@@ -384,6 +413,7 @@ apps:
     homepage: https://azahar-emu.org/
     repo: azahar-emu/azahar
     license: GPL-2.0
+    flatpak_id: org.azahar_emu.Azahar
     asset_pattern: '\.AppImage$'
     mode: appimage
     binary_name: azahar.AppImage
@@ -403,6 +433,198 @@ apps:
       notes_en: "Azahar needs system files dumped from your own 3DS (user-provided)."
     hooks: {post_install: null, pre_uninstall: null}
 
+  # --- Nintendo Switch / Switch 2 --------------------------------------------
+  - id: eden
+    name: Eden (stable)
+    kind: emulator
+    category: nintendo
+    systems: [Nintendo Switch]
+    description: "Émulateur Nintendo Switch (fourche de Yuzu), version stable."
+    description_en: "Nintendo Switch emulator (Yuzu fork), stable build."
+    publisher: Eden Team
+    homepage: https://eden-emu.dev/
+    # Releases sur une instance Forgejo, pas sur GitHub.
+    host: git.eden-emu.dev
+    repo: eden-emu/eden
+    license: GPL-3.0
+    asset_pattern: 'Eden-Linux-v.*amd64-clang-pgo\.AppImage$'
+    mode: appimage
+    binary_name: Eden.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    dirs:
+      config: "~/.config/eden"
+      data: null
+      bios: "~/.local/share/eden/keys"
+    bios:
+      required: true
+      files:
+        - path: "prod.keys"
+          sha256: null
+          note: "Clés Switch (prod.keys, title.keys) extraites de votre console."
+      notes_fr: "Placez vos clés Switch dans le dossier keys d'Eden. Aucune clé n'est distribuée."
+      notes_en: "Place your Switch keys in Eden's keys folder. No key is distributed."
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: eden-nightly
+    name: Eden (nightly)
+    kind: emulator
+    category: nintendo
+    systems: [Nintendo Switch]
+    description: "Émulateur Nintendo Switch, builds nocturnes (fonctionnalités en avant-première)."
+    description_en: "Nintendo Switch emulator, nightly builds (bleeding edge)."
+    publisher: Eden Team
+    homepage: https://git.eden-emu.dev/eden-ci/nightly/releases
+    host: git.eden-emu.dev
+    repo: eden-ci/nightly
+    license: GPL-3.0
+    # Les releases nightly n'ont pas d'asset : les liens sont dans le corps.
+    # `asset_pattern` sert de repli si la CI attache un jour un asset.
+    asset_pattern: 'Eden-Linux-.*amd64-clang-pgo\.AppImage$'
+    url_regex: 'https://nightly\.eden-emu\.dev/[^\s)]*amd64-clang-pgo\.AppImage'
+    rolling: true
+    mode: appimage
+    binary_name: Eden-Nightly.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    dirs:
+      config: "~/.config/eden"
+      data: null
+      bios: "~/.local/share/eden/keys"
+    bios:
+      required: true
+      files:
+        - path: "prod.keys"
+          sha256: null
+          note: "Clés Switch (prod.keys, title.keys) extraites de votre console."
+      notes_fr: "Placez vos clés Switch dans le dossier keys d'Eden. Aucune clé n'est distribuée."
+      notes_en: "Place your Switch keys in Eden's keys folder. No key is distributed."
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: ryubing
+    name: Ryubing (Ryujinx)
+    kind: emulator
+    category: nintendo
+    systems: [Nintendo Switch]
+    description: "Émulateur Nintendo Switch, suite communautaire de Ryujinx."
+    description_en: "Nintendo Switch emulator, community continuation of Ryujinx."
+    publisher: Ryubing Project
+    homepage: https://ryujinx.app/
+    # Releases sur une instance Forgejo (git.ryujinx.app).
+    host: git.ryujinx.app
+    repo: projects/Ryubing
+    license: MIT
+    asset_pattern: '-x64\.AppImage$'
+    mode: appimage
+    binary_name: Ryujinx.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    dirs:
+      config: "~/.config/Ryujinx"
+      data: null
+      bios: "~/.config/Ryujinx/system"
+    bios:
+      required: true
+      files:
+        - path: "prod.keys"
+          sha256: null
+          note: "Clés Switch extraites de votre console."
+        - path: "title.keys"
+          sha256: null
+          note: "Clés de titres, optionnelles selon les jeux."
+      notes_fr: "Placez prod.keys et title.keys dans le dossier system de Ryubing. Aucune clé n'est distribuée."
+      notes_en: "Place prod.keys and title.keys in Ryubing's system folder. No key is distributed."
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: lichii
+    name: Lichii
+    kind: emulator
+    category: nintendo
+    systems: [Nintendo Switch 2]
+    description: "Émulateur Nintendo Switch 2 (expérimental, builds de CI)."
+    description_en: "Nintendo Switch 2 emulator (experimental, CI builds)."
+    publisher: zortos293
+    homepage: https://github.com/zortos293/Lichii
+    repo: zortos293/Lichii
+    license: GPL-3.0
+    asset_pattern: 'lichii-linux-x86_64\.AppImage$'
+    rolling: true
+    mode: appimage
+    binary_name: Lichii.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    dirs:
+      config: null
+      data: null
+      bios: null
+    bios:
+      required: true
+      files:
+        - path: "prod.keys"
+          sha256: null
+          note: "Clés Switch 2 extraites de votre console."
+      notes_fr: "Lichii est expérimental : il a besoin des clés de votre propre console."
+      notes_en: "Lichii is experimental: it needs keys dumped from your own console."
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: flycast-dojo
+    name: Flycast Dojo
+    kind: emulator
+    category: sega
+    systems: [Dreamcast, NAOMI]
+    description: "Fourche de Flycast orientée jeu en réseau (rollback netcode)."
+    description_en: "Flycast fork focused on netplay (rollback netcode)."
+    publisher: blueminder
+    homepage: https://github.com/blueminder/flycast-dojo
+    repo: blueminder/flycast-dojo
+    license: GPL-2.0
+    # L'asset Linux est un zip qui contient flycast-x86_64.AppImage.
+    asset_pattern: 'flycast-dojo-linux\.zip$'
+    mode: archive
+    binary_name: flycast-x86_64.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    dirs:
+      config: null
+      data: null
+      bios: "~/.local/share/flycast"
+    bios:
+      required: true
+      files:
+        - path: "dc_boot.bin"
+          sha256: null
+          note: "BIOS Dreamcast."
+        - path: "dc_flash.bin"
+          sha256: null
+          note: "Flash Dreamcast."
+      notes_fr: "Extrayez le BIOS de votre Dreamcast. Aucun BIOS n'est distribué."
+      notes_en: "Dump the BIOS from your Dreamcast. No BIOS is distributed."
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: xenia-canary
+    name: Xenia Canary
+    kind: emulator
+    category: xbox
+    systems: [Xbox 360]
+    description: "Émulateur Xbox 360 (branche Canary, builds de chaque commit)."
+    description_en: "Xbox 360 emulator (Canary branch, per-commit builds)."
+    publisher: Xenia Project
+    homepage: https://github.com/xenia-canary/xenia-canary
+    repo: xenia-canary/xenia-canary
+    license: BSD-3-Clause
+    asset_pattern: 'xenia_canary_linux\.AppImage$'
+    rolling: true
+    mode: appimage
+    binary_name: xenia_canary.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    dirs:
+      config: "~/.config/xenia-canary"
+      data: null
+      bios: null
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
+
   # ---------------------------------------------------------------------------
   # FRONT-ENDS
   # ---------------------------------------------------------------------------
@@ -415,9 +637,10 @@ apps:
     description_en: "Graphical front-end for your whole game library."
     publisher: ES-DE Team
     homepage: https://es-de.org/
-    # ES-DE ne publie pas ses binaires sur GitHub (téléchargement sur es-de.org).
-    # L'entrée reste prête pour le jour où une release GitHub existera.
-    repo: RetroPie/EmulationStation-DE
+    # ES-DE ne publie rien sur GitHub : l'AppImage est servi par es-de.org.
+    # Nouvelle version = mettre à jour `version` et l'URL ci-dessous.
+    url: https://packages.es-de.org/release/3.5.0/ES-DE_x64.AppImage
+    version: "3.5.0"
     license: MIT
     asset_pattern: '\.AppImage$'
     mode: appimage
@@ -426,6 +649,29 @@ apps:
     mirror: true
     dirs:
       config: "~/.emulationstation"
+      data: null
+      bios: null
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: neostation
+    name: NeoStation
+    kind: frontend
+    category: frontend
+    systems: [Multi-systèmes]
+    description: "Front-end moderne pour votre bibliothèque de jeux émulés."
+    description_en: "Modern front-end for your emulated game library."
+    publisher: misobadev
+    homepage: https://neostation.dev/
+    repo: misobadev/neostation-frontend
+    license: null
+    asset_pattern: 'neostation-linux-x86_64.*\.AppImage$'
+    mode: appimage
+    binary_name: NeoStation.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    dirs:
+      config: "~/.config/neostation"
       data: null
       bios: null
     bios: null
@@ -467,6 +713,7 @@ apps:
     homepage: https://www.retroarch.com/
     repo: libretro/RetroArch
     license: GPL-3.0
+    flatpak_id: org.libretro.RetroArch
     # RetroArch ne publie que les sources sur GitHub ; les AppImage sont sur
     # buildbot.libretro.com. Pas de miroir pour cette entrée.
     asset_pattern: '\.AppImage$'

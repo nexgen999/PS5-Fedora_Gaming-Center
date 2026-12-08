@@ -131,8 +131,13 @@ uninstall: True | reste: False | desktop: False
 
 ## Phase 4 — Catalogue et workflow miroir
 
-- [x] `sources.yml` : 21 entrées (12 émulateurs, 3 front-ends, 3 utilitaires,
+- [x] `sources.yml` : 28 entrées (18 émulateurs, 4 front-ends, 3 utilitaires,
       3 packs BIOS), en-tête explicatif.
+- [x] Dépôts hors GitHub : `host` (Forgejo/Gitea : Eden, Eden nightly, Ryubing),
+      `url` + `version` (téléchargement direct : ES-DE), `url_regex` (CI qui
+      publie ses liens dans le corps de la release), `rolling` (tags par commit).
+- [x] `flatpak_id` : 12 entrées publiées sur Flathub, proposées en alternative
+      à l'AppImage (sélecteur « Méthode d'installation » dans la page détail).
 - [x] `tools/sync_assets.py` :
   - [x] `--emit-plugins` (sources.yml → plugins + index, sans réseau) ;
   - [x] API GitHub avec `GITHUB_TOKEN`, pré-releases optionnelles, sélection
@@ -149,9 +154,11 @@ uninstall: True | reste: False | desktop: False
 - [x] `tools/validate_plugins.py` (schéma, ids, dossiers, BIOS sans URL,
       cohérence de l'index).
 - [x] `--dry-run` réel sur la liste : 17 entrées résolues, 0 erreur.
-- [ ] **Premier run réel** du workflow (nécessite le push + `contents: write`).
-- [ ] Compléter les 4 entrées sans asset GitHub (Dolphin, ES-DE, RetroArch,
-      Pegasus) : soit une source alternative, soit un `mode: script` documenté.
+- [x] **Premier run réel** du workflow (14 miroirs, `contents: write` OK).
+- [x] ES-DE : AppImage servi par `packages.es-de.org` (téléchargement direct,
+      `version` manuelle à incrémenter).
+- [ ] Compléter les entrées sans asset GitHub (Dolphin, RetroArch, Pegasus) :
+      Dolphin reste installable via Flatpak ; RetroArch et Pegasus à trancher.
 
 **Rappel** : `sources.yml` est le seul fichier à éditer pour ajouter un dépôt ;
 `plugins/` et `catalog/` sont générés.
@@ -260,7 +267,9 @@ uninstall: True | reste: False | desktop: False
 
 ### Fonctionnalités reportées
 
-- [ ] Support Flatpak comme mode de première classe (déjà amorcé : `mode: flatpak`).
+- [x] Support Flatpak comme mode de première classe : `flatpak_id` par entrée,
+      installation/désinstallation `--user`, manifeste dédié, choix de méthode
+      dans l'app (AppImage prioritaire).
 - [ ] Archives 7z et binaires en plusieurs fichiers.
 - [ ] Téléchargements parallèles + file d'attente visible.
 - [ ] Vérification/réparation d'une installation.
@@ -293,3 +302,4 @@ uninstall: True | reste: False | desktop: False
 | 2026-12-08 | Workflow | 21 plugins générés, catalogue + miroir + validate/release |
 | 2026-12-08 | Application | GTK4/Libadwaita 0.1.0, installateur testé hors GTK |
 | 2026-12-08 | Icône | Source fournie découpée en 5 tailles PNG, thème Fedora |
+| 2026-12-08 | Sources | 8 nouveaux dépôts (Eden stable/nightly, Ryubing, Lichii, Flycast Dojo, Xenia Canary, NeoStation, ES-DE) + 12 `flatpak_id` Flathub |

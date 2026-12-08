@@ -15,6 +15,11 @@
   "license": "GPL-2.0",
   "icon": null,
   "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
   "release": {
     "asset_pattern": "_linux64\\.AppImage$",
     "include_prerelease": false
@@ -28,7 +33,7 @@
     "extract": null
   },
   "exec": {
-    "flatpak_id": null,
+    "flatpak_id": "net.rpcs3.RPCS3",
     "command": null
   },
   "dirs": {
@@ -59,5 +64,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "b73995fb3905"
+  "plugin_version": "15f17f046631"
 }

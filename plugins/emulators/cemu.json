@@ -15,6 +15,11 @@
   "license": "MPL-2.0",
   "icon": null,
   "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
   "release": {
     "asset_pattern": "\\.AppImage$",
     "include_prerelease": false
@@ -28,7 +33,7 @@
     "extract": null
   },
   "exec": {
-    "flatpak_id": null,
+    "flatpak_id": "info.cemu.Cemu",
     "command": null
   },
   "dirs": {
@@ -48,5 +53,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "875caf56ad60"
+  "plugin_version": "311a26199d54"
 }

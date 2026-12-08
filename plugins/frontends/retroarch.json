@@ -15,6 +15,11 @@
   "license": "GPL-3.0",
   "icon": null,
   "mirror": false,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
   "release": {
     "asset_pattern": "\\.AppImage$",
     "include_prerelease": false
@@ -28,7 +33,7 @@
     "extract": null
   },
   "exec": {
-    "flatpak_id": null,
+    "flatpak_id": "org.libretro.RetroArch",
     "command": null
   },
   "dirs": {
@@ -53,5 +58,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "7a9fd800ef3e"
+  "plugin_version": "8671e0fa55e4"
 }

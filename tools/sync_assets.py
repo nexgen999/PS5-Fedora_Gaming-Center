@@ -109,8 +109,12 @@ def load_sources() -> tuple[dict, list[dict]]:
         mode = app.get("mode", defaults.get("mode", "appimage"))
         if mode not in MODES:
             sys.exit(f"sources.yml : mode inconnu « {mode} » pour {app_id}")
-        if kind != "bios" and not app.get("repo"):
-            sys.exit(f"sources.yml : `repo` obligatoire pour {app_id} (kind: {kind})")
+        if kind != "bios" and not (app.get("repo") or app.get("url")):
+            sys.exit(
+                f"sources.yml : `repo` ou `url` obligatoire pour {app_id} (kind: {kind})"
+            )
+        if app.get("url") and not app.get("version"):
+            sys.exit(f"sources.yml : `version` obligatoire avec `url` pour {app_id}")
         if kind == "bios" and app.get("repo"):
             log(f"⚠ {app_id} : kind=bios, le champ repo est ignoré")
             app["repo"] = None
@@ -139,6 +143,11 @@ def plugin_payload(app: dict, defaults: dict) -> dict:
         "license": app.get("license"),
         "icon": app.get("icon"),
         "mirror": bool(app.get("mirror", defaults.get("mirror", True))),
+        "source": {
+            "host": app.get("host") or "github.com",
+            "url": app.get("url"),
+            "version": app.get("version"),
+        },
         "release": {
             "asset_pattern": app.get("asset_pattern"),
             "include_prerelease": bool(
@@ -290,6 +299,28 @@ def fetch_release(repo: str, include_prerelease: bool, token: str | None) -> dic
     if not isinstance(release, dict):
         raise RuntimeError(f"{repo} : réponse inattendue de l'API GitHub")
     return release
+
+
+def fetch_release_any(app: dict, include_prerelease: bool, token: str | None) -> dict:
+    """Dernière release publiée, sur GitHub ou sur une instance Forgejo/Gitea."""
+    host = str(app.get("host") or "github.com").strip()
+    repo = str(app.get("repo") or "")
+    if host == "github.com":
+        return fetch_release(repo, include_prerelease, token)
+
+    # Jamais de jeton GitHub vers un hôte tiers.
+    releases, _ = api_get(f"https://{host}/api/v1/repos/{repo}/releases?limit=20", None)
+    if not isinstance(releases, list) or not releases:
+        raise RuntimeError(f"{repo} : aucune release publiée sur {host}")
+    published = [release for release in releases if not release.get("draft")]
+    if not include_prerelease:
+        stable = [release for release in published if not release.get("prerelease")]
+        published = stable or published
+    # Les releases de CI n'ont souvent aucun asset : on garde la plus récente.
+    for release in published:
+        if release.get("assets"):
+            return release
+    return published[0] if published else releases[0]
 
 
 def score_asset(name: str) -> int:
@@ -486,36 +517,69 @@ def sync_app(
     """Traite une application. Retourne (statut, message)."""
     app_id = app["id"]
     repo = app.get("repo")
-    if not repo:
+    direct_url = str(app.get("url") or "").strip()
+    if not repo and not direct_url:
         return "skip", "aucun dépôt (BIOS / externe)"
 
     existing = catalog["entries"].get(app_id)
     include_prerelease = bool(
         app.get("include_prerelease", defaults.get("include_prerelease", False))
     )
-    try:
-        release = fetch_release(repo, include_prerelease, options.token)
-    except urllib.error.HTTPError as error:
-        if error.code == 404:
-            return "warn", "aucune release GitHub publiée pour ce dépôt"
-        return "error", f"API GitHub : {error}"
-    except Exception as error:  # noqa: BLE001 - on isole chaque application
-        return "error", f"API GitHub : {error}"
+    release: dict = {}
+    asset: dict | None = None
 
-    tag = str(release.get("tag_name") or "").strip()
-    if not tag:
-        return "error", "release sans tag"
+    if direct_url:
+        # Téléchargement direct (pas d'API de releases), version manuelle.
+        tag = str(app.get("version") or "").strip()
+        if not tag:
+            return "error", "`version` manquante pour un téléchargement direct"
+        asset = {
+            "name": Path(urllib.parse.urlparse(direct_url).path).name,
+            "browser_download_url": direct_url,
+            "size": int(app.get("size") or 0),
+            "updated_at": None,
+        }
+    else:
+        try:
+            release = fetch_release_any(app, include_prerelease, options.token)
+        except urllib.error.HTTPError as error:
+            if error.code == 404:
+                return "warn", "aucune release publiée pour ce dépôt"
+            return "error", f"API de releases : {error}"
+        except Exception as error:  # noqa: BLE001 - on isole chaque application
+            return "error", f"API de releases : {error}"
 
-    asset = pick_asset(release, app.get("asset_pattern"))
-    if asset is None:
-        return "warn", (
-            f"aucun asset ne correspond à « {app.get('asset_pattern')} » ({tag}) "
-            "— l'entrée reste dans la liste"
-        )
+        tag = str(release.get("tag_name") or "").strip()
+        if not tag:
+            return "error", "release sans tag"
+
+        asset = pick_asset(release, app.get("asset_pattern"))
+        if asset is None and app.get("url_regex"):
+            # CI Forgejo : la release ne porte pas d'asset, mais son corps
+            # contient les liens de téléchargement.
+            match = re.search(str(app["url_regex"]), str(release.get("body") or ""))
+            if match:
+                url = match.group(0)
+                asset = {
+                    "name": Path(urllib.parse.urlparse(url).path).name,
+                    "browser_download_url": url,
+                    "size": 0,
+                    "updated_at": release.get("published_at"),
+                }
+        if asset is None:
+            return "warn", (
+                f"aucun asset ne correspond à « {app.get('asset_pattern')} » ({tag}) "
+                "— l'entrée reste dans la liste"
+            )
 
     # Version affichée / comparée : le tag, sauf pour les releases roulantes.
     version = tag
-    if tag.lower() in ROLLING_TAGS or tag.startswith("build-"):
+    rolling = (
+        bool(app.get("rolling"))
+        or tag.lower() in ROLLING_TAGS
+        or tag.startswith("build-")
+    )
+    if rolling:
         stamp = str(asset.get("updated_at") or release.get("published_at") or "")[:10]
         if stamp:
             version = f"{tag}-{stamp}"
@@ -567,7 +631,7 @@ def sync_app(
         "version": version,
         "tag": tag,
         "published_at": release.get("published_at"),
-        "notes_url": release.get("html_url"),
+        "notes_url": release.get("html_url") or app.get("homepage"),
         "mirror_tag": mirror_tag,
         "assets": [
             {

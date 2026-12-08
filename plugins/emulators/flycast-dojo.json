@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "id": "flycast-dojo",
+  "kind": "emulator",
+  "name": "Flycast Dojo",
+  "publisher": "blueminder",
+  "description": "Fourche de Flycast orientée jeu en réseau (rollback netcode).",
+  "description_en": "Flycast fork focused on netplay (rollback netcode).",
+  "category": "sega",
+  "systems": [
+    "Dreamcast",
+    "NAOMI"
+  ],
+  "homepage": "https://github.com/blueminder/flycast-dojo",
+  "repo": "blueminder/flycast-dojo",
+  "license": "GPL-2.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "flycast-dojo-linux\\.zip$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "archive",
+    "binary_name": "flycast-x86_64.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": null,
+    "data": null,
+    "bios": "~/.local/share/flycast"
+  },
+  "bios": {
+    "required": true,
+    "files": [
+      {
+        "path": "dc_boot.bin",
+        "sha256": null,
+        "note": "BIOS Dreamcast."
+      },
+      {
+        "path": "dc_flash.bin",
+        "sha256": null,
+        "note": "Flash Dreamcast."
+      }
+    ],
+    "notes_fr": "Extrayez le BIOS de votre Dreamcast. Aucun BIOS n'est distribué.",
+    "notes_en": "Dump the BIOS from your Dreamcast. No BIOS is distributed."
+  },
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "51c335101474"
+}

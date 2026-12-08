@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "neostation",
+  "kind": "frontend",
+  "name": "NeoStation",
+  "publisher": "misobadev",
+  "description": "Front-end moderne pour votre bibliothèque de jeux émulés.",
+  "description_en": "Modern front-end for your emulated game library.",
+  "category": "frontend",
+  "systems": [
+    "Multi-systèmes"
+  ],
+  "homepage": "https://neostation.dev/",
+  "repo": "misobadev/neostation-frontend",
+  "license": null,
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "neostation-linux-x86_64.*\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "NeoStation.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/neostation",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "09ea929f81fb"
+}

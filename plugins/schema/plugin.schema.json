@@ -22,6 +22,15 @@
     "license": { "type": ["string", "null"] },
     "icon": { "type": ["string", "null"] },
     "mirror": { "type": "boolean" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "host": { "type": ["string", "null"] },
+        "url": { "type": ["string", "null"] },
+        "version": { "type": ["string", "null"] }
+      }
+    },
     "release": {
       "type": "object",
       "additionalProperties": false,

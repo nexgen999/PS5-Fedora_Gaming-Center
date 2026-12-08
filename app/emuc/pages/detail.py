@@ -19,8 +19,18 @@ def build(window, plugin) -> Adw.NavigationPage:
     installed = installer.is_installed(plugin.id)
     current = installer.installed_version(plugin.id)
     available = window.catalog.version(plugin.id)
-    update = bool(installed and available and current != available)
+    update = installer.needs_update(plugin, window.catalog)
     manifest = installer.read_manifest(plugin.id) or {}
+
+    # AppImage prioritaire ; Flatpak proposé en plus s'il existe sur Flathub.
+    methods: list[str] = []
+    if plugin.mode in ("appimage", "archive"):
+        methods.append(plugin.mode)
+    if plugin.flatpak_id:
+        methods.append("flatpak")
+    method = {"value": installer.installed_method(plugin.id) or plugin.mode}
+    if method["value"] not in methods:
+        method["value"] = methods[0] if methods else plugin.mode
 
     header = common.group()
     hero = common.row(plugin.name, _subtitle(plugin), _icon(plugin))
@@ -53,7 +63,12 @@ def build(window, plugin) -> Adw.NavigationPage:
         def task(journal):
             try:
                 result = installer.install(
-                    plugin, window.catalog, source=source, journal=journal, progress=on_progress
+                    plugin,
+                    window.catalog,
+                    source=source,
+                    method=method["value"],
+                    journal=journal,
+                    progress=on_progress,
                 )
                 return result.ok, result.message
             except installer.InstallError as exc:
@@ -68,6 +83,19 @@ def build(window, plugin) -> Adw.NavigationPage:
 
         progress_row.set_visible(True)
         window.run_task(T("action.update") if update else T("action.install"), task, after)
+
+    if len(methods) > 1:
+        method_row = common.row(
+            T("detail.method"), T("detail.method_sub"), "application-x-executable-symbolic"
+        )
+        method_row.add_suffix(
+            common.dropdown(
+                [_method_label(item) for item in methods],
+                methods.index(method["value"]),
+                lambda index: method.update(value=methods[index]),
+            )
+        )
+        actions.add(method_row)
 
     label = T("action.update") if update else T("action.install")
     install_row = common.row(label, T("detail.install_sub"), "folder-download-symbolic")
@@ -114,6 +142,10 @@ def build(window, plugin) -> Adw.NavigationPage:
 
     state_group = common.group(T("detail.state"))
     state_group.add(common.row(T("detail.version_installed"), current or T("state.not_installed")))
+    if installed:
+        state_group.add(
+            common.row(T("detail.method_used"), _method_label(installer.installed_method(plugin.id)))
+        )
     state_group.add(
         common.row(
             T("detail.version_available"),
@@ -147,6 +179,10 @@ def build(window, plugin) -> Adw.NavigationPage:
 
     technical = common.group(T("detail.technical"))
     technical.add(common.row(T("detail.mode"), plugin.mode))
+    if plugin.flatpak_id:
+        technical.add(
+            common.row(T("detail.flatpak"), plugin.flatpak_id, "system-software-install-symbolic")
+        )
     technical.add(common.row(T("detail.plugin_version"), plugin.version or "—"))
     if manifest:
         technical.add(common.row(T("detail.file"), str(manifest.get("file") or "—")))
@@ -213,6 +249,14 @@ def _subtitle(plugin) -> str:
     if plugin.description:
         parts.append(plugin.description)
     return " — ".join(parts[:2]) if len(parts) > 1 else (parts[0] if parts else "")
+
+
+def _method_label(method: str) -> str:
+    return {
+        "appimage": T("detail.method.appimage"),
+        "archive": T("detail.method.archive"),
+        "flatpak": T("detail.method.flatpak"),
+    }.get(method, method or "—")
 
 
 def _icon(plugin) -> str:

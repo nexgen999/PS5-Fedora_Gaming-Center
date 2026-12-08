@@ -62,11 +62,25 @@ def installed_binary(plugin_id: str) -> Path | None:
     return binary if binary.exists() else None
 
 
+def installed_method(plugin_id: str) -> str:
+    """Méthode réellement installée : ``appimage``, ``archive`` ou ``flatpak``."""
+    manifest = read_manifest(plugin_id) or {}
+    return str(manifest.get("method") or manifest.get("mode") or "")
+
+
 def is_installed(plugin_id: str) -> bool:
+    manifest = read_manifest(plugin_id)
+    if not manifest:
+        return False
+    if installed_method(plugin_id) == "flatpak":
+        return True
     return installed_binary(plugin_id) is not None
 
 
 def needs_update(plugin: Plugin, catalog) -> bool:
+    # Une installation Flatpak est mise à jour par Flatpak, pas par le catalogue.
+    if installed_method(plugin.id) == "flatpak":
+        return False
     current = installed_version(plugin.id)
     available = catalog.version(plugin.id)
     return bool(current and available and current != available)
@@ -234,15 +248,59 @@ def _run_hook(plugin: Plugin, key: str, journal) -> None:
         journal.emit(_L(f"Hook {key} terminé avec le code {code}", f"{key} hook exited {code}"), "warning")
 
 
+def _install_flatpak(plugin: Plugin, journal) -> InstallResult:
+    """Installe depuis Flathub et enregistre un manifeste sans binaire local."""
+    flatpak_id = plugin.flatpak_id
+    if not flatpak_id:
+        raise InstallError(_L("Identifiant Flatpak manquant.", "Missing Flatpak ID."))
+    journal.emit(
+        _L(f"Installation Flatpak : {flatpak_id}", f"Flatpak install: {flatpak_id}")
+    )
+    code = journal.run(["flatpak", "install", "--user", "-y", flatpak_id])
+    if code:
+        raise InstallError(
+            _L("L'installation Flatpak a échoué.", "Flatpak installation failed.")
+        )
+    target = paths.installed_dir(plugin.id)
+    target.mkdir(parents=True, exist_ok=True)
+    manifest = {
+        "schema": 1,
+        "id": plugin.id,
+        "name": plugin.name,
+        "version": "flatpak",
+        "mode": "flatpak",
+        "method": "flatpak",
+        "flatpak_id": flatpak_id,
+        "source": f"flatpak:{flatpak_id}",
+        "file": None,
+        "sha256": None,
+        "size": None,
+        "binary": None,
+        "installed_at": dt.datetime.now().isoformat(timespec="seconds"),
+        "plugin_version": plugin.version,
+    }
+    paths.install_manifest(plugin.id).write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    message = _L(f"{plugin.name} installé (Flatpak).", f"{plugin.name} installed (Flatpak).")
+    journal.emit(message, "done")
+    return InstallResult(True, message, "flatpak")
+
+
 def install(
     plugin: Plugin,
     catalog,
     *,
     source: str = "mirror",
+    method: str | None = None,
     journal,
     progress: Progress | None = None,
 ) -> InstallResult:
-    """Installe ou met à jour un logiciel. Lève ``InstallError`` en cas d'échec."""
+    """Installe ou met à jour un logiciel. Lève ``InstallError`` en cas d'échec.
+
+    ``method`` force la méthode (``appimage``, ``archive`` ou ``flatpak``). Par
+    défaut on suit le mode du plugin : l'AppImage reste prioritaire.
+    """
     paths.ensure_dirs()
     mode = plugin.mode
     if mode in ("external", "bios"):
@@ -252,14 +310,8 @@ def install(
                 "This entry is not installable: files are user-provided.",
             )
         )
-    if mode == "flatpak":
-        flatpak_id = str((plugin.data.get("exec") or {}).get("flatpak_id") or "")
-        if not flatpak_id:
-            raise InstallError(_L("Identifiant Flatpak manquant.", "Missing Flatpak ID."))
-        code = journal.run(["flatpak", "install", "--user", "-y", flatpak_id])
-        if code:
-            raise InstallError(_L("L'installation Flatpak a échoué.", "Flatpak installation failed."))
-        return InstallResult(True, _L(f"{plugin.name} installé.", f"{plugin.name} installed."), flatpak_id)
+    if (method or mode) == "flatpak" or mode == "flatpak":
+        return _install_flatpak(plugin, journal)
 
     if mode == "script":
         if hook_path(plugin, "post_install") is None:
@@ -311,6 +363,7 @@ def install(
         "name": plugin.name,
         "version": version,
         "mode": mode,
+        "method": mode,
         "source": (asset.get("mirror_url") if source != "upstream" else asset.get("upstream_url")) or "",
         "file": archive.name,
         "sha256": str(asset.get("sha256") or ""),
@@ -353,11 +406,22 @@ def _safe_remove(path: Path) -> bool:
 def uninstall(plugin: Plugin, *, remove_data: bool = False, journal=None) -> InstallResult:
     target = paths.installed_dir(plugin.id)
     desktop = paths.desktop_entry_path(plugin.id)
-    if not target.exists() and not desktop.exists():
+    manifest = read_manifest(plugin.id) or {}
+    flatpak_id = str(manifest.get("flatpak_id") or "")
+    if not target.exists() and not desktop.exists() and not flatpak_id:
         return InstallResult(False, _L(f"{plugin.name} n'est pas installé.", f"{plugin.name} is not installed."))
 
     if journal:
         _run_hook(plugin, "pre_uninstall", journal)
+    if flatpak_id:
+        command = ["flatpak", "uninstall", "--user", "-y", flatpak_id]
+        if journal:
+            journal.emit(
+                _L(f"Désinstallation Flatpak : {flatpak_id}", f"Flatpak uninstall: {flatpak_id}")
+            )
+            journal.run(command)
+        else:
+            subprocess.run(command, capture_output=True, check=False)
     desktop.unlink(missing_ok=True)
     if target.exists():
         shutil.rmtree(target, ignore_errors=True)

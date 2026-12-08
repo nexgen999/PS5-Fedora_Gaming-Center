@@ -13,6 +13,11 @@
   "license": "MIT",
   "icon": null,
   "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
   "release": {
     "asset_pattern": "linux.*\\.tar\\.gz$",
     "include_prerelease": false
@@ -46,5 +51,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "e4f8adef8da5"
+  "plugin_version": "49582e9a2295"
 }

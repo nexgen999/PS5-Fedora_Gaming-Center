@@ -15,6 +15,11 @@
   "license": "GPL-3.0",
   "icon": null,
   "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
   "release": {
     "asset_pattern": "appimage-x86_64\\.zip$",
     "include_prerelease": false
@@ -28,7 +33,7 @@
     "extract": null
   },
   "exec": {
-    "flatpak_id": null,
+    "flatpak_id": "net.kuribo64.melonDS",
     "command": null
   },
   "dirs": {
@@ -48,5 +53,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "499e2b9baf62"
+  "plugin_version": "5a2ae6233ef8"
 }

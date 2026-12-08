@@ -16,6 +16,11 @@
   "license": "GPL-2.0",
   "icon": null,
   "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
   "release": {
     "asset_pattern": "\\.AppImage$",
     "include_prerelease": false
@@ -29,7 +34,7 @@
     "extract": null
   },
   "exec": {
-    "flatpak_id": null,
+    "flatpak_id": "org.flycast.Flycast",
     "command": null
   },
   "dirs": {
@@ -65,5 +70,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "3dc10eeb2a5a"
+  "plugin_version": "ae303d827d84"
 }

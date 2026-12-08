@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "xenia-canary",
+  "kind": "emulator",
+  "name": "Xenia Canary",
+  "publisher": "Xenia Project",
+  "description": "Émulateur Xbox 360 (branche Canary, builds de chaque commit).",
+  "description_en": "Xbox 360 emulator (Canary branch, per-commit builds).",
+  "category": "xbox",
+  "systems": [
+    "Xbox 360"
+  ],
+  "homepage": "https://github.com/xenia-canary/xenia-canary",
+  "repo": "xenia-canary/xenia-canary",
+  "license": "BSD-3-Clause",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "xenia_canary_linux\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "xenia_canary.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/xenia-canary",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "081e189a2bf4"
+}

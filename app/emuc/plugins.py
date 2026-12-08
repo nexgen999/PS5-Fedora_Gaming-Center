@@ -95,6 +95,12 @@ class Plugin:
     def repo(self) -> str:
         return str(self.data.get("repo") or "")
 
+    @property
+    def flatpak_id(self) -> str:
+        """Identifiant Flathub proposé en alternative à l'AppImage."""
+        block = self.data.get("exec")
+        return str(block.get("flatpak_id") or "") if isinstance(block, dict) else ""
+
     def dir_path(self, key: str) -> Path | None:
         return paths.expand(self.dirs.get(key))
 

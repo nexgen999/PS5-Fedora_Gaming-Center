@@ -15,6 +15,11 @@
   "license": "GPL-3.0",
   "icon": null,
   "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
   "release": {
     "asset_pattern": "\\.AppImage$",
     "include_prerelease": false
@@ -28,7 +33,7 @@
     "extract": null
   },
   "exec": {
-    "flatpak_id": null,
+    "flatpak_id": "net.pcsx2.PCSX2",
     "command": null
   },
   "dirs": {
@@ -64,5 +69,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "7ced90409918"
+  "plugin_version": "a3da9627c357"
 }

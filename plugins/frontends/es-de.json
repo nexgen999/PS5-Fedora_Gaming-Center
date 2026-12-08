@@ -11,10 +11,15 @@
     "Multi-systèmes"
   ],
   "homepage": "https://es-de.org/",
-  "repo": "RetroPie/EmulationStation-DE",
+  "repo": null,
   "license": "MIT",
   "icon": null,
   "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": "https://packages.es-de.org/release/3.5.0/ES-DE_x64.AppImage",
+    "version": "3.5.0"
+  },
   "release": {
     "asset_pattern": "\\.AppImage$",
     "include_prerelease": false
@@ -48,5 +53,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "7f27cd0fd3b3"
+  "plugin_version": "380829c01e28"
 }

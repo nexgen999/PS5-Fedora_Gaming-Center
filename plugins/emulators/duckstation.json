@@ -15,6 +15,11 @@
   "license": "CC-BY-NC-ND-4.0",
   "icon": null,
   "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
   "release": {
     "asset_pattern": "DuckStation-x64\\.AppImage$",
     "include_prerelease": false
@@ -28,7 +33,7 @@
     "extract": null
   },
   "exec": {
-    "flatpak_id": null,
+    "flatpak_id": "org.duckstation.DuckStation",
     "command": null
   },
   "dirs": {
@@ -64,5 +69,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "87a84b210f6e"
+  "plugin_version": "ea4ee3207011"
 }

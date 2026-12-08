@@ -15,6 +15,11 @@
   "license": "Propriétaire",
   "icon": null,
   "mirror": false,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
   "release": {
     "asset_pattern": null,
     "include_prerelease": false
@@ -64,5 +69,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "683192d9b08a"
+  "plugin_version": "20cacb17d4fc"
 }

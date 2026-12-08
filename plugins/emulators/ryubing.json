@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "ryubing",
+  "kind": "emulator",
+  "name": "Ryubing (Ryujinx)",
+  "publisher": "Ryubing Project",
+  "description": "Émulateur Nintendo Switch, suite communautaire de Ryujinx.",
+  "description_en": "Nintendo Switch emulator, community continuation of Ryujinx.",
+  "category": "nintendo",
+  "systems": [
+    "Nintendo Switch"
+  ],
+  "homepage": "https://ryujinx.app/",
+  "repo": "projects/Ryubing",
+  "license": "MIT",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "git.ryujinx.app",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "-x64\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "Ryujinx.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/Ryujinx",
+    "data": null,
+    "bios": "~/.config/Ryujinx/system"
+  },
+  "bios": {
+    "required": true,
+    "files": [
+      {
+        "path": "prod.keys",
+        "sha256": null,
+        "note": "Clés Switch extraites de votre console."
+      },
+      {
+        "path": "title.keys",
+        "sha256": null,
+        "note": "Clés de titres, optionnelles selon les jeux."
+      }
+    ],
+    "notes_fr": "Placez prod.keys et title.keys dans le dossier system de Ryubing. Aucune clé n'est distribuée.",
+    "notes_en": "Place prod.keys and title.keys in Ryubing's system folder. No key is distributed."
+  },
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "3763a170e78e"
+}

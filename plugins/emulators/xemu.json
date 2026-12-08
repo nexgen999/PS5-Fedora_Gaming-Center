@@ -15,6 +15,11 @@
   "license": "GPL-2.0",
   "icon": null,
   "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
   "release": {
     "asset_pattern": "\\.AppImage$",
     "include_prerelease": false
@@ -28,7 +33,7 @@
     "extract": null
   },
   "exec": {
-    "flatpak_id": null,
+    "flatpak_id": "app.xemu.xemu",
     "command": null
   },
   "dirs": {
@@ -64,5 +69,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "e85bacb3d017"
+  "plugin_version": "ea96b4f1f251"
 }

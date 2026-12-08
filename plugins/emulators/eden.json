@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "eden",
+  "kind": "emulator",
+  "name": "Eden (stable)",
+  "publisher": "Eden Team",
+  "description": "Émulateur Nintendo Switch (fourche de Yuzu), version stable.",
+  "description_en": "Nintendo Switch emulator (Yuzu fork), stable build.",
+  "category": "nintendo",
+  "systems": [
+    "Nintendo Switch"
+  ],
+  "homepage": "https://eden-emu.dev/",
+  "repo": "eden-emu/eden",
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "git.eden-emu.dev",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "Eden-Linux-v.*amd64-clang-pgo\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "Eden.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/eden",
+    "data": null,
+    "bios": "~/.local/share/eden/keys"
+  },
+  "bios": {
+    "required": true,
+    "files": [
+      {
+        "path": "prod.keys",
+        "sha256": null,
+        "note": "Clés Switch (prod.keys, title.keys) extraites de votre console."
+      }
+    ],
+    "notes_fr": "Placez vos clés Switch dans le dossier keys d'Eden. Aucune clé n'est distribuée.",
+    "notes_en": "Place your Switch keys in Eden's keys folder. No key is distributed."
+  },
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "43eeb640e9d1"
+}

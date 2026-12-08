@@ -63,7 +63,7 @@ def _plugin_row(window, plugin) -> Adw.ActionRow:
     installed = installer.is_installed(plugin.id)
     current = installer.installed_version(plugin.id)
     available = window.catalog.version(plugin.id)
-    update = bool(installed and available and current != available)
+    update = installer.needs_update(plugin, window.catalog)
 
     parts: list[str] = []
     if plugin.systems:

@@ -13,6 +13,11 @@
   "license": "GPL-3.0",
   "icon": null,
   "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
   "release": {
     "asset_pattern": "x86_64\\.AppImage$",
     "include_prerelease": false
@@ -46,5 +51,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "d52071e58df1"
+  "plugin_version": "9a8940ba1b09"
 }

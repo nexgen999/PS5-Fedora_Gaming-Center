@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "lichii",
+  "kind": "emulator",
+  "name": "Lichii",
+  "publisher": "zortos293",
+  "description": "Émulateur Nintendo Switch 2 (expérimental, builds de CI).",
+  "description_en": "Nintendo Switch 2 emulator (experimental, CI builds).",
+  "category": "nintendo",
+  "systems": [
+    "Nintendo Switch 2"
+  ],
+  "homepage": "https://github.com/zortos293/Lichii",
+  "repo": "zortos293/Lichii",
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "lichii-linux-x86_64\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "Lichii.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": null,
+    "data": null,
+    "bios": null
+  },
+  "bios": {
+    "required": true,
+    "files": [
+      {
+        "path": "prod.keys",
+        "sha256": null,
+        "note": "Clés Switch 2 extraites de votre console."
+      }
+    ],
+    "notes_fr": "Lichii est expérimental : il a besoin des clés de votre propre console.",
+    "notes_en": "Lichii is experimental: it needs keys dumped from your own console."
+  },
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "468e2ca54803"
+}
