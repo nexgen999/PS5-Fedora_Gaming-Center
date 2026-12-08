@@ -7,7 +7,8 @@ import os
 from pathlib import Path
 from typing import Any
 
-APP_NAME = "Emu Center"
+APP_NAME = "PS5 Fedora — Gaming Center"
+APP_SHORT = "Gaming Center"
 APP_ID = "io.github.nexgen999.EmuCenter"
 APP_SLUG = "emu-center"
 REPO_SLUG = "nexgen999/PS5-Fedora_Emu-Center"
@@ -40,6 +41,7 @@ APPS_DIR = DATA_HOME / "apps"
 PLUGINS_DIR = DATA_HOME / "plugins"
 CACHE_DIR = DATA_HOME / "cache"
 DOWNLOADS_DIR = CACHE_DIR / "downloads"
+ADDONS_DIR = DATA_HOME / "addons"
 LOG_DIR = STATE_HOME / "logs"
 CONFIG_FILE = CONFIG_HOME / "config.json"
 CATALOG_CACHE = CACHE_DIR / "catalog.json"
@@ -52,6 +54,14 @@ REPO_URL = f"https://github.com/{REPO_SLUG}"
 SITE_URL = "https://nexgen999.github.io/PS5-Fedora_Emu-Center/"
 WIKI_URL = f"{SITE_URL}wiki/"
 
+# Releases du miroir : tous les assets dans `latest`, copie de secours dans
+# `backup`, packs fournis par l'utilisateur dans `addons`.
+LATEST_TAG = "latest"
+BACKUP_TAG = "backup"
+ADDONS_TAG = "addons"
+MIRROR_TAGS = (LATEST_TAG, BACKUP_TAG)
+ADDONS_RELEASE_API = f"https://api.github.com/repos/{REPO_SLUG}/releases/tags/{ADDONS_TAG}"
+
 DEFAULT_CONFIG: dict[str, Any] = {
     "language": "fr",
     "source": "mirror",
@@ -61,7 +71,16 @@ DEFAULT_CONFIG: dict[str, Any] = {
 
 def ensure_dirs() -> None:
     """Crée l'arborescence XDG de l'application (idempotent)."""
-    for path in (DATA_HOME, APPS_DIR, PLUGINS_DIR, CACHE_DIR, DOWNLOADS_DIR, CONFIG_HOME, LOG_DIR):
+    for path in (
+        DATA_HOME,
+        APPS_DIR,
+        PLUGINS_DIR,
+        CACHE_DIR,
+        DOWNLOADS_DIR,
+        ADDONS_DIR,
+        CONFIG_HOME,
+        LOG_DIR,
+    ):
         path.mkdir(parents=True, exist_ok=True)
 
 

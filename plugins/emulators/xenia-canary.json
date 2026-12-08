@@ -6,7 +6,7 @@
   "publisher": "Xenia Project",
   "description": "Émulateur Xbox 360 (branche Canary, builds de chaque commit).",
   "description_en": "Xbox 360 emulator (Canary branch, per-commit builds).",
-  "category": "xbox",
+  "category": "microsoft",
   "systems": [
     "Xbox 360"
   ],
@@ -53,5 +53,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "081e189a2bf4"
+  "plugin_version": "032065638bed"
 }

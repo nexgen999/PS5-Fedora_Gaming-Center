@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "obs-studio",
+  "kind": "pcapp",
+  "name": "OBS Studio",
+  "publisher": "OBS Project",
+  "description": "Enregistrer et diffuser vos parties en direct.",
+  "description_en": "Record and live stream your gameplay.",
+  "category": "pcapp",
+  "systems": [],
+  "homepage": "https://obsproject.com/",
+  "repo": null,
+  "license": "GPL-2.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "AudioVideo;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "com.obsproject.Studio",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/com.obsproject.Studio",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "3c98ffc73825"
+}

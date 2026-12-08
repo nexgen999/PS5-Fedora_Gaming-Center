@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "protonplus",
+  "kind": "pcapp",
+  "name": "ProtonPlus",
+  "publisher": "Vysp3r",
+  "description": "Gérer les versions de Proton et de compatibilité.",
+  "description_en": "Manage Proton and compatibility tools.",
+  "category": "pcapp",
+  "systems": [],
+  "homepage": "https://github.com/Vysp3r/ProtonPlus",
+  "repo": null,
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Utility;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "com.vysp3r.ProtonPlus",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/com.vysp3r.ProtonPlus",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "df8ad4cd1320"
+}

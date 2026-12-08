@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "dosbox-x",
+  "kind": "emulator",
+  "name": "DOSBox-X",
+  "publisher": "DOSBox-X team",
+  "description": "Émulateur DOS avec son et graphismes.",
+  "description_en": "DOS emulator with sound and graphics.",
+  "category": "other",
+  "systems": [
+    "DOS"
+  ],
+  "homepage": "https://dosbox-x.com/",
+  "repo": null,
+  "license": "GPL-2.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "com.dosbox_x.DOSBox-X",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/com.dosbox_x.DOSBox-X",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "95e9eb39ec14"
+}

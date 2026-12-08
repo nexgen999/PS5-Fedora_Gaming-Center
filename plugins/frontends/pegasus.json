@@ -33,7 +33,7 @@
     "extract": null
   },
   "exec": {
-    "flatpak_id": null,
+    "flatpak_id": "org.pegasus_frontend.Pegasus",
     "command": null
   },
   "dirs": {
@@ -53,5 +53,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "d419a2b0f7e9"
+  "plugin_version": "1e0d2ef19c82"
 }

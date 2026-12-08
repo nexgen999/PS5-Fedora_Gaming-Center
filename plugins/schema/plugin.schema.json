@@ -10,7 +10,7 @@
     "schema": { "const": 1 },
     "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
     "plugin_version": { "type": "string", "pattern": "^[a-f0-9]{12}$" },
-    "kind": { "enum": ["emulator", "frontend", "bios", "tool"] },
+    "kind": { "enum": ["emulator", "frontend", "pcapp", "bios", "tool"] },
     "name": { "type": "string", "minLength": 1 },
     "publisher": { "type": ["string", "null"] },
     "description": { "type": ["string", "null"] },

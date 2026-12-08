@@ -6,7 +6,7 @@
   "publisher": "PPSSPP Team",
   "description": "Émulateur PlayStation Portable.",
   "description_en": "PlayStation Portable emulator.",
-  "category": "playstation",
+  "category": "sony",
   "systems": [
     "PSP"
   ],
@@ -53,5 +53,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "25336784cfd6"
+  "plugin_version": "dd706dd0efee"
 }

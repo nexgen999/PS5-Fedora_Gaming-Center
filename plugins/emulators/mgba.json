@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "mgba",
+  "kind": "emulator",
+  "name": "mGBA",
+  "publisher": "Vicki Pfau",
+  "description": "Émulateur Game Boy Advance, Game Boy et Color.",
+  "description_en": "Game Boy Advance, Game Boy and Color emulator.",
+  "category": "nintendo",
+  "systems": [
+    "GBA",
+    "GB",
+    "GBC"
+  ],
+  "homepage": "https://mgba.io/",
+  "repo": null,
+  "license": "MPL-2.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "io.mgba.mGBA",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/io.mgba.mGBA",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "52d66fc2894e"
+}

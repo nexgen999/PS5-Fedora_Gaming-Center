@@ -10,8 +10,11 @@ Deux modes :
                    - interroge la dernière release GitHub ;
                    - télécharge l'asset Linux correspondant à `asset_pattern` ;
                    - calcule taille + SHA-256 ;
-                   - le republie dans NOS releases (tag `assets-<id>-<tag>`) ;
+                   - le republie dans NOS releases `latest` (tous les assets) et
+                     `backup` (copie de secours, jamais supprimée) ;
                    - met à jour catalog/index.json.
+
+  La release `addons` (packs BIOS/jeux fournis à la main) est créée si besoin.
 
 Exemples :
   python tools/sync_assets.py --emit-plugins
@@ -53,9 +56,20 @@ DEFAULT_REPO = "nexgen999/PS5-Fedora_Emu-Center"
 KIND_DIRS = {
     "emulator": "emulators",
     "frontend": "frontends",
+    "pcapp": "pcapps",
     "tool": "tools",
     "bios": "bios",
 }
+# Releases du miroir : tout dans `latest`, copie de secours dans `backup`,
+# packs fournis par l'utilisateur dans `addons`.
+LATEST_TAG = "latest"
+BACKUP_TAG = "backup"
+ADDONS_TAG = "addons"
+ADDONS_NOTES = (
+    "Packs d'addons (BIOS, jeux, patchs) téléchargeables depuis Gaming Center.\n\n"
+    "Déposez simplement vos archives .zip / .tar.gz ici : l'application les liste "
+    "dans la section « Addons » et les extrait dans ~/.local/share/emu-center/addons."
+)
 MODES = {"appimage", "archive", "flatpak", "script", "external"}
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 SKIP_SUFFIXES = (
@@ -109,9 +123,12 @@ def load_sources() -> tuple[dict, list[dict]]:
         mode = app.get("mode", defaults.get("mode", "appimage"))
         if mode not in MODES:
             sys.exit(f"sources.yml : mode inconnu « {mode} » pour {app_id}")
-        if kind != "bios" and not (app.get("repo") or app.get("url")):
+        # Une entrée Flatpak seule (Flathub) n'a pas besoin de dépôt.
+        flatpak_only = bool(app.get("flatpak_id")) and mode == "flatpak"
+        if kind != "bios" and not (app.get("repo") or app.get("url")) and not flatpak_only:
             sys.exit(
-                f"sources.yml : `repo` ou `url` obligatoire pour {app_id} (kind: {kind})"
+                f"sources.yml : `repo`, `url` ou `flatpak_id` (mode flatpak) "
+                f"obligatoire pour {app_id} (kind: {kind})"
             )
         if app.get("url") and not app.get("version"):
             sys.exit(f"sources.yml : `version` obligatoire avec `url` pour {app_id}")
@@ -396,90 +413,80 @@ def gh(*args: str, token: str | None) -> subprocess.CompletedProcess:
     )
 
 
-def publish_mirror(
-    mirror_repo: str,
-    app_id: str,
-    tag: str,
-    source_repo: str,
-    file_path: Path,
-    token: str | None,
-) -> str:
-    """Publie l'asset dans une release de notre dépôt. Retourne le tag du miroir."""
-    mirror_tag = f"assets-{app_id}-{tag}"
-    title = f"{app_id} {tag} — miroir"
-    notes = f"Miroir de https://github.com/{source_repo}/releases/tag/{tag}"
-
-    if not gh_available():
-        return rest_publish_mirror(
-            mirror_repo, mirror_tag, title, notes, file_path, token
-        )
-
-    view = gh("release", "view", mirror_tag, "--repo", mirror_repo, token=token)
-    if view.returncode != 0:
+def ensure_release(
+    mirror_repo: str, tag: str, title: str, notes: str, token: str | None
+) -> None:
+    """Crée la release `tag` si elle n'existe pas encore."""
+    if gh_available():
+        view = gh("release", "view", tag, "--repo", mirror_repo, token=token)
+        if view.returncode == 0:
+            return
         created = gh(
-            "release", "create", mirror_tag,
+            "release", "create", tag,
             "--repo", mirror_repo,
             "--title", title,
             "--notes", notes,
             token=token,
         )
         if created.returncode != 0:
-            raise RuntimeError(created.stderr.strip() or "gh release create a échoué")
-    uploaded = gh(
-        "release", "upload", mirror_tag, str(file_path),
-        "--repo", mirror_repo,
-        "--clobber",
-        token=token,
-    )
-    if uploaded.returncode != 0:
-        raise RuntimeError(uploaded.stderr.strip() or "gh release upload a échoué")
-    return mirror_tag
+            raise RuntimeError(
+                created.stderr.strip() or f"création de la release {tag} impossible"
+            )
+        return
 
-
-def rest_publish_mirror(
-    mirror_repo: str,
-    mirror_tag: str,
-    title: str,
-    notes: str,
-    file_path: Path,
-    token: str | None,
-) -> str:
     if not token:
-        raise RuntimeError("ni gh ni GITHUB_TOKEN : impossible de publier le miroir")
-
-    release: dict | None = None
+        raise RuntimeError("ni gh ni GITHUB_TOKEN : impossible de créer la release")
     try:
-        data, _ = api_get(f"{GITHUB_API}/repos/{mirror_repo}/releases/tags/{mirror_tag}", token)
-        if isinstance(data, dict):
-            release = data
+        api_get(f"{GITHUB_API}/repos/{mirror_repo}/releases/tags/{tag}", token)
+        return
     except urllib.error.HTTPError as error:
         if error.code != 404:
             raise
+    body = json.dumps({"tag_name": tag, "name": title, "body": notes}).encode("utf-8")
+    request = urllib.request.Request(
+        f"{GITHUB_API}/repos/{mirror_repo}/releases",
+        data=body,
+        method="POST",
+        headers={
+            "User-Agent": USER_AGENT,
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json",
+        },
+    )
+    with urllib.request.urlopen(request, timeout=60) as response:
+        json.load(response)
 
-    if release is None:
-        body = json.dumps(
-            {"tag_name": mirror_tag, "name": title, "body": notes}
-        ).encode("utf-8")
-        request = urllib.request.Request(
-            f"{GITHUB_API}/repos/{mirror_repo}/releases",
-            data=body,
-            method="POST",
-            headers={
-                "User-Agent": USER_AGENT,
-                "Authorization": f"Bearer {token}",
-                "Accept": "application/vnd.github+json",
-                "Content-Type": "application/json",
-            },
-        )
-        with urllib.request.urlopen(request, timeout=60) as response:
-            release = json.load(response)
+
+def rest_upload(
+    repo: str,
+    tag: str,
+    file_path: Path,
+    name: str,
+    token: str | None,
+) -> None:
+    if not token:
+        raise RuntimeError("GITHUB_TOKEN manquant pour l'upload")
+    release, _ = api_get(f"{GITHUB_API}/repos/{repo}/releases/tags/{tag}", token)
     if not isinstance(release, dict) or "id" not in release:
-        raise RuntimeError("réponse GitHub invalide à la création de la release")
-
+        raise RuntimeError(f"release {tag} introuvable")
+    for asset in release.get("assets") or []:
+        if asset.get("name") == name:
+            delete = urllib.request.Request(
+                f"{GITHUB_API}/repos/{repo}/releases/assets/{asset['id']}",
+                method="DELETE",
+                headers={
+                    "User-Agent": USER_AGENT,
+                    "Authorization": f"Bearer {token}",
+                    "Accept": "application/vnd.github+json",
+                },
+            )
+            with urllib.request.urlopen(delete, timeout=60):
+                pass
     payload = file_path.read_bytes()
     upload_url = (
-        f"https://uploads.github.com/repos/{mirror_repo}/releases/"
-        f"{release['id']}/assets?name={urllib.parse.quote(file_path.name)}"
+        f"https://uploads.github.com/repos/{repo}/releases/{release['id']}/assets"
+        f"?name={urllib.parse.quote(name)}"
     )
     request = urllib.request.Request(
         upload_url,
@@ -493,18 +500,37 @@ def rest_publish_mirror(
             "Content-Length": str(len(payload)),
         },
     )
-    with urllib.request.urlopen(request, timeout=600) as response:
+    with urllib.request.urlopen(request, timeout=900) as response:
         json.load(response)
-    return mirror_tag
 
 
-# ---------------------------------------------------------------------------
-# Synchronisation
-# ---------------------------------------------------------------------------
-def mirror_url_for(mirror_repo: str, app_id: str, tag: str, filename: str) -> str:
+def upload_to_release(
+    repo: str,
+    tag: str,
+    title: str,
+    notes: str,
+    file_path: Path,
+    token: str | None,
+) -> None:
+    """Envoie (ou remplace) un asset dans une release fixe."""
+    ensure_release(repo, tag, title, notes, token)
+    if gh_available():
+        uploaded = gh(
+            "release", "upload", tag, str(file_path),
+            "--repo", repo,
+            "--clobber",
+            token=token,
+        )
+        if uploaded.returncode == 0:
+            return
+    rest_upload(repo, tag, file_path, file_path.name, token)
+
+
+def mirror_url_for(mirror_repo: str, tag: str, filename: str) -> str:
+    """URL de téléchargement d'un asset dans une release fixe du miroir."""
     return (
         f"https://github.com/{mirror_repo}/releases/download/"
-        f"assets-{app_id}-{tag}/{urllib.parse.quote(filename)}"
+        f"{tag}/{urllib.parse.quote(filename)}"
     )
 
 
@@ -519,6 +545,8 @@ def sync_app(
     repo = app.get("repo")
     direct_url = str(app.get("url") or "").strip()
     if not repo and not direct_url:
+        if app.get("flatpak_id"):
+            return "skip", "Flatpak uniquement (aucun asset à mirrorer)"
         return "skip", "aucun dépôt (BIOS / externe)"
 
     existing = catalog["entries"].get(app_id)
@@ -544,6 +572,12 @@ def sync_app(
             release = fetch_release_any(app, include_prerelease, options.token)
         except urllib.error.HTTPError as error:
             if error.code == 404:
+                if existing:
+                    # Le dépôt a disparu : on garde le dernier asset connu.
+                    existing["frozen"] = True
+                    existing["frozen_reason"] = "dépôt ou release indisponible"
+                    save_catalog(catalog)
+                    return "warn", "dépôt indisponible — dernier asset conservé"
                 return "warn", "aucune release publiée pour ce dépôt"
             return "error", f"API de releases : {error}"
         except Exception as error:  # noqa: BLE001 - on isole chaque application
@@ -584,11 +618,15 @@ def sync_app(
         if stamp:
             version = f"{tag}-{stamp}"
 
+    # Un catalogue encore pointé vers les anciennes releases `assets-*` est
+    # repris une fois pour migrer les fichiers dans `latest`.
+    migration = bool(existing) and existing.get("mirror_tag") != LATEST_TAG
     if (
         existing
         and existing.get("version") == version
         and existing.get("assets")
         and not options.force
+        and not migration
     ):
         return "skip", f"déjà à jour ({version})"
 
@@ -603,7 +641,8 @@ def sync_app(
         return "dry", f"{tag} → {asset['name']} ({declared_size} octets)"
 
     with tempfile.TemporaryDirectory(prefix=f"emu-center-{app_id}-") as temporary:
-        destination = Path(temporary) / asset["name"]
+        # Nom préfixé par l'id : tous les assets cohabitent dans `latest`.
+        destination = Path(temporary) / f"{app_id}-{asset['name']}"
         try:
             size, digest = download_asset(
                 asset["browser_download_url"], destination, options.token
@@ -612,19 +651,39 @@ def sync_app(
             return "error", f"téléchargement : {error}"
 
         mirror_ok = False
-        mirror_tag = None
+        backup_ok = False
         mirror_url = None
+        backup_url = None
         mirror_error = None
 
         if app.get("mirror", defaults.get("mirror", True)):
             try:
-                mirror_tag = publish_mirror(
-                    options.repo, app_id, tag, repo, destination, options.token
+                upload_to_release(
+                    options.repo,
+                    LATEST_TAG,
+                    "Derniers assets",
+                    "Dernières versions de tous les logiciels suivis par Gaming Center.",
+                    destination,
+                    options.token,
                 )
                 mirror_ok = True
-                mirror_url = mirror_url_for(options.repo, app_id, tag, asset["name"])
+                mirror_url = mirror_url_for(options.repo, LATEST_TAG, destination.name)
             except Exception as error:  # noqa: BLE001
                 mirror_error = str(error)
+            try:
+                upload_to_release(
+                    options.repo,
+                    BACKUP_TAG,
+                    "Sauvegarde des derniers assets",
+                    "Copie de secours conservée même si un dépôt upstream disparaît.",
+                    destination,
+                    options.token,
+                )
+                backup_ok = True
+                backup_url = mirror_url_for(options.repo, BACKUP_TAG, destination.name)
+            except Exception as error:  # noqa: BLE001
+                if mirror_error is None:
+                    mirror_error = f"backup : {error}"
 
     platform = defaults.get("platform", "linux-x86_64")
     catalog["entries"][app_id] = {
@@ -632,14 +691,18 @@ def sync_app(
         "tag": tag,
         "published_at": release.get("published_at"),
         "notes_url": release.get("html_url") or app.get("homepage"),
-        "mirror_tag": mirror_tag,
+        "mirror_tag": LATEST_TAG if mirror_ok else None,
+        "backup_tag": BACKUP_TAG if backup_ok else None,
+        "frozen": False,
         "assets": [
             {
                 "platform": platform,
                 "file": asset["name"],
+                "mirror_file": destination.name,
                 "size": size,
                 "sha256": digest,
                 "mirror_url": mirror_url,
+                "backup_url": backup_url,
                 "upstream_url": asset["browser_download_url"],
                 "mirrored_at": now() if mirror_ok else None,
                 "mirror_ok": mirror_ok,
@@ -663,7 +726,7 @@ def write_summary(results: list[tuple[str, str, str]]) -> None:
     for status, _app_id, _message in results:
         counts[status] = counts.get(status, 0) + 1
     lines = [
-        "## Sync assets Emu Center",
+        "## Sync assets Gaming Center",
         "",
         f"- ✅ mis à jour : **{counts['ok']}**",
         f"- ⏭ ignorés : **{counts['skip']}**",
@@ -679,6 +742,35 @@ def write_summary(results: list[tuple[str, str, str]]) -> None:
         lines.append(f"- {icon} `{app_id}` — {message}")
     with open(summary_path, "a", encoding="utf-8") as handle:
         handle.write("\n".join(lines) + "\n")
+
+
+ICON_URL = "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/{app_id}.png"
+ICONS_DIR = PLUGINS_DIR / "icons"
+
+
+def fetch_icons(apps: list[dict]) -> int:
+    """Icônes Flathub des entrées Flatpak, écrites dans plugins/icons/<id>.png."""
+    ICONS_DIR.mkdir(parents=True, exist_ok=True)
+    downloaded = 0
+    for app in apps:
+        flatpak_id = str(app.get("flatpak_id") or "").strip()
+        if not flatpak_id:
+            continue
+        target = ICONS_DIR / f"{app['id']}.png"
+        if target.is_file():
+            continue
+        try:
+            size, _digest = download_asset(ICON_URL.format(app_id=flatpak_id), target, None)
+        except Exception:  # noqa: BLE001 - une icône manquante n'est pas bloquante
+            target.unlink(missing_ok=True)
+            continue
+        if size:
+            downloaded += 1
+        else:
+            target.unlink(missing_ok=True)
+    if downloaded:
+        log(f"✔ {downloaded} icônes Flathub téléchargées")
+    return downloaded
 
 
 def main() -> int:
@@ -712,6 +804,9 @@ def main() -> int:
     # même avec --only : on génère donc toutes les entrées.
     emit_plugins(defaults, all_apps, dry_run=options.dry_run)
 
+    if not options.dry_run:
+        fetch_icons(all_apps)
+
     if options.emit_plugins:
         return 0
 
@@ -727,6 +822,12 @@ def main() -> int:
 
     if not options.dry_run:
         save_catalog(catalog)
+        try:
+            ensure_release(
+                options.repo, ADDONS_TAG, "Addons", ADDONS_NOTES, options.token
+            )
+        except Exception as error:  # noqa: BLE001
+            log(f"⚠ release addons : {error}")
 
     errors = sum(1 for status, _i, _m in results if status == "error")
     warnings = sum(1 for status, _i, _m in results if status == "warn")

@@ -7,7 +7,7 @@ import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 
-from gi.repository import Adw, GLib, Gtk  # noqa: E402
+from gi.repository import Adw  # noqa: E402
 
 from .. import installer, launcher  # noqa: E402
 from ..i18n import T  # noqa: E402
@@ -22,16 +22,6 @@ def build(window, plugin) -> Adw.NavigationPage:
     update = installer.needs_update(plugin, window.catalog)
     manifest = installer.read_manifest(plugin.id) or {}
 
-    # AppImage prioritaire ; Flatpak proposé en plus s'il existe sur Flathub.
-    methods: list[str] = []
-    if plugin.mode in ("appimage", "archive"):
-        methods.append(plugin.mode)
-    if plugin.flatpak_id:
-        methods.append("flatpak")
-    method = {"value": installer.installed_method(plugin.id) or plugin.mode}
-    if method["value"] not in methods:
-        method["value"] = methods[0] if methods else plugin.mode
-
     header = common.group()
     hero = common.row(plugin.name, _subtitle(plugin), _icon(plugin))
     hero.add_suffix(common.status_label(installed, update))
@@ -39,69 +29,11 @@ def build(window, plugin) -> Adw.NavigationPage:
     page.add(header)
 
     actions = common.group(T("detail.actions"))
-    progress_row = common.row(T("detail.progress"), "", "folder-download-symbolic")
-    progress = Gtk.ProgressBar(hexpand=True, valign=Gtk.Align.CENTER, show_text=True)
-    progress_row.add_suffix(progress)
-    progress_row.set_visible(False)
-
-    def on_progress(done: int, total: int | None) -> None:
-        def update_bar() -> None:
-            if total:
-                progress.set_fraction(min(done / total, 1.0))
-                progress.set_text(f"{common.human_size(done)} / {common.human_size(total)}")
-            else:
-                progress.pulse()
-
-        GLib.idle_add(update_bar)
-
-    def install_action() -> None:
-        if window.busy:
-            window.toast(T("state.busy"))
-            return
-        source = window.config.get("source", "mirror")
-
-        def task(journal):
-            try:
-                result = installer.install(
-                    plugin,
-                    window.catalog,
-                    source=source,
-                    method=method["value"],
-                    journal=journal,
-                    progress=on_progress,
-                )
-                return result.ok, result.message
-            except installer.InstallError as exc:
-                return False, str(exc)
-
-        def after(ok: bool, _message: str) -> None:
-            if ok:
-                window.pop_to_root()
-                window.refresh_section()
-            else:
-                progress_row.set_visible(False)
-
-        progress_row.set_visible(True)
-        window.run_task(T("action.update") if update else T("action.install"), task, after)
-
-    if len(methods) > 1:
-        method_row = common.row(
-            T("detail.method"), T("detail.method_sub"), "application-x-executable-symbolic"
-        )
-        method_row.add_suffix(
-            common.dropdown(
-                [_method_label(item) for item in methods],
-                methods.index(method["value"]),
-                lambda index: method.update(value=methods[index]),
-            )
-        )
-        actions.add(method_row)
-
-    label = T("action.update") if update else T("action.install")
-    install_row = common.row(label, T("detail.install_sub"), "folder-download-symbolic")
-    install_row.add_suffix(common.text_button(label, install_action, suggested=True))
-    actions.add(install_row)
-    actions.add(progress_row)
+    if plugin.kind != "bios" and plugin.mode not in ("external",):
+        label = T("action.update") if update else T("action.install")
+        install_row = common.row(label, T("detail.install_sub"), "folder-download-symbolic")
+        install_row.add_suffix(common.install_menu(window, plugin, compact=False))
+        actions.add(install_row)
 
     if installed:
         launch_row = common.row(T("action.launch"), T("detail.launch_sub"), "media-playback-start-symbolic")
@@ -120,7 +52,7 @@ def build(window, plugin) -> Adw.NavigationPage:
             common.suffix_button(
                 "user-trash-symbolic",
                 T("action.uninstall"),
-                lambda: _confirm_uninstall(window, plugin),
+                lambda: common.confirm_uninstall(window, plugin),
                 destructive=True,
             )
         )
@@ -263,39 +195,10 @@ def _icon(plugin) -> str:
     return {
         "emulator": "applications-games-symbolic",
         "frontend": "applications-multimedia-symbolic",
+        "pcapp": "input-gaming-symbolic",
         "tool": "applications-utilities-symbolic",
         "bios": "drive-harddisk-symbolic",
     }.get(plugin.kind, "application-x-executable-symbolic")
 
 
-def _confirm_uninstall(window, plugin) -> None:
-    dialog = Adw.AlertDialog(
-        heading=T("dialog.uninstall.title", name=plugin.name),
-        body=T("dialog.uninstall.body"),
-    )
-    check = Gtk.CheckButton(label=T("dialog.uninstall.remove_data"))
-    dialog.set_extra_child(check)
-    dialog.add_response("cancel", T("action.cancel"))
-    dialog.add_response("uninstall", T("action.uninstall"))
-    dialog.set_response_appearance("uninstall", Adw.ResponseAppearance.DESTRUCTIVE)
-    dialog.set_close_response("cancel")
-    dialog.set_default_response("cancel")
 
-    def on_response(_dialog, response: str) -> None:
-        if response != "uninstall":
-            return
-        remove_data = check.get_active()
-
-        def task(journal):
-            result = installer.uninstall(plugin, remove_data=remove_data, journal=journal)
-            return result.ok, result.message
-
-        def after(ok: bool, _message: str) -> None:
-            if ok:
-                window.pop_to_root()
-                window.refresh_section()
-
-        window.run_task(T("action.uninstall"), task, after)
-
-    dialog.connect("response", on_response)
-    dialog.present(window)

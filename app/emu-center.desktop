@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
 Version=1.0
-Name=Emu Center
-Comment=Installer et gérer vos émulateurs, front-ends, BIOS et utilitaires
+Name=PS5 Fedora — Gaming Center
+Comment=Émulateurs, front-ends, BIOS, jeux PC et utilitaires pour Fedora
 Exec=emu-center
 Icon=emu-center
 Terminal=false

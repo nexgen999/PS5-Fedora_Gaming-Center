@@ -10,7 +10,13 @@ from typing import Any
 
 from . import i18n, net, paths
 
-KIND_DIRS = {"emulator": "emulators", "frontend": "frontends", "tool": "tools", "bios": "bios"}
+KIND_DIRS = {
+    "emulator": "emulators",
+    "frontend": "frontends",
+    "pcapp": "pcapps",
+    "tool": "tools",
+    "bios": "bios",
+}
 KINDS = tuple(KIND_DIRS)
 
 

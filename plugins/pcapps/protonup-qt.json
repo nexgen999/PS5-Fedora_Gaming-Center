@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "protonup-qt",
+  "kind": "pcapp",
+  "name": "ProtonUp-Qt",
+  "publisher": "DavidoTek",
+  "description": "Installer Wine et les outils de compatibilité Proton.",
+  "description_en": "Install Wine and Proton compatibility tools.",
+  "category": "pcapp",
+  "systems": [],
+  "homepage": "https://github.com/DavidoTek/ProtonUp-Qt",
+  "repo": null,
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Utility;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "net.davidotek.pupgui2",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/net.davidotek.pupgui2",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "a5ee4e9b2644"
+}

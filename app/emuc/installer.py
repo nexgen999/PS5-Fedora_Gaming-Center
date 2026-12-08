@@ -22,6 +22,7 @@ Progress = Callable[[int, int | None], None]
 ICONS = {
     "emulator": "applications-games",
     "frontend": "applications-multimedia",
+    "pcapp": "input-gaming",
     "tool": "applications-utilities",
     "bios": "drive-harddisk",
 }
@@ -100,7 +101,11 @@ def _select_asset(plugin: Plugin, catalog, source: str) -> tuple[dict[str, Any],
     asset = catalog.asset(plugin.id) or assets[0]
     mirror = asset.get("mirror_url")
     upstream = asset.get("upstream_url")
-    ordered = [upstream, mirror] if source == "upstream" else [mirror, upstream]
+    backup = asset.get("backup_url")
+    if source == "upstream":
+        ordered = [upstream, mirror, backup]
+    else:
+        ordered = [mirror, backup, upstream]
     urls = [str(url) for url in ordered if url]
     if not urls:
         raise InstallError(_L("Aucune URL téléchargeable.", "No downloadable URL."))
@@ -168,6 +173,11 @@ def _extract(archive: Path, destination: Path) -> None:
     raise InstallError(
         _L(f"Format d'archive non reconnu : {archive.name}", f"Unsupported archive: {archive.name}")
     )
+
+
+def extract_archive(archive: Path, destination: Path) -> None:
+    """Extrait une archive .zip/.tar.* (utilité publique : addons)."""
+    _extract(archive, destination)
 
 
 def _find_binary(root: Path, name: str) -> Path | None:

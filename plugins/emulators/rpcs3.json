@@ -6,7 +6,7 @@
   "publisher": "RPCS3 Team",
   "description": "Émulateur open source de PlayStation 3.",
   "description_en": "Open-source PlayStation 3 emulator.",
-  "category": "playstation",
+  "category": "sony",
   "systems": [
     "PS3"
   ],
@@ -64,5 +64,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "15f17f046631"
+  "plugin_version": "0b5a253e9839"
 }

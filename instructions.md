@@ -1,4 +1,4 @@
-# Emu Center — Instructions du projet
+# PS5 Fedora — Gaming Center — Instructions du projet
 
 > Document de référence. Il décrit **ce que l'on construit, comment, et avec quelles
 > conventions**. Il fait autorité pendant la phase de construction : toute décision
@@ -10,9 +10,12 @@
 
 ## 1. Objet du projet
 
-**Emu Center** est une application Linux (Fedora) qui centralise l'installation, la
-mise à jour, la désinstallation et la configuration des **émulateurs**, des
-**frontends** et des **outils** d'émulation, en un clic, sans ligne de commande.
+**PS5 Fedora — Gaming Center** (ex-Emu Center) est une application Linux (Fedora) qui
+centralise l'installation, la mise à jour, la désinstallation et la configuration des
+**émulateurs**, des **frontends**, des **outils** d'émulation et des **applications
+gaming PC** (Steam, Heroic, Lutris, Bottles, RetroDECK…), en un clic, sans ligne de
+commande. Chaque logiciel peut être installé depuis l'AppImage de son dépôt, notre
+miroir, ou Flathub.
 
 Elle reprend l'interface et les principes du **PS5 Fedora Manager**
 (`https://github.com/nexgen999/ps5-fedora-manager`) : fenêtre GTK4 / Libadwaita,

@@ -27,6 +27,7 @@ SCHEMA_FILE = PLUGINS_DIR / "schema" / "plugin.schema.json"
 KIND_DIRS = {
     "emulator": "emulators",
     "frontend": "frontends",
+    "pcapp": "pcapps",
     "tool": "tools",
     "bios": "bios",
 }
@@ -115,8 +116,11 @@ def check_plugin(path: Path, data: object) -> None:
         source = data.get("source") or {}
         direct_url = str(source.get("url") or "")
         # Téléchargement direct accepté quand l'upstream n'a pas de releases.
-        if not repo and not direct_url:
-            error(f"{label} : repo ou source.url manquant pour kind={kind}")
+        install = data.get("install") or {}
+        exec_block = data.get("exec") or {}
+        flatpak_only = install.get("mode") == "flatpak" and bool(exec_block.get("flatpak_id"))
+        if not repo and not direct_url and not flatpak_only:
+            error(f"{label} : repo, source.url ou flatpak_id manquant pour kind={kind}")
         if repo and not re.match(r"^[\w.-]+/[\w.-]+$", str(repo)):
             error(f"{label} : repo doit être au format owner/name (« {repo} »)")
         if direct_url and not URL_RE.match(direct_url):

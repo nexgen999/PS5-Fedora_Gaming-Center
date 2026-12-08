@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "minigalaxy",
+  "kind": "pcapp",
+  "name": "Minigalaxy",
+  "publisher": "Wouter Wijsman",
+  "description": "Client GOG simple et léger.",
+  "description_en": "Simple GOG client for Linux.",
+  "category": "pcapp",
+  "systems": [],
+  "homepage": "https://sharkwouter.github.io/minigalaxy/",
+  "repo": null,
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "io.github.sharkwouter.Minigalaxy",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/io.github.sharkwouter.Minigalaxy",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "e78fef1f4c0e"
+}

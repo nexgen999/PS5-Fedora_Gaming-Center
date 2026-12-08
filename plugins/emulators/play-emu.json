@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "play-emu",
+  "kind": "emulator",
+  "name": "Play!",
+  "publisher": "Jean-Philip Desjardins",
+  "description": "Émulateur PlayStation 2 alternatif.",
+  "description_en": "Alternative PlayStation 2 emulator.",
+  "category": "sony",
+  "systems": [
+    "PS2"
+  ],
+  "homepage": "https://purei.org/",
+  "repo": null,
+  "license": "BSD-3-Clause",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "org.purei.Play",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/org.purei.Play",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "e74e70456772"
+}

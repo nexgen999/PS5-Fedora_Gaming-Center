@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "lutris",
+  "kind": "pcapp",
+  "name": "Lutris",
+  "publisher": "Lutris Team",
+  "description": "Plateforme de préservation du jeu vidéo sur Linux.",
+  "description_en": "Video game preservation platform for Linux.",
+  "category": "pcapp",
+  "systems": [],
+  "homepage": "https://lutris.net/",
+  "repo": null,
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "net.lutris.Lutris",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/net.lutris.Lutris",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "151ef3d16265"
+}

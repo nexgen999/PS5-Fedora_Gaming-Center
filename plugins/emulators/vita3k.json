@@ -6,7 +6,7 @@
   "publisher": "Vita3K Team",
   "description": "Émulateur PlayStation Vita.",
   "description_en": "PlayStation Vita emulator.",
-  "category": "playstation",
+  "category": "sony",
   "systems": [
     "PS Vita"
   ],
@@ -64,5 +64,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "cd8bc9ab08a9"
+  "plugin_version": "18fe3917f203"
 }

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "openmsx",
+  "kind": "emulator",
+  "name": "openMSX",
+  "publisher": "openMSX team",
+  "description": "Émulateur MSX très précis.",
+  "description_en": "Highly accurate MSX emulator.",
+  "category": "other",
+  "systems": [
+    "MSX"
+  ],
+  "homepage": "https://openmsx.org/",
+  "repo": null,
+  "license": "GPL-2.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "org.openmsx.openMSX",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/org.openmsx.openMSX",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "ad4db1316910"
+}

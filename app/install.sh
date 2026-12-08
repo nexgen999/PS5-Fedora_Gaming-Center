@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installation d'Emu Center (Fedora, GTK4 / Libadwaita).
+# Installation d'Gaming Center (Fedora, GTK4 / Libadwaita).
 # Usage : ./install.sh [--source DIR] [--uninstall]
 set -euo pipefail
 
@@ -17,7 +17,7 @@ usage() {
 Usage : install.sh [options]
 
   --source DIR   dossier de l'application à installer (défaut : ce dossier)
-  --uninstall    supprime Emu Center du système
+  --uninstall    supprime Gaming Center du système
   -h, --help     affiche cette aide
 EOF
 }
@@ -56,7 +56,7 @@ if [ "$MODE" = "uninstall" ]; then
     done
     gtk-update-icon-cache -f -t "$ICON_ROOT" >/dev/null 2>&1 || true
     update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
-    echo "Emu Center désinstallé."
+    echo "Gaming Center désinstallé."
     exit 0
 fi
 
@@ -107,7 +107,7 @@ gtk-update-icon-cache -f -t "$ICON_ROOT" >/dev/null 2>&1 || true
 update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
 
 VERSION="$(cat "$PREFIX/app/version.txt" 2>/dev/null || echo "0.0.0")"
-echo "Emu Center $VERSION installé dans $PREFIX."
+echo "Gaming Center $VERSION installé dans $PREFIX."
 # Vérification rapide : le lanceur doit trouver le paquet emuc.
 if "$BIN" --version >/dev/null 2>&1; then
     echo "Lanceur vérifié : emu-center $VERSION"

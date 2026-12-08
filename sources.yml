@@ -77,7 +77,7 @@ apps:
   - id: rpcs3
     name: RPCS3
     kind: emulator
-    category: playstation
+    category: sony
     systems: [PS3]
     description: "Émulateur open source de PlayStation 3."
     description_en: "Open-source PlayStation 3 emulator."
@@ -110,7 +110,7 @@ apps:
   - id: pcsx2
     name: PCSX2
     kind: emulator
-    category: playstation
+    category: sony
     systems: [PS2]
     description: "Émulateur PlayStation 2."
     description_en: "PlayStation 2 emulator."
@@ -144,7 +144,7 @@ apps:
   - id: duckstation
     name: DuckStation
     kind: emulator
-    category: playstation
+    category: sony
     systems: [PS1]
     description: "Émulateur PlayStation 1 moderne et précis."
     description_en: "Modern, accurate PlayStation 1 emulator."
@@ -178,7 +178,7 @@ apps:
   - id: ppsspp
     name: PPSSPP
     kind: emulator
-    category: playstation
+    category: sony
     systems: [PSP]
     description: "Émulateur PlayStation Portable."
     description_en: "PlayStation Portable emulator."
@@ -253,7 +253,7 @@ apps:
   - id: xemu
     name: xemu
     kind: emulator
-    category: xbox
+    category: microsoft
     systems: [Xbox]
     description: "Émulateur Xbox original."
     description_en: "Original Xbox emulator."
@@ -375,7 +375,7 @@ apps:
   - id: vita3k
     name: Vita3K
     kind: emulator
-    category: playstation
+    category: sony
     systems: [PS Vita]
     description: "Émulateur PlayStation Vita."
     description_en: "PlayStation Vita emulator."
@@ -604,7 +604,7 @@ apps:
   - id: xenia-canary
     name: Xenia Canary
     kind: emulator
-    category: xbox
+    category: microsoft
     systems: [Xbox 360]
     description: "Émulateur Xbox 360 (branche Canary, builds de chaque commit)."
     description_en: "Xbox 360 emulator (Canary branch, per-commit builds)."
@@ -678,6 +678,7 @@ apps:
     hooks: {post_install: null, pre_uninstall: null}
 
   - id: pegasus
+    flatpak_id: org.pegasus_frontend.Pegasus
     name: Pegasus
     kind: frontend
     category: frontend
@@ -893,3 +894,401 @@ apps:
       notes_fr: "Aucun firmware n'est distribué. Utilisez votre propre fichier PUP PS3 via le menu de RPCS3."
       notes_en: "No firmware is distributed. Use your own PS3 PUP file from the RPCS3 menu."
     hooks: {post_install: null, pre_uninstall: null}
+
+  # ---------------------------------------------------------------------------
+  # PC & GAMING (Flathub)
+  # ---------------------------------------------------------------------------
+  - id: steam
+    name: Steam
+    kind: pcapp
+    category: pcapp
+    description: "Boutique et launcher de jeux PC."
+    description_en: "PC game store and launcher."
+    publisher: Valve
+    homepage: https://store.steampowered.com/
+    license: "Propriétaire"
+    flatpak_id: com.valvesoftware.Steam
+    mode: flatpak
+    desktop_categories: "Game;"
+    dirs: {config: "~/.var/app/com.valvesoftware.Steam", data: null, bios: null}
+
+  - id: heroic
+    name: Heroic
+    kind: pcapp
+    category: pcapp
+    description: "Launcher pour les jeux Epic, GOG et Amazon."
+    description_en: "Launcher for Epic, GOG and Amazon games."
+    publisher: Heroic Games Launcher
+    homepage: https://heroicgameslauncher.com/
+    license: GPL-3.0
+    flatpak_id: com.heroicgameslauncher.hgl
+    mode: flatpak
+    desktop_categories: "Game;"
+    dirs: {config: "~/.var/app/com.heroicgameslauncher.hgl", data: null, bios: null}
+
+  - id: lutris
+    name: Lutris
+    kind: pcapp
+    category: pcapp
+    description: "Plateforme de préservation du jeu vidéo sur Linux."
+    description_en: "Video game preservation platform for Linux."
+    publisher: Lutris Team
+    homepage: https://lutris.net/
+    license: GPL-3.0
+    flatpak_id: net.lutris.Lutris
+    mode: flatpak
+    desktop_categories: "Game;"
+    dirs: {config: "~/.var/app/net.lutris.Lutris", data: null, bios: null}
+
+  - id: bottles
+    name: Bottles
+    kind: pcapp
+    category: pcapp
+    description: "Exécuter des applications Windows avec Wine."
+    description_en: "Run Windows software with Wine."
+    publisher: Bottles Contributors
+    homepage: https://usebottles.com/
+    license: GPL-3.0
+    flatpak_id: com.usebottles.bottles
+    mode: flatpak
+    desktop_categories: "Utility;"
+    dirs: {config: "~/.var/app/com.usebottles.bottles", data: null, bios: null}
+
+  - id: minigalaxy
+    name: Minigalaxy
+    kind: pcapp
+    category: pcapp
+    description: "Client GOG simple et léger."
+    description_en: "Simple GOG client for Linux."
+    publisher: Wouter Wijsman
+    homepage: https://sharkwouter.github.io/minigalaxy/
+    license: GPL-3.0
+    flatpak_id: io.github.sharkwouter.Minigalaxy
+    mode: flatpak
+    desktop_categories: "Game;"
+    dirs: {config: "~/.var/app/io.github.sharkwouter.Minigalaxy", data: null, bios: null}
+
+  - id: itch
+    name: itch
+    kind: pcapp
+    category: pcapp
+    description: "Installer, mettre à jour et jouer aux jeux indépendants."
+    description_en: "Install, update and play indie games."
+    publisher: itch.io
+    homepage: https://itch.io/app
+    license: "Propriétaire"
+    flatpak_id: io.itch.itch
+    mode: flatpak
+    desktop_categories: "Game;"
+    dirs: {config: "~/.var/app/io.itch.itch", data: null, bios: null}
+
+  - id: protonup-qt
+    name: ProtonUp-Qt
+    kind: pcapp
+    category: pcapp
+    description: "Installer Wine et les outils de compatibilité Proton."
+    description_en: "Install Wine and Proton compatibility tools."
+    publisher: DavidoTek
+    homepage: https://github.com/DavidoTek/ProtonUp-Qt
+    license: GPL-3.0
+    flatpak_id: net.davidotek.pupgui2
+    mode: flatpak
+    desktop_categories: "Utility;"
+    dirs: {config: "~/.var/app/net.davidotek.pupgui2", data: null, bios: null}
+
+  - id: protonplus
+    name: ProtonPlus
+    kind: pcapp
+    category: pcapp
+    description: "Gérer les versions de Proton et de compatibilité."
+    description_en: "Manage Proton and compatibility tools."
+    publisher: Vysp3r
+    homepage: https://github.com/Vysp3r/ProtonPlus
+    license: GPL-3.0
+    flatpak_id: com.vysp3r.ProtonPlus
+    mode: flatpak
+    desktop_categories: "Utility;"
+    dirs: {config: "~/.var/app/com.vysp3r.ProtonPlus", data: null, bios: null}
+
+  - id: goverlay
+    name: Goverlay
+    kind: pcapp
+    category: pcapp
+    description: "Configurer MangoHud, vkBasalt et les overlays de jeu."
+    description_en: "Configure MangoHud, vkBasalt and gaming overlays."
+    publisher: Benjamim Gois
+    homepage: https://github.com/benjamimgois/goverlay
+    license: GPL-3.0
+    flatpak_id: io.github.benjamimgois.goverlay
+    mode: flatpak
+    desktop_categories: "Utility;"
+    dirs: {config: "~/.var/app/io.github.benjamimgois.goverlay", data: null, bios: null}
+
+  - id: chiaki-ng
+    name: chiaki-ng
+    kind: pcapp
+    category: pcapp
+    systems: [PS5, PS4]
+    description: "Remote Play PlayStation 4 et 5 sur Linux."
+    description_en: "PlayStation 4 and 5 Remote Play on Linux."
+    publisher: Street Pea
+    homepage: https://streetpea.github.io/chiaki-ng/
+    license: AGPL-3.0
+    flatpak_id: io.github.streetpea.Chiaki4deck
+    mode: flatpak
+    desktop_categories: "Game;Utility;"
+    dirs: {config: "~/.var/app/io.github.streetpea.Chiaki4deck", data: null, bios: null}
+
+  - id: discord
+    name: Discord
+    kind: pcapp
+    category: pcapp
+    description: "Discussion vocale et communautés de joueurs."
+    description_en: "Voice chat and gaming communities."
+    publisher: Discord Inc.
+    homepage: https://discord.com/
+    license: "Propriétaire"
+    flatpak_id: com.discordapp.Discord
+    mode: flatpak
+    desktop_categories: "Network;Chat;"
+    dirs: {config: "~/.var/app/com.discordapp.Discord", data: null, bios: null}
+
+  - id: obs-studio
+    name: OBS Studio
+    kind: pcapp
+    category: pcapp
+    description: "Enregistrer et diffuser vos parties en direct."
+    description_en: "Record and live stream your gameplay."
+    publisher: OBS Project
+    homepage: https://obsproject.com/
+    license: GPL-2.0
+    flatpak_id: com.obsproject.Studio
+    mode: flatpak
+    desktop_categories: "AudioVideo;"
+    dirs: {config: "~/.var/app/com.obsproject.Studio", data: null, bios: null}
+
+  - id: sober
+    name: Sober
+    kind: pcapp
+    category: pcapp
+    description: "Jouer à Roblox sur Linux."
+    description_en: "Play Roblox on Linux."
+    publisher: VinegarHQ
+    homepage: https://sober.vinegarhq.org/
+    license: LGPL-3.0
+    flatpak_id: org.vinegarhq.Sober
+    mode: flatpak
+    desktop_categories: "Game;"
+    dirs: {config: "~/.var/app/org.vinegarhq.Sober", data: null, bios: null}
+
+  # ---------------------------------------------------------------------------
+  # FRONT-ENDS ET OUTILS (Flathub)
+  # ---------------------------------------------------------------------------
+  - id: retrodeck
+    name: RetroDECK
+    kind: frontend
+    category: frontend
+    systems: [Multi-systèmes]
+    description: "Plateforme de jeu rétro tout-en-un (EmulationStation + émulateurs)."
+    description_en: "All-in-one retro gaming platform (EmulationStation + emulators)."
+    publisher: RetroDECK Team
+    homepage: https://retrodeck.net/
+    license: GPL-3.0
+    flatpak_id: net.retrodeck.retrodeck
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/net.retrodeck.retrodeck", data: null, bios: null}
+
+  - id: flatseal
+    name: Flatseal
+    kind: tool
+    category: outil
+    description: "Gérer les permissions des applications Flatpak."
+    description_en: "Manage Flatpak application permissions."
+    publisher: Martin Abente Lahaye
+    homepage: https://github.com/tchx84/Flatseal
+    license: GPL-3.0
+    flatpak_id: com.github.tchx84.Flatseal
+    mode: flatpak
+    desktop_categories: "Utility;"
+    dirs: {config: null, data: null, bios: null}
+
+  - id: protontricks
+    name: Protontricks
+    kind: tool
+    category: outil
+    description: "Correctifs et composants Windows pour les jeux Proton."
+    description_en: "Fixes and Windows components for Proton games."
+    publisher: Janne Pulkkinen
+    homepage: https://github.com/Matoking/protontricks
+    license: GPL-3.0
+    flatpak_id: com.github.Matoking.protontricks
+    mode: flatpak
+    desktop_categories: "Utility;"
+    dirs: {config: null, data: null, bios: null}
+
+  - id: warehouse
+    name: Warehouse
+    kind: tool
+    category: outil
+    description: "Inspecter et gérer les applications Flatpak installées."
+    description_en: "Inspect and manage installed Flatpak applications."
+    publisher: Heliguy
+    homepage: https://github.com/flattool/warehouse
+    license: GPL-3.0
+    flatpak_id: io.github.flattool.Warehouse
+    mode: flatpak
+    desktop_categories: "Utility;"
+    dirs: {config: null, data: null, bios: null}
+
+  - id: boxbuddy
+    name: BoxBuddy
+    kind: tool
+    category: outil
+    description: "Gérer des conteneurs Distrobox en interface graphique."
+    description_en: "Manage Distrobox containers graphically."
+    publisher: Dvlv
+    homepage: https://github.com/Dvlv/BoxBuddyRS
+    license: GPL-3.0
+    flatpak_id: io.github.dvlv.boxbuddyrs
+    mode: flatpak
+    desktop_categories: "Utility;"
+    dirs: {config: null, data: null, bios: null}
+
+  # ---------------------------------------------------------------------------
+  # ÉMULATEURS SUPPLÉMENTAIRES (Flathub)
+  # ---------------------------------------------------------------------------
+  - id: shadps4
+    name: shadPS4
+    kind: emulator
+    category: sony
+    systems: [PS4]
+    description: "Émulateur PlayStation 4 (en développement actif)."
+    description_en: "PlayStation 4 emulator (actively developed)."
+    publisher: shadPS4 Contributors
+    homepage: https://shadps4.net/
+    license: GPL-2.0
+    flatpak_id: net.shadps4.shadPS4
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/net.shadps4.shadPS4", data: null, bios: null}
+
+  - id: play-emu
+    name: Play!
+    kind: emulator
+    category: sony
+    systems: [PS2]
+    description: "Émulateur PlayStation 2 alternatif."
+    description_en: "Alternative PlayStation 2 emulator."
+    publisher: Jean-Philip Desjardins
+    homepage: https://purei.org/
+    license: BSD-3-Clause
+    flatpak_id: org.purei.Play
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/org.purei.Play", data: null, bios: null}
+
+  - id: nestopia
+    name: Nestopia
+    kind: emulator
+    category: nintendo
+    systems: [NES]
+    description: "Émulateur Nintendo Entertainment System."
+    description_en: "Nintendo Entertainment System emulator."
+    publisher: 0ldsk00l
+    homepage: https://0ldsk00l.ca/nestopia/
+    license: GPL-2.0
+    flatpak_id: ca._0ldsk00l.Nestopia
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/ca._0ldsk00l.Nestopia", data: null, bios: null}
+
+  - id: desmume
+    name: DeSmuME
+    kind: emulator
+    category: nintendo
+    systems: [NDS]
+    description: "Émulateur Nintendo DS."
+    description_en: "Nintendo DS emulator."
+    publisher: DeSmuME Team
+    homepage: https://desmume.org/
+    license: GPL-2.0
+    flatpak_id: org.desmume.DeSmuME
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/org.desmume.DeSmuME", data: null, bios: null}
+
+  - id: snes9x
+    name: Snes9x
+    kind: emulator
+    category: nintendo
+    systems: [SNES]
+    description: "Émulateur Super Nintendo."
+    description_en: "Super Nintendo emulator."
+    publisher: Snes9x
+    homepage: https://www.snes9x.com/
+    license: "Non commercial"
+    flatpak_id: com.snes9x.Snes9x
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/com.snes9x.Snes9x", data: null, bios: null}
+
+  - id: mgba
+    name: mGBA
+    kind: emulator
+    category: nintendo
+    systems: [GBA, GB, GBC]
+    description: "Émulateur Game Boy Advance, Game Boy et Color."
+    description_en: "Game Boy Advance, Game Boy and Color emulator."
+    publisher: Vicki Pfau
+    homepage: https://mgba.io/
+    license: MPL-2.0
+    flatpak_id: io.mgba.mGBA
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/io.mgba.mGBA", data: null, bios: null}
+
+  - id: stella
+    name: Stella
+    kind: emulator
+    category: other
+    systems: [Atari 2600]
+    description: "Émulateur Atari 2600."
+    description_en: "Atari 2600 emulator."
+    publisher: The Stella Team
+    homepage: https://stella-emu.github.io/
+    license: GPL-2.0
+    flatpak_id: io.github.stella_emu.Stella
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/io.github.stella_emu.Stella", data: null, bios: null}
+
+  - id: openmsx
+    name: openMSX
+    kind: emulator
+    category: other
+    systems: [MSX]
+    description: "Émulateur MSX très précis."
+    description_en: "Highly accurate MSX emulator."
+    publisher: openMSX team
+    homepage: https://openmsx.org/
+    license: GPL-2.0
+    flatpak_id: org.openmsx.openMSX
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/org.openmsx.openMSX", data: null, bios: null}
+
+  - id: dosbox-x
+    name: DOSBox-X
+    kind: emulator
+    category: other
+    systems: [DOS]
+    description: "Émulateur DOS avec son et graphismes."
+    description_en: "DOS emulator with sound and graphics."
+    publisher: DOSBox-X team
+    homepage: https://dosbox-x.com/
+    license: GPL-2.0
+    flatpak_id: com.dosbox_x.DOSBox-X
+    mode: flatpak
+    desktop_categories: "Game;Emulator;"
+    dirs: {config: "~/.var/app/com.dosbox_x.DOSBox-X", data: null, bios: null}

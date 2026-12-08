@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "nestopia",
+  "kind": "emulator",
+  "name": "Nestopia",
+  "publisher": "0ldsk00l",
+  "description": "Émulateur Nintendo Entertainment System.",
+  "description_en": "Nintendo Entertainment System emulator.",
+  "category": "nintendo",
+  "systems": [
+    "NES"
+  ],
+  "homepage": "https://0ldsk00l.ca/nestopia/",
+  "repo": null,
+  "license": "GPL-2.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "ca._0ldsk00l.Nestopia",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/ca._0ldsk00l.Nestopia",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "35007a7011e6"
+}

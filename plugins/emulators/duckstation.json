@@ -6,7 +6,7 @@
   "publisher": "Stenzek",
   "description": "Émulateur PlayStation 1 moderne et précis.",
   "description_en": "Modern, accurate PlayStation 1 emulator.",
-  "category": "playstation",
+  "category": "sony",
   "systems": [
     "PS1"
   ],
@@ -69,5 +69,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "ea4ee3207011"
+  "plugin_version": "40ef0f95b28d"
 }

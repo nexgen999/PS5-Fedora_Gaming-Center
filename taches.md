@@ -1,11 +1,11 @@
-# Emu Center — Suivi des tâches
+# PS5 Fedora — Gaming Center — Suivi des tâches
 
 > Fichier de travail : il liste ce qui est **fait**, ce qui **reste**, et dans quel
 > ordre. À mettre à jour à chaque étape livrée.
 >
 > Légende : `[x]` fait · `[~]` fait mais pas encore vérifié sur Fedora · `[ ]` à faire · `[!]` bloqué / à décider
 >
-> Version applicative : **0.1.0**
+> Version applicative : **0.2.0**
 > Dernière mise à jour : **2026-12-08**
 
 ---
@@ -303,3 +303,22 @@ uninstall: True | reste: False | desktop: False
 | 2026-12-08 | Application | GTK4/Libadwaita 0.1.0, installateur testé hors GTK |
 | 2026-12-08 | Icône | Source fournie découpée en 5 tailles PNG, thème Fedora |
 | 2026-12-08 | Sources | 8 nouveaux dépôts (Eden stable/nightly, Ryubing, Lichii, Flycast Dojo, Xenia Canary, NeoStation, ES-DE) + 12 `flatpak_id` Flathub |
+
+## Journal de bord — 2026-12-08 (phase store)
+
+- Renommage de l'application en **PS5 Fedora — Gaming Center** (nom affiché, fenêtre,
+  `.desktop`, README) ; l'identifiant technique et le dépôt restent `emu-center`.
+- Nouvelle section **Découvrir** : store visuel (cartes, icônes Flathub, filtres par
+  catégorie) ; sections **Émulateurs** (familles Sony/Nintendo/Sega/Microsoft/Neo Geo/
+  arcade/autres), **Installés**, **Addons**.
+- Bouton **Télécharger** avec choix de la source : AppImage du dépôt d'origine,
+  miroir du projet, ou Flatpak Flathub.
+- `sources.yml` : 55 entrées (+9 émulateurs Flathub, +13 apps PC & Gaming, +4 outils,
+  +RetroDECK), catégories `sony`/`microsoft`, icônes `plugins/icons/<id>.png`.
+- Miroir repensé : tous les assets dans la release **`latest`**, copie de secours dans
+  **`backup`**, release **`addons`** pour les packs BIOS/jeux ; un dépôt disparu
+  conserve son dernier asset (`frozen`).
+- Accueil recentré sur l'application (icône + titre, mise à jour, désinstallation,
+  langue, catalogue/plugins) ; fenêtre 16:9 adaptée à l'écran.
+- Reste à valider sur Fedora : rendu des grilles et des popovers, installation réelle
+  AppImage/Flatpak, migration du catalogue par le workflow.

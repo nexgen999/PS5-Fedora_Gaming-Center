@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "steam",
+  "kind": "pcapp",
+  "name": "Steam",
+  "publisher": "Valve",
+  "description": "Boutique et launcher de jeux PC.",
+  "description_en": "PC game store and launcher.",
+  "category": "pcapp",
+  "systems": [],
+  "homepage": "https://store.steampowered.com/",
+  "repo": null,
+  "license": "Propriétaire",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "com.valvesoftware.Steam",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/com.valvesoftware.Steam",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "8ce184e2ba29"
+}

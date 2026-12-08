@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "flatseal",
+  "kind": "tool",
+  "name": "Flatseal",
+  "publisher": "Martin Abente Lahaye",
+  "description": "Gérer les permissions des applications Flatpak.",
+  "description_en": "Manage Flatpak application permissions.",
+  "category": "outil",
+  "systems": [],
+  "homepage": "https://github.com/tchx84/Flatseal",
+  "repo": null,
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Utility;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "com.github.tchx84.Flatseal",
+    "command": null
+  },
+  "dirs": {
+    "config": null,
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "aec4120a83fe"
+}

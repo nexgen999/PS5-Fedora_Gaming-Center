@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "desmume",
+  "kind": "emulator",
+  "name": "DeSmuME",
+  "publisher": "DeSmuME Team",
+  "description": "Émulateur Nintendo DS.",
+  "description_en": "Nintendo DS emulator.",
+  "category": "nintendo",
+  "systems": [
+    "NDS"
+  ],
+  "homepage": "https://desmume.org/",
+  "repo": null,
+  "license": "GPL-2.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "org.desmume.DeSmuME",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/org.desmume.DeSmuME",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "26940729a4b8"
+}

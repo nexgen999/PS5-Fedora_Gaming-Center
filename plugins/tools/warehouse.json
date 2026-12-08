@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "warehouse",
+  "kind": "tool",
+  "name": "Warehouse",
+  "publisher": "Heliguy",
+  "description": "Inspecter et gérer les applications Flatpak installées.",
+  "description_en": "Inspect and manage installed Flatpak applications.",
+  "category": "outil",
+  "systems": [],
+  "homepage": "https://github.com/flattool/warehouse",
+  "repo": null,
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Utility;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "io.github.flattool.Warehouse",
+    "command": null
+  },
+  "dirs": {
+    "config": null,
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "e5e110f62acd"
+}

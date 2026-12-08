@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "sober",
+  "kind": "pcapp",
+  "name": "Sober",
+  "publisher": "VinegarHQ",
+  "description": "Jouer à Roblox sur Linux.",
+  "description_en": "Play Roblox on Linux.",
+  "category": "pcapp",
+  "systems": [],
+  "homepage": "https://sober.vinegarhq.org/",
+  "repo": null,
+  "license": "LGPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "org.vinegarhq.Sober",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/org.vinegarhq.Sober",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "c2821419a005"
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "retrodeck",
+  "kind": "frontend",
+  "name": "RetroDECK",
+  "publisher": "RetroDECK Team",
+  "description": "Plateforme de jeu rétro tout-en-un (EmulationStation + émulateurs).",
+  "description_en": "All-in-one retro gaming platform (EmulationStation + emulators).",
+  "category": "frontend",
+  "systems": [
+    "Multi-systèmes"
+  ],
+  "homepage": "https://retrodeck.net/",
+  "repo": null,
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "net.retrodeck.retrodeck",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/net.retrodeck.retrodeck",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "af1f636e2e7d"
+}

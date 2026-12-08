@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "snes9x",
+  "kind": "emulator",
+  "name": "Snes9x",
+  "publisher": "Snes9x",
+  "description": "Émulateur Super Nintendo.",
+  "description_en": "Super Nintendo emulator.",
+  "category": "nintendo",
+  "systems": [
+    "SNES"
+  ],
+  "homepage": "https://www.snes9x.com/",
+  "repo": null,
+  "license": "Non commercial",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "com.snes9x.Snes9x",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/com.snes9x.Snes9x",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "fb70da0879ee"
+}

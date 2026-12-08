@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "shadps4",
+  "kind": "emulator",
+  "name": "shadPS4",
+  "publisher": "shadPS4 Contributors",
+  "description": "Émulateur PlayStation 4 (en développement actif).",
+  "description_en": "PlayStation 4 emulator (actively developed).",
+  "category": "sony",
+  "systems": [
+    "PS4"
+  ],
+  "homepage": "https://shadps4.net/",
+  "repo": null,
+  "license": "GPL-2.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "net.shadps4.shadPS4",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/net.shadps4.shadPS4",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "cc9008f4225a"
+}

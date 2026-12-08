@@ -6,7 +6,7 @@
   "publisher": "PCSX2 Team",
   "description": "Émulateur PlayStation 2.",
   "description_en": "PlayStation 2 emulator.",
-  "category": "playstation",
+  "category": "sony",
   "systems": [
     "PS2"
   ],
@@ -69,5 +69,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "a3da9627c357"
+  "plugin_version": "0dfd8f6542ed"
 }

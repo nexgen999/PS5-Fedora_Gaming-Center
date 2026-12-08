@@ -31,7 +31,9 @@ def binary_path(plugin: Plugin) -> Path | None:
 
 def launch(plugin: Plugin) -> tuple[bool, str]:
     flatpak_id = _flatpak_id(plugin)
-    if plugin.mode == "flatpak" and flatpak_id:
+    # Une AppImage du catalogue peut avoir été installée via Flatpak.
+    flatpak_installed = installer.installed_method(plugin.id) == "flatpak"
+    if flatpak_id and (plugin.mode == "flatpak" or flatpak_installed):
         try:
             subprocess.Popen(
                 ["flatpak", "run", flatpak_id],

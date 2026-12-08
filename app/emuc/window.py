@@ -8,24 +8,54 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
+gi.require_version("Gdk", "4.0")
 
-from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
 from . import catalog as catalog_module  # noqa: E402
 from . import installer, i18n, launcher, paths, plugins as plugins_module, updater  # noqa: E402
 from .i18n import T  # noqa: E402
 from .journal import Journal  # noqa: E402
-from .pages import about, bios, collection, common, detail, home, journalpage, manager  # noqa: E402
+from .pages import (  # noqa: E402
+    addons as addons_page,
+    bios,
+    collection,
+    common,
+    detail,
+    home,
+    installed as installed_page,
+    journalpage,
+    store,
+)
 from .sections import KIND_SECTIONS, SECTIONS  # noqa: E402
+
+
+def _default_window_size() -> tuple[int, int]:
+    """Fenêtre 16:9 dimensionnée pour l'écran (≈ 1280×720 sur un écran 1080p)."""
+    try:
+        display = Gdk.Display.get_default()
+        monitor = display.get_monitors().get_item(0) if display is not None else None
+        if monitor is not None:
+            area = monitor.get_workarea()
+            width = max(960, min(int(area.width * 0.86), 1600))
+            height = int(width * 9 / 16)
+            if height > int(area.height * 0.9):
+                height = int(area.height * 0.9)
+                width = int(height * 16 / 9)
+            return width, height
+    except (AttributeError, TypeError):
+        pass
+    return 1280, 720
 
 
 class MainWindow(Adw.ApplicationWindow):
     def __init__(self, application, config: dict, theme) -> None:
+        width, height = _default_window_size()
         super().__init__(
             application=application,
             title=paths.APP_NAME,
-            default_width=1160,
-            default_height=760,
+            default_width=width,
+            default_height=height,
         )
         self.config = config
         self.theme = theme
@@ -123,7 +153,6 @@ class MainWindow(Adw.ApplicationWindow):
     def _install_menu(self) -> None:
         if not getattr(self, "_actions_ready", False):
             for name, callback in (
-                ("about", lambda *_: self.select_section("about")),
                 ("check", lambda *_: self.check_app_update()),
                 ("journal", lambda *_: self.open_log_window()),
                 ("quit", lambda *_: self.get_application().quit()),
@@ -136,7 +165,6 @@ class MainWindow(Adw.ApplicationWindow):
         menu = Gio.Menu()
         menu.append(T("menu.check"), "win.check")
         menu.append(T("menu.journal"), "win.journal")
-        menu.append(T("menu.about"), "win.about")
         menu.append(T("menu.quit"), "win.quit")
         self.menu_model = menu
         self.menu_button.set_menu_model(menu)
@@ -171,14 +199,16 @@ class MainWindow(Adw.ApplicationWindow):
             )
         if section_id == "home":
             return home.build(self)
+        if section_id == "store":
+            return store.build(self)
+        if section_id == "installed":
+            return installed_page.build(self)
         if section_id == "bios":
             return bios.build(self)
-        if section_id == "manager":
-            return manager.build(self)
+        if section_id == "addons":
+            return addons_page.build(self)
         if section_id == "journal":
             return journalpage.build(self)
-        if section_id == "about":
-            return about.build(self)
         return home.build(self)
 
     def _select_section(self, section_id: str) -> None:
@@ -280,12 +310,14 @@ class MainWindow(Adw.ApplicationWindow):
 
     # ------------------------------------------------------------------ plugins
 
-    def quick_install(self, plugin) -> None:
-        source = str(self.config.get("source") or "mirror")
+    def install_from(self, plugin, method: str | None = None, source: str = "mirror") -> None:
+        """Installe depuis la source et la méthode choisies (AppImage, Flatpak, miroir)."""
 
         def task(journal):
             try:
-                result = installer.install(plugin, self.catalog, source=source, journal=journal)
+                result = installer.install(
+                    plugin, self.catalog, source=source, method=method, journal=journal
+                )
                 return result.ok, result.message
             except installer.InstallError as exc:
                 return False, str(exc)
@@ -295,7 +327,10 @@ class MainWindow(Adw.ApplicationWindow):
                 self.pop_to_root()
                 self.refresh_section()
 
-        self.run_task(T("action.install"), task, after)
+        self.run_task(T("action.download"), task, after)
+
+    def quick_install(self, plugin) -> None:
+        self.install_from(plugin, plugin.mode, str(self.config.get("source") or "mirror"))
 
     def launch_plugin(self, plugin) -> None:
         ok, message = launcher.launch(plugin)

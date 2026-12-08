@@ -6,7 +6,7 @@
   "publisher": "xemu Project",
   "description": "Émulateur Xbox original.",
   "description_en": "Original Xbox emulator.",
-  "category": "xbox",
+  "category": "microsoft",
   "systems": [
     "Xbox"
   ],
@@ -69,5 +69,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "ea96b4f1f251"
+  "plugin_version": "a3401d0749e0"
 }
