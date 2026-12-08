@@ -52,4 +52,4 @@ def build(window) -> Adw.NavigationPage:
             preview.add(item)
     page.add(preview)
 
-    return Adw.NavigationPage(child=page, title=T("section.journal"))
+    return common.page(T("section.journal"), page)

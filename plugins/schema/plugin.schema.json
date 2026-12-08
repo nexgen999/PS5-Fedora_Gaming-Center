@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/nexgen999/PS5-Fedora_Emu-Center/plugins/schema/plugin.schema.json",
+  "$id": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/plugins/schema/plugin.schema.json",
   "title": "Emu Center plugin",
   "description": "Manifeste généré depuis sources.yml. Ne pas éditer à la main.",
   "type": "object",

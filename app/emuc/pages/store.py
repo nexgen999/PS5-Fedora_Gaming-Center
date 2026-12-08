@@ -32,22 +32,10 @@ def grid_page(
     filters: list[tuple[str, str]] | None = None,
     match=None,
 ) -> Adw.NavigationPage:
-    """Page défilante : titre, filtres optionnels, grille de cartes."""
+    """Page défilante : filtres optionnels et grille de cartes."""
     matcher = match or (lambda plugin, key: key == "all" or plugin.kind == key)
 
     body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-
-    header = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
-    header.set_margin_top(18)
-    header.set_margin_start(18)
-    header.set_margin_end(18)
-    title_label = Gtk.Label(label=title, xalign=0)
-    title_label.add_css_class("title-1")
-    header.append(title_label)
-    subtitle_label = Gtk.Label(label=subtitle, xalign=0)
-    subtitle_label.add_css_class("dim-label")
-    header.append(subtitle_label)
-    body.append(header)
 
     flow = common.flow_grid(window, plugins)
 
@@ -60,14 +48,14 @@ def grid_page(
         )
         chips.set_margin_start(18)
         chips.set_margin_end(18)
-        chips.set_margin_top(6)
+        chips.set_margin_top(14)
         body.append(chips)
 
     body.append(flow)
 
     scroller = Gtk.ScrolledWindow(vexpand=True, hexpand=True)
     scroller.set_child(body)
-    return Adw.NavigationPage(child=scroller, title=title)
+    return common.page(title, scroller, subtitle)
 
 
 def build(window) -> Adw.NavigationPage:

@@ -207,11 +207,29 @@ def _find_binary(root: Path, name: str) -> Path | None:
     return binary
 
 
+def _install_icon(plugin: Plugin) -> str:
+    """Copie l'icône du logiciel en hicolor : le dock affiche le bon logo."""
+    from . import icons  # import tardif : icons dépend de GTK
+
+    source = icons.icon_path(plugin)
+    fallback = ICONS.get(plugin.kind, "applications-games")
+    if source is None:
+        return fallback
+    name = f"{paths.APP_SLUG}-{plugin.id}"
+    target = paths.user_icon_path(name)
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+    except OSError:
+        return fallback
+    return name
+
+
 def _desktop_entry(plugin: Plugin, binary: Path) -> None:
     if not plugin.install.get("desktop_entry", True):
         return
     categories = str(plugin.install.get("desktop_categories") or "Game;")
-    icon = ICONS.get(plugin.kind, "applications-games")
+    icon = _install_icon(plugin)
     comment = plugin.description.replace("\n", " ").strip()
     content = (
         "[Desktop Entry]\n"
@@ -223,6 +241,7 @@ def _desktop_entry(plugin: Plugin, binary: Path) -> None:
         f"Icon={icon}\n"
         "Terminal=false\n"
         f"Categories={categories}\n"
+        f"StartupWMClass={binary.name}\n"
         f"X-EmuCenter-Id={plugin.id}\n"
     )
     desktop = paths.desktop_entry_path(plugin.id)
@@ -436,6 +455,7 @@ def uninstall(plugin: Plugin, *, remove_data: bool = False, journal=None) -> Ins
             except OSError:
                 pass
     desktop.unlink(missing_ok=True)
+    paths.user_icon_path(f"{paths.APP_SLUG}-{plugin.id}").unlink(missing_ok=True)
     if target.exists():
         shutil.rmtree(target, ignore_errors=True)
     if remove_data:

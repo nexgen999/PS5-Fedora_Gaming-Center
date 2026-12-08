@@ -59,7 +59,7 @@ def build(window) -> Adw.NavigationPage:
             )
         )
         page.add(group)
-        return Adw.NavigationPage(child=page, title=T("section.installed"))
+        return common.page(T("section.installed"), page)
 
     for plugin in entries:
         update = installer.needs_update(plugin, window.catalog)
@@ -121,4 +121,4 @@ def build(window) -> Adw.NavigationPage:
         group.add(action_row)
 
     page.add(group)
-    return Adw.NavigationPage(child=page, title=T("section.installed"))
+    return common.page(T("section.installed"), page)

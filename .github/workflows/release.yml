@@ -20,7 +20,7 @@ jobs:
           version="${GITHUB_REF_NAME#v}"
           mkdir -p dist
           tar -czf "dist/emu-center-${version}.tar.gz" \
-            app plugins catalog README.md
+            app plugins catalog CHANGELOG.md README.md
           (cd dist && sha256sum ./*.tar.gz > SHA256SUMS)
           ls -lh dist
 
@@ -33,6 +33,6 @@ jobs:
             gh release upload "$GITHUB_REF_NAME" dist/* --clobber
           else
             gh release create "$GITHUB_REF_NAME" dist/* \
-              --title "Emu Center ${GITHUB_REF_NAME}" \
+              --title "PS5 Fedora - Gaming Center ${GITHUB_REF_NAME}" \
               --generate-notes
           fi

@@ -1,0 +1,51 @@
+# Changelog
+
+Toutes les versions notables de **PS5 Fedora - Gaming Center**.
+Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
+
+## [0.2.1] - 2026-12-08
+
+### Ajouté
+
+- Boutons fermer, réduire et agrandir : chaque page de contenu a maintenant sa barre de titre.
+- Bouton retour sur les pages de détail et sur le journal des versions.
+- Journal des versions dans l'accueil : il ouvre une page complète, lisible sur toute la largeur.
+- Cartes du store : format (AppImage, Flatpak, Archive, RPM), logo de la source (GitHub, Flathub, site officiel), version et état d'installation.
+- Fichier `CHANGELOG.md` à la racine du dépôt.
+- README avec icône du projet, badges et commandes d'installation et de désinstallation.
+
+### Modifié
+
+- Nom affiché : « PS5 Fedora - Gaming Center » avec un seul tiret.
+- L'en-tête de l'accueil n'a plus d'encadré gris : l'icône, le nom et la version se fondent dans la page.
+- Les tuiles ont plus d'espace : l'icône ne touche plus le bord de la carte.
+- La section « PC / Gaming » s'affiche correctement dans la colonne de gauche.
+- Dépôt renommé `PS5-Fedora_Gaming-Center` : catalogue, wiki et miroir suivent la nouvelle adresse.
+
+### Corrigé
+
+- Icône du dock : le raccourci déclare `StartupWMClass`, donc GNOME associe la fenêtre au bon logo.
+- Les raccourcis des logiciels installés utilisent leur propre icône au lieu d'une icône générique.
+
+## [0.2.0] - 2026-12-07
+
+### Ajouté
+
+- Store visuel avec cartes, filtres et catégories : émulateurs, front-ends, PC / Gaming, BIOS, utilitaires.
+- 77 entrées : 44 émulateurs, 15 applications PC, 8 utilitaires, 7 front-ends, 3 fiches BIOS.
+- Sous-catégories d'émulateurs : Sony, Nintendo, Sega, Microsoft, Neo Geo, arcade, multi-systèmes.
+- Trois sources de téléchargement : AppImage du dépôt d'origine, miroir du projet, Flatpak Flathub.
+- Releases `latest`, `backup` et `addons` : miroir des assets, copie de secours et packs fournis par l'utilisateur.
+- Page Installés : lancer, mettre à jour, ouvrir les dossiers, désinstaller.
+- Accueil centré sur l'application : version, mise à jour, désinstallation, langue, catalogue et plugins.
+- Fenêtre 16:9 adaptée à l'écran.
+- Icônes locales des logiciels, récupérées depuis Flathub par le workflow.
+
+### Modifié
+
+- Renommage public en « PS5 Fedora - Gaming Center ».
+- Les pages Manager et À propos sont remplacées par l'accueil.
+
+## [0.1.0] - 2026-12-01
+
+- Première version : catalogue, plugins, installation en un clic et journal.

@@ -30,7 +30,7 @@ def build(window) -> Adw.NavigationPage:
         empty = common.group()
         empty.add(common.row(T("bios.empty"), T("bios.empty_sub"), "dialog-information-symbolic"))
         page.add(empty)
-        return Adw.NavigationPage(child=page, title=T("section.bios"))
+        return common.page(T("section.bios"), page)
 
     for plugin in entries:
         group = common.group(plugin.name, plugin.description)
@@ -56,7 +56,7 @@ def build(window) -> Adw.NavigationPage:
             group.add(common.row(T("bios.notes"), plugin.bios_notes, "dialog-information-symbolic"))
         page.add(group)
 
-    return Adw.NavigationPage(child=page, title=T("section.bios"))
+    return common.page(T("section.bios"), page)
 
 
 def _presence(base: Path | None, pattern: str) -> bool | None:

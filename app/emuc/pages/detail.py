@@ -171,7 +171,14 @@ def build(window, plugin) -> Adw.NavigationPage:
         )
     page.add(about)
 
-    return Adw.NavigationPage(child=page, title=plugin.name)
+    return common.page(plugin.name, page, _short_subtitle(plugin))
+
+
+def _short_subtitle(plugin) -> str:
+    parts = [plugin.publisher] if plugin.publisher else []
+    if plugin.systems:
+        parts.append(" · ".join(plugin.systems[:3]))
+    return " · ".join(parts[:2])
 
 
 def _subtitle(plugin) -> str:

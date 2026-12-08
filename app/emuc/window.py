@@ -19,6 +19,7 @@ from .journal import Journal  # noqa: E402
 from .pages import (  # noqa: E402
     addons as addons_page,
     bios,
+    changelog,
     collection,
     common,
     detail,
@@ -93,7 +94,10 @@ class MainWindow(Adw.ApplicationWindow):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
 
         header = Adw.HeaderBar()
+        # Les boutons de fenêtre (fermer, réduire, agrandir) restent dans la
+        # barre de titre de la page de contenu, qui reçoit aussi le retour.
         header.set_show_end_title_buttons(False)
+        header.set_show_start_title_buttons(False)
         self.header_title = Gtk.Label(label=paths.APP_NAME, css_classes=["title"])
         header.set_title_widget(self.header_title)
         header.pack_start(self.spinner)
@@ -139,7 +143,7 @@ class MainWindow(Adw.ApplicationWindow):
                 self.sidebar_list.append(separator_row)
                 previous_group = section.group
 
-            row = Adw.ActionRow(title=T(section.label_key), activatable=True)
+            row = Adw.ActionRow(title=T(section.label_key) or section.id, activatable=True)
             row.add_prefix(Gtk.Image.new_from_icon_name(section.icon))
             row.section_id = section.id  # type: ignore[attr-defined]
             row.label_key = section.label_key  # type: ignore[attr-defined]
@@ -236,6 +240,9 @@ class MainWindow(Adw.ApplicationWindow):
     def open_detail(self, plugin) -> None:
         self.nav.push(detail.build(self, plugin))
 
+    def open_changelog(self) -> None:
+        self.nav.push(changelog.build(self))
+
     # ------------------------------------------------------------------ actions
 
     def toast(self, message: str) -> None:
@@ -298,13 +305,13 @@ class MainWindow(Adw.ApplicationWindow):
         self._apply_language()
 
     def _apply_language(self) -> None:
-        self.header_title.set_label(T("app.title"))
+        self.header_title.set_label(paths.APP_NAME)
         self.search_entry.set_placeholder_text(T("search.placeholder"))
         self.search_button.set_tooltip_text(T("search.placeholder"))
         for section in SECTIONS:
             row = self.sidebar_rows.get(section.id)
             if row is not None:
-                row.set_title(T(section.label_key))
+                row.set_title(T(section.label_key) or section.id)
         self._install_menu()
         self._select_section(self.active_section)
 

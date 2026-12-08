@@ -52,7 +52,7 @@ SOURCES_FILE = ROOT / "sources.yml"
 PLUGINS_DIR = ROOT / "plugins"
 CATALOG_FILE = ROOT / "catalog" / "index.json"
 
-DEFAULT_REPO = "nexgen999/PS5-Fedora_Emu-Center"
+DEFAULT_REPO = "nexgen999/PS5-Fedora_Gaming-Center"
 KIND_DIRS = {
     "emulator": "emulators",
     "frontend": "frontends",

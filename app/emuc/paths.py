@@ -7,11 +7,11 @@ import os
 from pathlib import Path
 from typing import Any
 
-APP_NAME = "PS5 Fedora — Gaming Center"
+APP_NAME = "PS5 Fedora - Gaming Center"
 APP_SHORT = "Gaming Center"
 APP_ID = "io.github.nexgen999.EmuCenter"
 APP_SLUG = "emu-center"
-REPO_SLUG = "nexgen999/PS5-Fedora_Emu-Center"
+REPO_SLUG = "nexgen999/PS5-Fedora_Gaming-Center"
 BRANCH = "main"
 
 APP_DIR = Path(__file__).resolve().parent.parent
@@ -26,6 +26,12 @@ def _read_version() -> str:
 
 
 APP_VERSION = _read_version()
+
+
+def changelog_file() -> Path:
+    """CHANGELOG.md installé avec l'application, sinon celui du dépôt."""
+    bundled = APP_DIR / "CHANGELOG.md"
+    return bundled if bundled.is_file() else REPO_DIR / "CHANGELOG.md"
 
 
 def _xdg(name: str, fallback: str) -> Path:
@@ -51,7 +57,7 @@ DEFAULT_CATALOG_URL = f"{RAW_BASE}/catalog/index.json"
 DEFAULT_PLUGINS_URL = f"{RAW_BASE}/plugins/index.json"
 RELEASES_API = f"https://api.github.com/repos/{REPO_SLUG}/releases/latest"
 REPO_URL = f"https://github.com/{REPO_SLUG}"
-SITE_URL = "https://nexgen999.github.io/PS5-Fedora_Emu-Center/"
+SITE_URL = "https://nexgen999.github.io/PS5-Fedora_Gaming-Center/"
 WIKI_URL = f"{SITE_URL}wiki/"
 
 # Releases du miroir : tous les assets dans `latest`, copie de secours dans
@@ -140,3 +146,9 @@ def install_manifest(plugin_id: str) -> Path:
 def desktop_entry_path(plugin_id: str) -> Path:
     data_home = _xdg("XDG_DATA_HOME", "~/.local/share")
     return data_home / "applications" / f"{APP_SLUG}-{plugin_id}.desktop"
+
+
+def user_icon_path(name: str) -> Path:
+    """Icône utilisateur au format hicolor, visible dans le dock et le menu."""
+    data_home = _xdg("XDG_DATA_HOME", "~/.local/share")
+    return data_home / "icons" / "hicolor" / "256x256" / "apps" / f"{name}.png"

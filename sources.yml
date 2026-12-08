@@ -1,5 +1,5 @@
 # =============================================================================
-#  Emu Center — liste des dépôts suivis
+#  PS5 Fedora - Gaming Center — liste des dépôts suivis
 # =============================================================================
 #  C'EST LE SEUL FICHIER À ÉDITER pour ajouter un émulateur, un front-end,
 #  un utilitaire ou un pack de BIOS.
@@ -17,6 +17,7 @@
 #  kind :
 #    emulator  → page « Émulateurs »
 #    frontend  → page « Front-ends »
+#    pcapp     → page « PC / Gaming » (Steam, Heroic, Lutris…)
 #    tool      → page « Utilitaires »
 #    bios      → page « BIOS » (fichiers fournis par l'utilisateur, aucun
 #                téléchargement : ne mettez JAMAIS d'URL de BIOS)

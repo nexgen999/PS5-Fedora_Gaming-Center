@@ -1,4 +1,4 @@
-# PS5 Fedora — Gaming Center — Instructions du projet
+# PS5 Fedora - Gaming Center — Instructions du projet
 
 > Document de référence. Il décrit **ce que l'on construit, comment, et avec quelles
 > conventions**. Il fait autorité pendant la phase de construction : toute décision
@@ -10,7 +10,7 @@
 
 ## 1. Objet du projet
 
-**PS5 Fedora — Gaming Center** (ex-Emu Center) est une application Linux (Fedora) qui
+**PS5 Fedora - Gaming Center** (ex-Emu Center) est une application Linux (Fedora) qui
 centralise l'installation, la mise à jour, la désinstallation et la configuration des
 **émulateurs**, des **frontends**, des **outils** d'émulation et des **applications
 gaming PC** (Steam, Heroic, Lutris, Bottles, RetroDECK…), en un clic, sans ligne de
@@ -30,7 +30,7 @@ Trois livrables, dans un seul dépôt :
 | **Workflow GitHub** (`.github/workflows/`) | Récupérer les assets des dépôts upstream et les republier dans nos releases, puis générer le catalogue |
 | **Wiki + site web** (`wiki/`, `web/`) | Documentation MkDocs (thème shadcn) et page de présentation/téléchargement |
 
-Le dépôt de travail est `nexgen999/PS5-Fedora_Emu-Center`.
+Le dépôt de travail est `nexgen999/PS5-Fedora_Gaming-Center`.
 
 ---
 
@@ -84,7 +84,7 @@ reste simple.
 ## 4. Architecture du dépôt
 
 ```
-PS5-Fedora_Emu-Center/
+PS5-Fedora_Gaming-Center/
 ├── instructions.md              # ce document
 ├── taches.md                    # suivi des tâches
 ├── README.md                    # présentation courte + captures
@@ -271,7 +271,7 @@ Deux chemins, comme le manager :
    `git reset --hard origin/main`, puis `./install.sh` pour réinstaller le launcher,
    le raccourci, l'icône et les permissions.
 2. **Release** (installation par archive) : lecture de l'API GitHub
-   (`/repos/nexgen999/PS5-Fedora_Emu-Center/releases/latest`), téléchargement de
+   (`/repos/nexgen999/PS5-Fedora_Gaming-Center/releases/latest`), téléchargement de
    l'archive `emu-center-<version>.tar.gz`, vérification du fichier
    `SHA256SUMS`, remplacement atomique de `/opt/emu-center`.
 
@@ -445,7 +445,7 @@ Le catalogue **ne remplace jamais** un plugin et ne contient aucune logique.
 {
   "schema": 1,
   "generated_at": "2026-12-08T04:12:00Z",
-  "repo": "nexgen999/PS5-Fedora_Emu-Center",
+  "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
       "version": "0.0.36-17800",
@@ -459,7 +459,7 @@ Le catalogue **ne remplace jamais** un plugin et ne contient aucune logique.
           "file": "rpcs3-0.0.36-x86_64.AppImage",
           "size": 148332544,
           "sha256": "…",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Emu-Center/releases/download/assets-rpcs3-v0.0.36/rpcs3-0.0.36-x86_64.AppImage",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/assets-rpcs3-v0.0.36/rpcs3-0.0.36-x86_64.AppImage",
           "upstream_url": "https://github.com/RPCS3/rpcs3/releases/download/v0.0.36/rpcs3-0.0.36-x86_64.AppImage",
           "mirrored_at": "2026-12-08T04:12:00Z",
           "mirror_ok": true
@@ -573,7 +573,7 @@ docs/
 - Construire le wiki (`mkdocs build --strict` dans `wiki/`, sortie dans
   `site/wiki/`), copier `web/` à la racine de `site/`, déployer avec
   `actions/deploy-pages@v4`.
-- `site_url` du wiki : `https://nexgen999.github.io/PS5-Fedora_Emu-Center/wiki/`.
+- `site_url` du wiki : `https://nexgen999.github.io/PS5-Fedora_Gaming-Center/wiki/`.
 - **Point de vigilance** : vérifier que les assets du thème se chargent bien en
   sous-dossier ; si ce n'est pas le cas, basculer le wiki dans son propre dépôt
   `PS5-Fedora-Emu-Center-Wiki` (même contenu, même workflow), comme

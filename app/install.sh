@@ -87,6 +87,9 @@ fi
 if [ -d "$REPO_ROOT/catalog" ]; then
     cp -a "$REPO_ROOT/catalog" "$PREFIX/app/bundled/catalog"
 fi
+if [ -f "$REPO_ROOT/CHANGELOG.md" ]; then
+    cp -a "$REPO_ROOT/CHANGELOG.md" "$PREFIX/app/CHANGELOG.md"
+fi
 
 # Lien symbolique, pas une copie : le lanceur résout son chemin réel et
 # retrouve ainsi le paquet emuc installé dans $PREFIX/app.

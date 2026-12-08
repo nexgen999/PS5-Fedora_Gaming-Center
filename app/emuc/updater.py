@@ -70,7 +70,7 @@ def _apply_git(journal) -> tuple[bool, str]:
             return False, _L("La mise à jour git a échoué.", "Git update failed.")
     if journal.run(_privileged(["bash", str(paths.APP_DIR / "install.sh")]), cwd=paths.APP_DIR):
         return False, _L("La réinstallation a échoué.", "Reinstallation failed.")
-    return True, _L("Mise à jour terminée — redémarre Emu Center.", "Update complete — restart Emu Center.")
+    return True, _L("Mise à jour terminée — redémarre Gaming Center.", "Update complete — restart Gaming Center.")
 
 
 def _apply_archive(journal) -> tuple[bool, str]:
@@ -122,7 +122,7 @@ def _apply_archive(journal) -> tuple[bool, str]:
         journal.emit(_L("Installation dans /opt/emu-center…", "Installing to /opt/emu-center…"))
         if journal.run(["pkexec", "bash", str(script), "--source", str(source)], cwd=root):
             return False, _L("L'installation a échoué.", "Installation failed.")
-    return True, _L("Mise à jour terminée — redémarre Emu Center.", "Update complete — restart Emu Center.")
+    return True, _L("Mise à jour terminée — redémarre Gaming Center.", "Update complete — restart Gaming Center.")
 
 
 def apply(journal) -> tuple[bool, str]:
@@ -146,7 +146,7 @@ def uninstall_self() -> tuple[bool, str]:
         return False, str(exc)
     if code:
         return False, _L("La désinstallation a échoué.", "Uninstallation failed.")
-    return True, _L("Emu Center a été désinstallé.", "Emu Center has been uninstalled.")
+    return True, _L("Gaming Center a été désinstallé.", "Gaming Center has been uninstalled.")
 
 
 def pending_updates(plugins: dict[str, Plugin], catalog) -> list[tuple[Plugin, str, str]]:

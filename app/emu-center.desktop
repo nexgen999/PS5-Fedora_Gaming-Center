@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Version=1.0
-Name=PS5 Fedora — Gaming Center
+Name=PS5 Fedora - Gaming Center
 Comment=Émulateurs, front-ends, BIOS, jeux PC et utilitaires pour Fedora
 Exec=emu-center
 Icon=emu-center
@@ -9,3 +9,4 @@ Terminal=false
 Categories=Game;Emulator;Utility;
 Keywords=emulation;emulator;bios;appimage;frontend;
 StartupNotify=true
+StartupWMClass=io.github.nexgen999.EmuCenter

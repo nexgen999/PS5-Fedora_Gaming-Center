@@ -19,6 +19,7 @@ def build(window) -> Adw.NavigationPage:
     body.append(_hero(window))
     for group in (
         _application_group(window),
+        _changelog_group(window),
         _settings_group(window),
         _data_group(window),
         _links_group(window),
@@ -30,7 +31,7 @@ def build(window) -> Adw.NavigationPage:
 
     scroller = Gtk.ScrolledWindow(vexpand=True, hexpand=True)
     scroller.set_child(body)
-    return Adw.NavigationPage(child=scroller, title=T("section.home"))
+    return common.page(T("section.home"), scroller)
 
 
 def _hero(window) -> Gtk.Widget:
@@ -63,17 +64,13 @@ def _hero(window) -> Gtk.Widget:
         count.add_css_class("dim-label")
         inner.append(count)
 
-    card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, margin_top=26, margin_bottom=22)
-    card.add_css_class("card")
-    card.set_hexpand(True)
-    card.append(inner)
-
     wrapper = Gtk.Box()
     wrapper.set_halign(Gtk.Align.FILL)
     wrapper.set_margin_start(18)
     wrapper.set_margin_end(18)
-    wrapper.set_margin_top(18)
-    wrapper.append(card)
+    wrapper.set_margin_top(26)
+    wrapper.set_margin_bottom(8)
+    wrapper.append(inner)
     return wrapper
 
 
@@ -118,6 +115,20 @@ def _application_group(window) -> Adw.PreferencesGroup:
         )
     )
     group.add(uninstall_row)
+    return group
+
+
+def _changelog_group(window) -> Adw.PreferencesGroup:
+    group = common.group(T("home.changelog"), T("home.changelog_sub"))
+    group.add(
+        common.row(
+            T("home.changelog_title"),
+            T("home.changelog_row_sub", version=paths.APP_VERSION),
+            "document-open-recent-symbolic",
+            activatable=True,
+            callback=lambda: window.open_changelog(),
+        )
+    )
     return group
 
 

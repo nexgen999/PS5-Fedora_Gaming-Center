@@ -43,6 +43,38 @@ def preferences_page() -> Adw.PreferencesPage:
     return Adw.PreferencesPage()
 
 
+def page(title: str, content: Gtk.Widget, subtitle: str = "") -> Adw.NavigationPage:
+    """Page de navigation avec barre de titre : bouton retour et boutons de fenêtre."""
+    toolbar = Adw.ToolbarView()
+    header = Adw.HeaderBar()
+    # Boutons de fenêtre explicites : fermer, réduire et agrandir sont toujours
+    # visibles, même quand la page de contenu change.
+    controls = getattr(Gtk, "WindowControls", None)
+    if controls is not None:
+        header.set_show_start_title_buttons(False)
+        header.set_show_end_title_buttons(False)
+        header.pack_end(controls(side=Gtk.PackType.END))
+    if subtitle:
+        header.set_title_widget(Adw.WindowTitle(title=title, subtitle=subtitle))
+    else:
+        label = Gtk.Label(label=title)
+        label.add_css_class("title")
+        header.set_title_widget(label)
+    toolbar.add_top_bar(header)
+    toolbar.set_content(content)
+    return Adw.NavigationPage(child=toolbar, title=title)
+
+
+def pill(text: str, *classes: str) -> Gtk.Label:
+    """Pastille arrondie pour l'état ou le format d'un logiciel."""
+    label = Gtk.Label(label=text, valign=Gtk.Align.CENTER)
+    label.add_css_class("emu-pill")
+    for css in classes:
+        if css:
+            label.add_css_class(css)
+    return label
+
+
 def group(title: str | None = None, description: str | None = None) -> Adw.PreferencesGroup:
     kwargs: dict[str, str] = {}
     if title:
@@ -275,13 +307,40 @@ def install_menu(window, plugin, *, compact: bool = True) -> Gtk.Widget:
     return button
 
 
+def format_label(plugin) -> str:
+    """Format de téléchargement : AppImage, archive, Flatpak, RPM…"""
+    if plugin.mode == "flatpak":
+        return T("format.flatpak")
+    if plugin.mode == "archive":
+        return T("format.archive")
+    if plugin.mode == "rpm":
+        return T("format.rpm")
+    if plugin.mode == "script":
+        return T("format.script")
+    return T("format.appimage")
+
+
+def source_chip(plugin) -> Gtk.Widget:
+    """Logo + nom de la source (GitHub, Flathub, site officiel…)."""
+    box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4, valign=Gtk.Align.CENTER)
+    image = icons.source_widget(plugin, 14)
+    if image is not None:
+        box.append(image)
+    label = Gtk.Label(label=T(f"source.{icons.source_key(plugin)}"))
+    label.add_css_class("emu-source")
+    box.append(label)
+    box.set_tooltip_text(T("source.tooltip"))
+    return box
+
+
 def card(window, plugin) -> Gtk.Widget:
-    """Carte du store : icône, nom, description, état et bouton de téléchargement."""
+    """Carte du store : icône, nom, format, source, état et téléchargement."""
     installed = installer.is_installed(plugin.id)
     update = installer.needs_update(plugin, window.catalog)
     available = window.catalog.version(plugin.id)
+    current = installer.installed_version(plugin.id)
 
-    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
     box.add_css_class("card")
     box.set_margin_top(2)
     box.set_margin_bottom(2)
@@ -290,7 +349,14 @@ def card(window, plugin) -> Gtk.Widget:
     box.set_size_request(250, -1)
 
     top = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-    top.append(icons.widget(plugin, 46))
+    top.set_margin_top(14)
+    top.set_margin_start(14)
+    top.set_margin_end(14)
+
+    icon = icons.widget(plugin, 44)
+    icon.set_margin_start(2)
+    icon.set_margin_top(2)
+    top.append(icon)
 
     text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
     name = Gtk.Label(label=plugin.name, xalign=0, wrap=False)
@@ -305,11 +371,9 @@ def card(window, plugin) -> Gtk.Widget:
     summary.set_ellipsize(Pango.EllipsizeMode.END)
     text.append(summary)
 
-    meta_parts = [label for label in plugin.systems[:3]]
-    if available:
-        meta_parts.append(available)
-    if meta_parts:
-        meta = Gtk.Label(label=" · ".join(meta_parts), xalign=0)
+    systems = " · ".join(plugin.systems[:3])
+    if systems:
+        meta = Gtk.Label(label=systems, xalign=0)
         meta.add_css_class("caption")
         meta.add_css_class("dim-label")
         meta.set_ellipsize(Pango.EllipsizeMode.END)
@@ -318,23 +382,36 @@ def card(window, plugin) -> Gtk.Widget:
     top.append(text)
     box.append(top)
 
-    bottom = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
-    bottom.append(status_label(installed, update))
+    chips = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+    chips.set_margin_start(14)
+    chips.set_margin_end(14)
+    chips.append(pill(format_label(plugin)))
+    chips.append(source_chip(plugin))
+    box.append(chips)
+
+    footer = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+    footer.set_margin_start(12)
+    footer.set_margin_end(10)
+    footer.set_margin_top(2)
+    footer.set_margin_bottom(10)
     if update:
-        badge = Gtk.Label(label=T("state.update"), xalign=0)
-        badge.add_css_class("caption")
-        badge.add_css_class("warning")
-        bottom.append(badge)
+        footer.append(pill(T("state.update"), "update"))
     elif installed:
-        badge = Gtk.Label(label=T("state.installed"), xalign=0)
-        badge.add_css_class("caption")
-        badge.add_css_class("success")
-        bottom.append(badge)
-    spacer = Gtk.Box(hexpand=True)
-    bottom.append(spacer)
+        footer.append(pill(T("state.installed"), "installed"))
+    else:
+        footer.append(pill(T("state.not_installed"), "muted"))
+
+    version = current or available
+    if version:
+        version_label = Gtk.Label(label=version, xalign=0, valign=Gtk.Align.CENTER)
+        version_label.add_css_class("caption")
+        version_label.add_css_class("dim-label")
+        version_label.set_ellipsize(Pango.EllipsizeMode.END)
+        footer.append(version_label)
+    footer.append(Gtk.Box(hexpand=True))
     if plugin.kind != "bios":
-        bottom.append(install_menu(window, plugin))
-    box.append(bottom)
+        footer.append(install_menu(window, plugin))
+    box.append(footer)
 
     # Le clic sur le texte ouvre la fiche ; les boutons gardent leur action.
     gesture = Gtk.GestureClick()

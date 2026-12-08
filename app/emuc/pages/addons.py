@@ -72,7 +72,7 @@ def build(window) -> Adw.NavigationPage:
         group.add(action_row)
 
     page.add(group)
-    return Adw.NavigationPage(child=page, title=T("section.addons"))
+    return common.page(T("section.addons"), page)
 
 
 def _download(window, pack) -> None:

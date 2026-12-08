@@ -1,4 +1,4 @@
-"""Emu Center — installation et gestion des émulateurs, front-ends et BIOS."""
+"""Gaming Center — installation et gestion des émulateurs, front-ends et BIOS."""
 
 from .paths import APP_NAME, APP_VERSION
 

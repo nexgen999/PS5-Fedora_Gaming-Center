@@ -1,4 +1,4 @@
-# PS5 Fedora — Gaming Center — Suivi des tâches
+# PS5 Fedora - Gaming Center — Suivi des tâches
 
 > Fichier de travail : il liste ce qui est **fait**, ce qui **reste**, et dans quel
 > ordre. À mettre à jour à chaque étape livrée.
@@ -32,7 +32,7 @@ restent à valider sur Fedora.
 
 ## Phase 0 — Cadrage et dépôt
 
-- [x] Créer le dépôt `nexgen999/PS5-Fedora_Emu-Center`.
+- [x] Créer le dépôt `nexgen999/PS5-Fedora_Gaming-Center`.
 - [x] Rédiger `instructions.md` (architecture, conventions, critères d'acceptation).
 - [x] Rédiger `taches.md` (ce document).
 - [x] Trancher les décisions : wiki dans `wiki/`, catégories (Émulateurs,
@@ -306,7 +306,7 @@ uninstall: True | reste: False | desktop: False
 
 ## Journal de bord — 2026-12-08 (phase store)
 
-- Renommage de l'application en **PS5 Fedora — Gaming Center** (nom affiché, fenêtre,
+- Renommage de l'application en **PS5 Fedora - Gaming Center** (nom affiché, fenêtre,
   `.desktop`, README) ; l'identifiant technique et le dépôt restent `emu-center`.
 - Nouvelle section **Découvrir** : store visuel (cartes, icônes Flathub, filtres par
   catégorie) ; sections **Émulateurs** (familles Sony/Nintendo/Sega/Microsoft/Neo Geo/

@@ -1,8 +1,8 @@
-site_name: Emu Center Wiki
-site_description: Documentation d'Emu Center — émulateurs, front-ends, BIOS et utilitaires sous Fedora.
-site_url: https://nexgen999.github.io/PS5-Fedora_Emu-Center/wiki/
-repo_url: https://github.com/nexgen999/PS5-Fedora_Emu-Center
-repo_name: nexgen999/PS5-Fedora_Emu-Center
+site_name: Gaming Center Wiki
+site_description: Documentation de PS5 Fedora - Gaming Center — émulateurs, front-ends, BIOS et utilitaires sous Fedora.
+site_url: https://nexgen999.github.io/PS5-Fedora_Gaming-Center/wiki/
+repo_url: https://github.com/nexgen999/PS5-Fedora_Gaming-Center
+repo_name: nexgen999/PS5-Fedora_Gaming-Center
 
 theme:
   name: shadcn

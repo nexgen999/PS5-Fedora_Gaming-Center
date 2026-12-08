@@ -24,6 +24,40 @@ ACCENTS: dict[str, tuple[str, str]] = {
     "slate": ("#6f8396", "#5f7284"),
 }
 
+# Styles propres à l'application : pastilles d'état et de format.
+APP_CSS = """
+.emu-pill {
+    border-radius: 999px;
+    padding: 1px 9px;
+    font-size: smaller;
+    background-color: alpha(@window_fg_color, 0.08);
+}
+.emu-pill.installed {
+    background-color: alpha(@accent_bg_color, 0.20);
+    color: @accent_color;
+}
+.emu-pill.update {
+    background-color: alpha(#e5a50a, 0.22);
+}
+.emu-pill.muted {
+    color: alpha(@window_fg_color, 0.55);
+}
+.emu-source {
+    font-size: smaller;
+    color: alpha(@window_fg_color, 0.6);
+}
+.emu-release {
+    font-size: 1.15em;
+    font-weight: 700;
+}
+.emu-release-card {
+    padding: 14px 16px;
+}
+.emu-bullet {
+    font-size: smaller;
+}
+"""
+
 
 def _gsettings(schema: str, key: str) -> str:
     try:
@@ -45,6 +79,7 @@ class ThemeSync:
     def __init__(self) -> None:
         self.style_manager = Adw.StyleManager.get_default()
         self._provider: Gtk.CssProvider | None = None
+        self._app_provider: Gtk.CssProvider | None = None
 
     def apply(self) -> None:
         scheme = _gsettings("org.gnome.desktop.interface", "color-scheme")
@@ -66,17 +101,25 @@ class ThemeSync:
         display = Gdk.Display.get_default()
         if display is None:
             return
-        if self._provider is None:
-            self._provider = Gtk.CssProvider()
+        self._provider = self._load(display, self._provider, css)
+        self._app_provider = self._load(display, self._app_provider, APP_CSS)
+
+    @staticmethod
+    def _load(
+        display: Gdk.Display, provider: Gtk.CssProvider | None, css: str
+    ) -> Gtk.CssProvider:
+        if provider is None:
+            provider = Gtk.CssProvider()
             try:
-                self._provider.load_from_string(css)
+                provider.load_from_string(css)
             except AttributeError:  # GTK < 4.12
-                self._provider.load_from_data(css.encode("utf-8"))
+                provider.load_from_data(css.encode("utf-8"))
             Gtk.StyleContext.add_provider_for_display(
-                display, self._provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
+                display, provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
             )
-        else:
-            try:
-                self._provider.load_from_string(css)
-            except AttributeError:
-                self._provider.load_from_data(css.encode("utf-8"))
+            return provider
+        try:
+            provider.load_from_string(css)
+        except AttributeError:
+            provider.load_from_data(css.encode("utf-8"))
+        return provider
