@@ -139,7 +139,12 @@ def load() -> dict[str, Plugin]:
             if not plugin:
                 continue
             current = plugins.get(plugin.id)
-            if current is None or current.version != plugin.version:
+            # Un cache d'un autre type (kind) est ignoré : la version livrée
+            # avec l'application gagne, par exemple quand une entrée change de
+            # catégorie (RetroArch : front-end → émulateur).
+            if current is None or (
+                current.kind == plugin.kind and current.version != plugin.version
+            ):
                 plugins[plugin.id] = plugin
     return plugins
 
@@ -194,6 +199,13 @@ def refresh(journal=None) -> int:
                 journal.emit(f"Plugin {plugin_id} non actualisé : {exc}", "warning")
             continue
         updated += 1
+
+    # Retire les plugins en cache qui ne sont plus dans l'index (entrée
+    # supprimée ou déplacée dans sources.yml).
+    known = {str(item.get("id")) for item in items if isinstance(item, dict)}
+    for stored in paths.PLUGINS_DIR.glob("*.json"):
+        if stored.stem not in known:
+            stored.unlink(missing_ok=True)
 
     if journal:
         message = (

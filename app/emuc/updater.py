@@ -1,8 +1,9 @@
-"""Mise à jour de l'application depuis le dépôt git ou une release GitHub."""
+"""Mise à jour de l'application depuis le dépôt git, une release ou `main`."""
 
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import tarfile
 import tempfile
@@ -12,6 +13,10 @@ from pathlib import Path
 from . import net, paths
 from .i18n import _L
 from .plugins import Plugin
+
+VERSION_URL = f"{paths.RAW_BASE}/app/version.txt"
+BRANCH_ARCHIVE = f"https://github.com/{paths.REPO_SLUG}/archive/refs/heads/{paths.BRANCH}.tar.gz"
+APP_TAG = re.compile(r"^v\d")
 
 
 @dataclass
@@ -31,22 +36,68 @@ def _parse_version(text: str) -> tuple[int, ...]:
     return tuple(parts) if parts else (0,)
 
 
-def check(journal=None) -> AppUpdate:
+def _app_release() -> dict | None:
+    """Première release dont le tag ressemble à une version (`v0.2.3`)."""
+    releases = net.fetch_json_list(paths.RELEASES_LIST_API)
+    for release in releases:
+        if not isinstance(release, dict) or release.get("draft"):
+            continue
+        if not APP_TAG.match(str(release.get("tag_name") or "")):
+            continue
+        assets = release.get("assets")
+        archives = [
+            asset
+            for asset in assets or []
+            if isinstance(asset, dict) and str(asset.get("name", "")).endswith(".tar.gz")
+        ]
+        if archives:
+            return release
+    return None
+
+
+def _branch_version() -> str:
+    """Version publiée sur `main`, même sans release ni tag."""
     try:
-        release = net.fetch_json(paths.RELEASES_API)
+        return net.fetch_text(VERSION_URL).strip()
+    except net.NetError:
+        return ""
+
+
+def check(journal=None) -> AppUpdate:
+    """Compare la version installée avec la dernière version publiée."""
+    version = ""
+    notes_url = ""
+    error = ""
+    try:
+        release = _app_release()
     except net.NetError as exc:
+        release = None
+        error = str(exc)
+    if release:
+        version = str(release.get("tag_name") or "").lstrip("vV")
+        notes_url = str(release.get("html_url") or "")
+
+    branch = _branch_version()
+    if _parse_version(branch) > _parse_version(version):
+        version = branch
+        notes_url = f"{paths.REPO_URL}/blob/{paths.BRANCH}/CHANGELOG.md"
+
+    if not version:
+        message = error or _L(
+            "Aucune version publiée pour l'application.",
+            "No published version for the application.",
+        )
         if journal:
-            journal.emit(_L(f"Vérification impossible : {exc}", f"Check failed: {exc}"), "warning")
-        return AppUpdate(error=str(exc))
-    if not release:
-        return AppUpdate(error=_L("Aucune release publiée", "No published release"))
-    tag = str(release.get("tag_name") or "")
-    available = _parse_version(tag) > _parse_version(paths.APP_VERSION)
-    return AppUpdate(
-        available=available,
-        version=tag.lstrip("vV"),
-        notes_url=str(release.get("html_url") or ""),
-    )
+            journal.emit(message, "warning")
+        return AppUpdate(error=message)
+
+    available = _parse_version(version) > _parse_version(paths.APP_VERSION)
+    if journal:
+        journal.emit(
+            _L(f"Version publiée : {version}", f"Published version: {version}"),
+            "info",
+        )
+    return AppUpdate(available=available, version=version, notes_url=notes_url)
 
 
 def _is_git_checkout() -> bool:
@@ -63,42 +114,50 @@ def _apply_git(journal) -> tuple[bool, str]:
     journal.emit(_L("Mise à jour depuis le dépôt git…", "Updating from the git repository…"))
     steps = [
         _privileged(["git", "fetch", "--all", "--prune"]),
-        _privileged(["git", "reset", "--hard", "origin/main"]),
+        _privileged(["git", "reset", "--hard", f"origin/{paths.BRANCH}"]),
     ]
     for command in steps:
         if journal.run(command, cwd=paths.REPO_DIR):
             return False, _L("La mise à jour git a échoué.", "Git update failed.")
     if journal.run(_privileged(["bash", str(paths.APP_DIR / "install.sh")]), cwd=paths.APP_DIR):
         return False, _L("La réinstallation a échoué.", "Reinstallation failed.")
-    return True, _L("Mise à jour terminée — redémarre Gaming Center.", "Update complete — restart Gaming Center.")
+    return True, _L(
+        "Mise à jour terminée — redémarre Gaming Center.",
+        "Update complete — restart Gaming Center.",
+    )
 
 
 def _apply_archive(journal) -> tuple[bool, str]:
-    journal.emit(_L("Recherche de la dernière release…", "Looking for the latest release…"))
-    try:
-        release = net.fetch_json(paths.RELEASES_API)
-    except net.NetError as exc:
-        return False, str(exc)
-    if not release:
-        return False, _L("Aucune release disponible.", "No release available.")
-    assets = release.get("assets")
-    if not isinstance(assets, list):
-        return False, _L("Release sans fichiers.", "Release has no files.")
+    journal.emit(_L("Recherche de la dernière version…", "Looking for the latest version…"))
+    release = None
+    url = ""
+    name = ""
+    sha256 = None
 
-    asset = None
-    for candidate in assets:
-        if isinstance(candidate, dict) and str(candidate.get("name", "")).endswith(".tar.gz"):
-            asset = candidate
-            break
-    if asset is None:
-        return False, _L("Archive introuvable dans la release.", "Archive not found in the release.")
+    try:
+        release = _app_release()
+    except net.NetError:
+        release = None
+
+    if release:
+        for candidate in release.get("assets") or []:
+            if isinstance(candidate, dict) and str(candidate.get("name", "")).endswith(
+                ".tar.gz"
+            ):
+                url = str(candidate.get("browser_download_url") or "")
+                name = str(candidate.get("name") or "update.tar.gz")
+                digest = str(candidate.get("digest") or "")
+                sha256 = digest.split(":", 1)[1] if digest.startswith("sha256:") else None
+                break
+    if not url:
+        # Pas encore de release taguée : on installe l'archive de `main`.
+        url = BRANCH_ARCHIVE
+        name = "main.tar.gz"
 
     with tempfile.TemporaryDirectory(prefix="emu-center-update-") as temporary:
-        archive = Path(temporary) / str(asset["name"])
-        digest = str(asset.get("digest") or "")
-        sha256 = digest.split(":", 1)[1] if digest.startswith("sha256:") else None
+        archive = Path(temporary) / name
         try:
-            net.download(str(asset["browser_download_url"]), archive, sha256=sha256)
+            net.download(url, archive, sha256=sha256)
         except net.NetError as exc:
             return False, str(exc)
         journal.emit(_L("Extraction de l'archive…", "Extracting archive…"))
@@ -122,11 +181,14 @@ def _apply_archive(journal) -> tuple[bool, str]:
         journal.emit(_L("Installation dans /opt/emu-center…", "Installing to /opt/emu-center…"))
         if journal.run(["pkexec", "bash", str(script), "--source", str(source)], cwd=root):
             return False, _L("L'installation a échoué.", "Installation failed.")
-    return True, _L("Mise à jour terminée — redémarre Gaming Center.", "Update complete — restart Gaming Center.")
+    return True, _L(
+        "Mise à jour terminée — redémarre Gaming Center.",
+        "Update complete — restart Gaming Center.",
+    )
 
 
 def apply(journal) -> tuple[bool, str]:
-    """Applique la dernière version disponible (git en priorité, sinon release)."""
+    """Applique la dernière version disponible (git en priorité, sinon archive)."""
     if _is_git_checkout():
         return _apply_git(journal)
     return _apply_archive(journal)

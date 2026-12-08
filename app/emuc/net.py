@@ -35,6 +35,33 @@ def fetch_json(url: str, timeout: int = 20) -> dict[str, Any] | None:
     return data if isinstance(data, dict) else None
 
 
+def fetch_json_list(url: str, timeout: int = 20) -> list[Any]:
+    """Comme ``fetch_json`` mais pour une réponse de type tableau."""
+    request = urllib.request.Request(
+        url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"}
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            payload = response.read()
+    except (urllib.error.URLError, OSError, ValueError) as exc:
+        raise NetError(str(exc)) from exc
+    try:
+        data = json.loads(payload.decode("utf-8"))
+    except ValueError as exc:
+        raise NetError("Réponse JSON invalide") from exc
+    return data if isinstance(data, list) else []
+
+
+def fetch_text(url: str, timeout: int = 20) -> str:
+    """Télécharge un fichier texte brut (version.txt, CHANGELOG…)."""
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return response.read().decode("utf-8", "replace")
+    except (urllib.error.URLError, OSError, ValueError) as exc:
+        raise NetError(str(exc)) from exc
+
+
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:

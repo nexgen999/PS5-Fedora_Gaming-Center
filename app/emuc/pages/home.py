@@ -159,6 +159,17 @@ def _settings_group(window) -> Adw.PreferencesGroup:
     )
     auto_row.add_suffix(auto_switch)
     group.add(auto_row)
+
+    update_row = common.row(T("manager.auto_update"), T("manager.auto_update_sub"))
+    update_switch = Gtk.Switch(
+        active=bool(window.config.get("auto_update", True)), valign=Gtk.Align.CENTER
+    )
+    update_switch.connect(
+        "notify::active",
+        lambda switch, _param: window.set_config("auto_update", bool(switch.get_active())),
+    )
+    update_row.add_suffix(update_switch)
+    group.add(update_row)
     return group
 
 

@@ -9,9 +9,17 @@ gi.require_version("Adw", "1")
 
 from gi.repository import Adw, Gtk  # noqa: E402
 
-from .. import installer, launcher  # noqa: E402
+from .. import icons, installer, launcher  # noqa: E402
 from ..i18n import T  # noqa: E402
 from . import common  # noqa: E402
+
+KIND_KEYS = {
+    "emulator": "kind.emulator",
+    "frontend": "kind.frontend",
+    "pcapp": "kind.pcapp",
+    "tool": "kind.tool",
+    "bios": "kind.bios",
+}
 
 
 def _column() -> Gtk.Box:
@@ -31,12 +39,6 @@ def build(window, plugin) -> Adw.NavigationPage:
 
     left = _column()
     right = _column()
-
-    header = common.group()
-    hero = common.row(plugin.name, _subtitle(plugin), _icon(plugin))
-    hero.add_suffix(common.status_label(installed, update))
-    header.add(hero)
-    left.append(header)
 
     actions = common.group(T("detail.actions"))
     if plugin.kind != "bios" and plugin.mode not in ("external",):
@@ -115,11 +117,12 @@ def build(window, plugin) -> Adw.NavigationPage:
             )
         left.append(folder_group)
 
-    if plugin.bios:
+    bios_files = [
+        item for item in (plugin.bios or {}).get("files") or [] if isinstance(item, dict)
+    ]
+    if bios_files:
         bios_group = common.group(T("detail.bios"), plugin.bios_notes)
-        for item in plugin.bios.get("files") or []:
-            if not isinstance(item, dict):
-                continue
+        for item in bios_files:
             bios_group.add(common.row(str(item.get("path") or ""), str(item.get("note") or "")))
         right.append(bios_group)
 
@@ -186,16 +189,76 @@ def build(window, plugin) -> Adw.NavigationPage:
     right.append(about)
 
     columns = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=18, homogeneous=True)
-    columns.set_margin_top(14)
-    columns.set_margin_bottom(24)
-    columns.set_margin_start(18)
-    columns.set_margin_end(18)
     columns.append(left)
     columns.append(right)
 
+    body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
+    body.set_margin_top(18)
+    body.set_margin_bottom(24)
+    body.set_margin_start(18)
+    body.set_margin_end(18)
+    body.append(_hero(plugin, installed, update))
+    body.append(columns)
+
     scroller = Gtk.ScrolledWindow(vexpand=True, hexpand=True)
-    scroller.set_child(columns)
+    scroller.set_child(body)
     return common.page(plugin.name, scroller, _short_subtitle(plugin))
+
+
+def _kind_label(plugin) -> str:
+    key = KIND_KEYS.get(plugin.kind)
+    return T(key) if key else plugin.kind.capitalize()
+
+
+def _hero(plugin, installed: bool, update: bool) -> Gtk.Widget:
+    """Icône, type, nom et pastilles d'état au-dessus des deux colonnes."""
+    box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=18)
+    box.add_css_class("card")
+    box.set_margin_top(2)
+    box.set_margin_start(2)
+    box.set_margin_end(2)
+
+    icon = icons.widget(plugin, 88)
+    icon.set_margin_top(14)
+    icon.set_margin_bottom(14)
+    icon.set_margin_start(16)
+    box.append(icon)
+
+    text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3, hexpand=True)
+    text.set_margin_top(14)
+    text.set_margin_bottom(14)
+    text.set_margin_end(16)
+    text.set_valign(Gtk.Align.CENTER)
+
+    kind = Gtk.Label(label=_kind_label(plugin).upper(), xalign=0)
+    kind.add_css_class("caption")
+    kind.add_css_class("dim-label")
+    text.append(kind)
+
+    name = Gtk.Label(label=plugin.name, xalign=0, wrap=True)
+    name.add_css_class("title-1")
+    text.append(name)
+
+    subtitle_text = _short_subtitle(plugin)
+    if subtitle_text:
+        subtitle = Gtk.Label(label=subtitle_text, xalign=0, wrap=True)
+        subtitle.add_css_class("dim-label")
+        text.append(subtitle)
+
+    badges = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+    badges.set_margin_top(6)
+    if update:
+        badges.append(common.pill(T("state.update"), "update"))
+    elif installed:
+        badges.append(common.pill(T("state.installed"), "installed"))
+    else:
+        badges.append(common.pill(T("state.not_installed"), "muted"))
+    badges.append(common.pill(common.format_label(plugin)))
+    badges.append(common.source_chip(plugin))
+    text.append(badges)
+
+    box.append(text)
+    return box
 
 
 def _short_subtitle(plugin) -> str:
@@ -205,28 +268,9 @@ def _short_subtitle(plugin) -> str:
     return " · ".join(parts[:2])
 
 
-def _subtitle(plugin) -> str:
-    parts = [plugin.publisher] if plugin.publisher else []
-    if plugin.systems:
-        parts.append(" · ".join(plugin.systems))
-    if plugin.description:
-        parts.append(plugin.description)
-    return " — ".join(parts[:2]) if len(parts) > 1 else (parts[0] if parts else "")
-
-
 def _method_label(method: str) -> str:
     return {
         "appimage": T("detail.method.appimage"),
         "archive": T("detail.method.archive"),
         "flatpak": T("detail.method.flatpak"),
     }.get(method, method or "—")
-
-
-def _icon(plugin) -> str:
-    return {
-        "emulator": "applications-games-symbolic",
-        "frontend": "applications-multimedia-symbolic",
-        "pcapp": "input-gaming-symbolic",
-        "tool": "applications-utilities-symbolic",
-        "bios": "drive-harddisk-symbolic",
-    }.get(plugin.kind, "application-x-executable-symbolic")

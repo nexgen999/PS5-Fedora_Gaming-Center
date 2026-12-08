@@ -70,6 +70,7 @@ class MainWindow(Adw.ApplicationWindow):
         self.active_section = "home"
         self.sidebar_rows: dict[str, Adw.ActionRow] = {}
         self.log_window = None
+        self._auto_update_version = ""
 
         self.spinner = Gtk.Spinner(valign=Gtk.Align.CENTER)
         self.overlay = Adw.ToastOverlay()
@@ -439,9 +440,39 @@ class MainWindow(Adw.ApplicationWindow):
         def worker() -> None:
             try:
                 self.catalog = catalog_module.refresh(self.journal)
+                plugins_module.refresh(self.journal)
                 self.app_update = updater.check(self.journal)
             finally:
                 GLib.idle_add(self.refresh_section)
+            if self.app_update.available and self.config.get("auto_update", True):
+                GLib.idle_add(self._auto_update_once)
 
         threading.Thread(target=worker, daemon=True).start()
+
+    def _auto_update_once(self) -> bool:
+        """Une seule mise à jour automatique par version et par session."""
+        version = self.app_update.version
+        if not version or self._auto_update_version == version:
+            return False
+        self._auto_update_version = version
+        self.auto_update(version)
+        return False
+
+    def auto_update(self, version: str) -> None:
+        """Installe la nouvelle version en arrière-plan, sans fenêtre de journal."""
+        self.toast(T("state.updating", version=version))
+
+        def worker() -> None:
+            try:
+                ok, message = updater.apply(self.journal)
+            except Exception as exc:  # noqa: BLE001 - remonté dans un toast
+                self.journal.emit(str(exc), "error")
+                ok, message = False, str(exc)
+            GLib.idle_add(self._finish_auto_update, ok, message)
+
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _finish_auto_update(self, ok: bool, message: str) -> bool:
+        self.toast(message)
+        return False
 

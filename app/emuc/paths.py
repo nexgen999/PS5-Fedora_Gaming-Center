@@ -56,6 +56,7 @@ RAW_BASE = f"https://raw.githubusercontent.com/{REPO_SLUG}/{BRANCH}"
 DEFAULT_CATALOG_URL = f"{RAW_BASE}/catalog/index.json"
 DEFAULT_PLUGINS_URL = f"{RAW_BASE}/plugins/index.json"
 RELEASES_API = f"https://api.github.com/repos/{REPO_SLUG}/releases/latest"
+RELEASES_LIST_API = f"https://api.github.com/repos/{REPO_SLUG}/releases?per_page=50"
 REPO_URL = f"https://github.com/{REPO_SLUG}"
 SITE_URL = "https://nexgen999.github.io/PS5-Fedora_Gaming-Center/"
 WIKI_URL = f"{SITE_URL}wiki/"
@@ -72,6 +73,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "language": "fr",
     "source": "mirror",
     "check_updates": True,
+    "auto_update": True,
 }
 
 

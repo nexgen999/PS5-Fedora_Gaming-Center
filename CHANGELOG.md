@@ -3,6 +3,31 @@
 Toutes les versions notables de **PS5 Fedora - Gaming Center**.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.2.3] - 2026-12-08
+
+### Ajouté
+
+- Mise à jour automatique au lancement : Gaming Center compare sa version avec
+  la dernière version publiée, puis installe la nouvelle. Un interrupteur dans
+  les préférences permet de la désactiver.
+- La vérification lit aussi `app/version.txt` de `main` : la mise à jour
+  fonctionne donc avant le premier tag `v…`.
+- Légende du type au-dessus du nom dans la fiche : Émulateur, Front-end,
+  Application PC, Utilitaire ou BIOS.
+
+### Modifié
+
+- Fiche d'un logiciel : en-tête avec grande icône, nom et pastilles, puis deux
+  colonnes.
+- RetroArch reste dans Émulateurs → Multi-systèmes, même avec un ancien plugin
+  en cache.
+- Le cache des plugins est nettoyé des entrées retirées ou déplacées.
+
+### Corrigé
+
+- La recherche de la version applicative ignore les releases `latest`,
+  `backup` et `addons` du miroir.
+
 ## [0.2.2] - 2026-12-08
 
 ### Ajouté

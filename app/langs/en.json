@@ -240,5 +240,13 @@
   "changelog.current": "Current version",
   "changelog.released": "Released on {date}",
   "changelog.release": "Version {version}",
-  "installed.flatpak_external": "Flatpak (installed outside Gaming Center)"
+  "installed.flatpak_external": "Flatpak (installed outside Gaming Center)",
+  "kind.emulator": "Emulator",
+  "kind.frontend": "Front-end",
+  "kind.pcapp": "PC app",
+  "kind.tool": "Utility",
+  "kind.bios": "BIOS",
+  "state.updating": "Updating to {version}…",
+  "manager.auto_update": "Update automatically at startup",
+  "manager.auto_update_sub": "Installs the new version as soon as it is published"
 }
