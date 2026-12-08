@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-08T18:23:14Z",
+  "generated_at": "2026-12-08T19:03:23Z",
   "repo": "nexgen999/PS5-Fedora_Emu-Center",
   "entries": {
     "rpcs3": {
@@ -265,6 +265,158 @@
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Emu-Center/releases/download/assets-skyscraper-3.21.2/Skyscraper-3.21.2-x86_64.AppImage",
           "upstream_url": "https://github.com/Gemba/skyscraper/releases/download/3.21.2/Skyscraper-3.21.2-x86_64.AppImage",
           "mirrored_at": "2026-12-08T18:23:14Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "eden": {
+      "version": "v0.2.1",
+      "tag": "v0.2.1",
+      "published_at": "2026-06-01T19:57:41+02:00",
+      "notes_url": "https://git.eden-emu.dev/eden-emu/eden/releases/tag/v0.2.1",
+      "mirror_tag": "assets-eden-v0.2.1",
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "Eden-Linux-v0.2.1-amd64-clang-pgo.AppImage",
+          "size": 69276651,
+          "sha256": "7a28bf988b0648831989722bdbaa90ab31371b403808199813e0ea7c8b25ba6d",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Emu-Center/releases/download/assets-eden-v0.2.1/Eden-Linux-v0.2.1-amd64-clang-pgo.AppImage",
+          "upstream_url": "https://stable.eden-emu.dev/v0.2.1/Eden-Linux-v0.2.1-amd64-clang-pgo.AppImage",
+          "mirrored_at": "2026-12-08T19:02:44Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "eden-nightly": {
+      "version": "v1796709313.34de325f73-2026-12-08",
+      "tag": "v1796709313.34de325f73",
+      "published_at": "2026-12-08T08:01:52+01:00",
+      "notes_url": "https://git.eden-emu.dev/eden-ci/nightly/releases/tag/v1796709313.34de325f73",
+      "mirror_tag": "assets-eden-nightly-v1796709313.34de325f73",
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "Eden-Linux-34de325f73-amd64-clang-pgo.AppImage",
+          "size": 68306268,
+          "sha256": "3d023a457d7bed594bac0d450aa66391c1f3346aa3f4fc1ef93fbf6d75c6c801",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Emu-Center/releases/download/assets-eden-nightly-v1796709313.34de325f73/Eden-Linux-34de325f73-amd64-clang-pgo.AppImage",
+          "upstream_url": "https://nightly.eden-emu.dev/v1796709313.34de325f73/Eden-Linux-34de325f73-amd64-clang-pgo.AppImage",
+          "mirrored_at": "2026-12-08T19:02:50Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "ryubing": {
+      "version": "1.4.0",
+      "tag": "1.4.0",
+      "published_at": "2026-11-30T01:34:04Z",
+      "notes_url": "https://git.ryujinx.app/projects/Ryubing/releases/tag/1.4.0",
+      "mirror_tag": "assets-ryubing-1.4.0",
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "ryujinx-1.4.0-x64.AppImage",
+          "size": 34019832,
+          "sha256": "2f7ec35dc40308b16f5356264544ea1a763090ec19d707d951c1f9df30cd9218",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Emu-Center/releases/download/assets-ryubing-1.4.0/ryujinx-1.4.0-x64.AppImage",
+          "upstream_url": "https://git.ryujinx.app/projects/Ryubing/releases/download/1.4.0/ryujinx-1.4.0-x64.AppImage",
+          "mirrored_at": "2026-12-08T19:02:56Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "lichii": {
+      "version": "build-596-2026-12-08",
+      "tag": "build-596",
+      "published_at": "2026-12-08T14:29:58Z",
+      "notes_url": "https://github.com/zortos293/Lichii/releases/tag/build-596",
+      "mirror_tag": "assets-lichii-build-596",
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "lichii-linux-x86_64.AppImage",
+          "size": 133077496,
+          "sha256": "fa0483dc02b86c0c0b04afa22f967a523af4839309e71242dfc7ceeb0bded8ec",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Emu-Center/releases/download/assets-lichii-build-596/lichii-linux-x86_64.AppImage",
+          "upstream_url": "https://github.com/zortos293/Lichii/releases/download/build-596/lichii-linux-x86_64.AppImage",
+          "mirrored_at": "2026-12-08T19:03:04Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "flycast-dojo": {
+      "version": "dojo-7.10",
+      "tag": "dojo-7.10",
+      "published_at": "2026-12-06T23:16:02Z",
+      "notes_url": "https://github.com/blueminder/flycast-dojo/releases/tag/dojo-7.10",
+      "mirror_tag": "assets-flycast-dojo-dojo-7.10",
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "flycast-dojo-linux.zip",
+          "size": 17968836,
+          "sha256": "d4cc0e6133f142cbe0a6344f92e28289226b6e246c6d1554bee734283e7ea63a",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Emu-Center/releases/download/assets-flycast-dojo-dojo-7.10/flycast-dojo-linux.zip",
+          "upstream_url": "https://github.com/blueminder/flycast-dojo/releases/download/dojo-7.10/flycast-dojo-linux.zip",
+          "mirrored_at": "2026-12-08T19:03:07Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "xenia-canary": {
+      "version": "47c5fe5-2026-12-06",
+      "tag": "47c5fe5",
+      "published_at": "2026-12-06T23:01:44Z",
+      "notes_url": "https://github.com/xenia-canary/xenia-canary/releases/tag/47c5fe5",
+      "mirror_tag": "assets-xenia-canary-47c5fe5",
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "xenia_canary_linux.AppImage",
+          "size": 17103352,
+          "sha256": "c7ceacd6e4d97e9ea96363a2ce6c3833c011fa9f0426302f26b7b1c200dd2e9c",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Emu-Center/releases/download/assets-xenia-canary-47c5fe5/xenia_canary_linux.AppImage",
+          "upstream_url": "https://github.com/xenia-canary/xenia-canary/releases/download/47c5fe5/xenia_canary_linux.AppImage",
+          "mirrored_at": "2026-12-08T19:03:11Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "es-de": {
+      "version": "3.5.0",
+      "tag": "3.5.0",
+      "published_at": null,
+      "notes_url": "https://es-de.org/",
+      "mirror_tag": "assets-es-de-3.5.0",
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "ES-DE_x64.AppImage",
+          "size": 124827104,
+          "sha256": "abc2999a12385f85775bd3f986fa891c76b69df3791f7c12e4c783cf3c3630f5",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Emu-Center/releases/download/assets-es-de-3.5.0/ES-DE_x64.AppImage",
+          "upstream_url": "https://packages.es-de.org/release/3.5.0/ES-DE_x64.AppImage",
+          "mirrored_at": "2026-12-08T19:03:17Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "neostation": {
+      "version": "v1.0.0-rc.2+3002",
+      "tag": "v1.0.0-rc.2+3002",
+      "published_at": "2026-11-22T01:53:31Z",
+      "notes_url": "https://github.com/misobadev/neostation-frontend/releases/tag/v1.0.0-rc.2%2B3002",
+      "mirror_tag": "assets-neostation-v1.0.0-rc.2+3002",
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "neostation-linux-x86_64-1.0.0-rc.2+3002.AppImage",
+          "size": 43194872,
+          "sha256": "082d4ed8204459b1fbc44ed0a1c799e00edf0db4c948f78caaccdcaa90a88906",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Emu-Center/releases/download/assets-neostation-v1.0.0-rc.2+3002/neostation-linux-x86_64-1.0.0-rc.2%2B3002.AppImage",
+          "upstream_url": "https://github.com/misobadev/neostation-frontend/releases/download/v1.0.0-rc.2%2B3002/neostation-linux-x86_64-1.0.0-rc.2%2B3002.AppImage",
+          "mirrored_at": "2026-12-08T19:03:21Z",
           "mirror_ok": true
         }
       ]
