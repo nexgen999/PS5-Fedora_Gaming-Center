@@ -9,7 +9,7 @@ gi.require_version("Adw", "1")
 
 from gi.repository import Adw, Gtk  # noqa: E402
 
-from .. import paths  # noqa: E402
+from .. import i18n, paths  # noqa: E402
 from ..changelog import date_label, parse  # noqa: E402
 from ..i18n import T  # noqa: E402
 from . import common  # noqa: E402
@@ -17,7 +17,9 @@ from . import common  # noqa: E402
 
 def build(window) -> Adw.NavigationPage:
     try:
-        releases = parse(paths.changelog_file().read_text(encoding="utf-8"))
+        releases = parse(
+            paths.changelog_file(i18n.LANG == "en").read_text(encoding="utf-8")
+        )
     except OSError:
         releases = []
 

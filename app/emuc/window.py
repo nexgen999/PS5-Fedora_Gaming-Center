@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import subprocess
+import sys
 import threading
 
 import gi
@@ -393,7 +395,11 @@ class MainWindow(Adw.ApplicationWindow):
         def task(journal):
             return updater.apply(journal)
 
-        self.run_task(T("manager.update_app"), task)
+        def after(ok: bool, _message: str) -> None:
+            if ok:
+                GLib.timeout_add(1500, self.restart_application)
+
+        self.run_task(T("manager.update_app"), task, after)
 
     def confirm_uninstall_self(self) -> None:
         dialog = Adw.AlertDialog(
@@ -474,5 +480,23 @@ class MainWindow(Adw.ApplicationWindow):
 
     def _finish_auto_update(self, ok: bool, message: str) -> bool:
         self.toast(message)
+        if ok:
+            GLib.timeout_add(1800, self.restart_application)
+        return False
+
+    def restart_application(self) -> bool:
+        """Ferme l'application et démarre la version qui vient d'être installée."""
+        launcher = paths.APP_DIR / "emu-center"
+        command = [sys.executable, str(launcher)] if launcher.is_file() else [str(launcher)]
+        try:
+            subprocess.Popen(
+                command,
+                start_new_session=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        except OSError:
+            pass
+        self.get_application().quit()
         return False
 

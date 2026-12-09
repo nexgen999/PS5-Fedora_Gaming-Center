@@ -1,0 +1,123 @@
+# Changelog
+
+All notable versions of **PS5 Fedora - Gaming Center**.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [0.2.5] - 2026-12-08
+
+### Added
+
+- After an update, Gaming Center closes and starts the new version by itself.
+- English release notes: `CHANGELOG.en.md` is shown when the interface is in
+  English.
+
+### Changed
+
+- The plugin cache is cleared before every update.
+
+## [0.2.4] - 2026-12-08
+
+### Fixed
+
+- RetroArch stayed in Front-ends when the source folder held both the old
+  `plugins/frontends/retroarch.json` and the new
+  `plugins/emulators/retroarch.json`. `plugins/index.json` is now the
+  authority.
+- The installer removes bundled plugins that are no longer listed in
+  `plugins/index.json`.
+
+## [0.2.3] - 2026-12-08
+
+### Added
+
+- Automatic update at startup: Gaming Center compares its version with the
+  latest published version, then installs the new one. A switch in the
+  preferences turns it off.
+- The check also reads `app/version.txt` from `main`, so updates work before
+  the first `v…` tag.
+- Type label above the name on the details page: Emulator, Front-end, PC app,
+  Utility or BIOS.
+
+### Changed
+
+- App details page: header with a large icon, name and badges, then two
+  columns.
+- RetroArch stays in Emulators → Multi-system, even with an old cached plugin.
+- The plugin cache is cleaned of entries that were removed or moved.
+
+### Fixed
+
+- The app version lookup ignores the `latest`, `backup` and `addons` mirror
+  releases.
+
+## [0.2.2] - 2026-12-08
+
+### Added
+
+- Detection of Flatpak apps already installed on the system (Bazaar, terminal):
+  they now show as installed and can be launched.
+- App details page in two columns, so it fits on one screen without scrolling.
+
+### Changed
+
+- The home page centers the icon, name and version.
+- The window opens wider for the two-column layout.
+- RetroArch moves to Emulators → Multi-system.
+
+## [0.2.1] - 2026-12-08
+
+### Added
+
+- Close, minimize and maximize buttons: every content page has its own title
+  bar.
+- Back button on details pages and on the release notes page.
+- Release notes on the home page: they open a full-width page.
+- Store cards: format (AppImage, Flatpak, Archive, RPM), source logo (GitHub,
+  Flathub, official site), version and install state.
+- `CHANGELOG.md` file at the repository root.
+- README with the project icon, badges and install and uninstall commands.
+
+### Changed
+
+- Displayed name: "PS5 Fedora - Gaming Center" with one dash.
+- The home header has no grey box: the icon, name and version blend into the
+  page.
+- The tiles have more space: the icon no longer touches the card edge.
+- The "PC / Gaming" section shows correctly in the left column.
+- Repository renamed to `PS5-Fedora_Gaming-Center`: catalog, wiki and mirror
+  follow the new address.
+
+### Fixed
+
+- Dock icon: the shortcut declares `StartupWMClass`, so GNOME links the window
+  to the right logo.
+- Shortcuts of installed apps use their own icon instead of a generic icon.
+
+## [0.2.0] - 2026-12-07
+
+### Added
+
+- Visual store with cards, filters and categories: emulators, front-ends,
+  PC / Gaming, BIOS, utilities.
+- 77 entries: 44 emulators, 15 PC apps, 8 utilities, 7 front-ends, 3 BIOS
+  entries.
+- Emulator families: Sony, Nintendo, Sega, Microsoft, Neo Geo, arcade,
+  multi-system.
+- Three download sources: AppImage from the original repository, project
+  mirror, Flathub Flatpak.
+- `latest`, `backup` and `addons` releases: asset mirror, backup copy and
+  user-provided packs.
+- Installed page: launch, update, open folders, uninstall.
+- Home page focused on the application: version, update, uninstall, language,
+  catalog and plugins.
+- 16:9 window that fits the screen.
+- Local app icons fetched from Flathub by the workflow.
+
+### Changed
+
+- Public rename to "PS5 Fedora - Gaming Center".
+- The Manager and About pages are replaced by the home page.
+
+## [0.1.0] - 2026-12-01
+
+- First version: catalog, plugins, one-click install and log.

@@ -3,6 +3,19 @@
 Toutes les versions notables de **PS5 Fedora - Gaming Center**.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.2.5] - 2026-12-08
+
+### Ajouté
+
+- Après une mise à jour, Gaming Center se ferme et relance la nouvelle version
+  tout seul.
+- Notes de version en anglais : `CHANGELOG.en.md` s'affiche quand l'interface
+  est en anglais.
+
+### Modifié
+
+- Le cache des plugins est vidé avant chaque mise à jour.
+
 ## [0.2.4] - 2026-12-08
 
 ### Corrigé

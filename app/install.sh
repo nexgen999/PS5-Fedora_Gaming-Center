@@ -87,9 +87,11 @@ fi
 if [ -d "$REPO_ROOT/catalog" ]; then
     cp -a "$REPO_ROOT/catalog" "$PREFIX/app/bundled/catalog"
 fi
-if [ -f "$REPO_ROOT/CHANGELOG.md" ]; then
-    cp -a "$REPO_ROOT/CHANGELOG.md" "$PREFIX/app/CHANGELOG.md"
-fi
+for name in CHANGELOG.md CHANGELOG.en.md; do
+    if [ -f "$REPO_ROOT/$name" ]; then
+        cp -a "$REPO_ROOT/$name" "$PREFIX/app/$name"
+    fi
+done
 
 # Un dossier source réextrait peut garder d'anciens plugins (entrée déplacée
 # de dossier dans sources.yml). On ne garde que ceux de plugins/index.json.

@@ -28,10 +28,15 @@ def _read_version() -> str:
 APP_VERSION = _read_version()
 
 
-def changelog_file() -> Path:
-    """CHANGELOG.md installé avec l'application, sinon celui du dépôt."""
-    bundled = APP_DIR / "CHANGELOG.md"
-    return bundled if bundled.is_file() else REPO_DIR / "CHANGELOG.md"
+def changelog_file(english: bool = False) -> Path:
+    """Notes de version : CHANGELOG.en.md en anglais, sinon CHANGELOG.md."""
+    names = ("CHANGELOG.en.md", "CHANGELOG.md") if english else ("CHANGELOG.md",)
+    for base in (APP_DIR, REPO_DIR):
+        for name in names:
+            candidate = base / name
+            if candidate.is_file():
+                return candidate
+    return REPO_DIR / "CHANGELOG.md"
 
 
 def _xdg(name: str, fallback: str) -> Path:

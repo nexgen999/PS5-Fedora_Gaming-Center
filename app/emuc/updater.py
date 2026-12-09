@@ -12,7 +12,7 @@ from pathlib import Path
 
 from . import net, paths
 from .i18n import _L
-from .plugins import Plugin
+from .plugins import Plugin, clean_cache
 
 VERSION_URL = f"{paths.RAW_BASE}/app/version.txt"
 BRANCH_ARCHIVE = f"https://github.com/{paths.REPO_SLUG}/archive/refs/heads/{paths.BRANCH}.tar.gz"
@@ -196,6 +196,14 @@ def _apply_archive(journal) -> tuple[bool, str]:
 
 def apply(journal) -> tuple[bool, str]:
     """Applique la dernière version disponible (git en priorité, sinon archive)."""
+    removed = clean_cache()
+    if journal and removed:
+        journal.emit(
+            _L(
+                f"{removed} plugin(s) en cache supprimé(s) avant la mise à jour",
+                f"{removed} cached plugin(s) removed before the update",
+            )
+        )
     if _is_git_checkout():
         return _apply_git(journal)
     return _apply_archive(journal)

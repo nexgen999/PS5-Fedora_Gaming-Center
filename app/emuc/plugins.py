@@ -185,6 +185,17 @@ def by_kind(plugins: dict[str, Plugin], kind: str) -> list[Plugin]:
     )
 
 
+def clean_cache() -> int:
+    """Vide les plugins téléchargés : la version livrée avec l'app reprend la main."""
+    if not paths.PLUGINS_DIR.is_dir():
+        return 0
+    removed = 0
+    for path in paths.PLUGINS_DIR.glob("*.json"):
+        path.unlink(missing_ok=True)
+        removed += 1
+    return removed
+
+
 def refresh(journal=None) -> int:
     """Télécharge les plugins dont la version a changé. Retourne le nombre mis à jour."""
     try:
