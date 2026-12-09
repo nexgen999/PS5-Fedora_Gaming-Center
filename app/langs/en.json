@@ -191,6 +191,8 @@
   "category.neogeo": "Neo Geo",
   "category.pcapp": "PC / Gaming",
   "download.upstream": "AppImage — upstream repository",
+  "download.archive_upstream": "Archive — upstream repository",
+  "download.archive_mirror": "Archive — Gaming Center mirror",
   "download.mirror": "AppImage — Gaming Center mirror",
   "download.flatpak": "Flatpak — Flathub",
   "download.details": "Open details",
