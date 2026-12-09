@@ -3,6 +3,21 @@
 All notable versions of **PS5 Fedora - Gaming Center**.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.5] - 2026-12-09
+
+### Added
+
+- DSMaster, DualSense controller manager and virtual gamepad (tar.gz archive,
+  with a link to the udev rules).
+- RomSieve, 1G1R ROM set manager (tar.gz archive; RomSieve app and the
+  romsieve-cli command).
+- CosmoU, Cemu front-end for Wii U (AppImage).
+- Boxshelf, TV-style 3D front-end (AppImage; releases are beta).
+- SkyEmu, Game Boy, GBC, GBA and Nintendo DS emulator (zip archive).
+- Gearsystem, Master System, Game Gear and SG-1000 emulator (zip archive,
+  SDL3 required).
+- Icons: dsmaster, romsieve, cosmou, boxshelf, skyemu, gearsystem.
+
 ## [0.3.4] - 2026-12-09
 
 ### Added
