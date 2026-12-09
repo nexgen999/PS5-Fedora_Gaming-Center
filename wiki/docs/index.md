@@ -23,5 +23,6 @@ disparaît.
 
 - [Installer Gaming Center](installation/installation.md)
 - [Découvrir l'interface](utilisation/interface.md)
+- [Voir l'inventaire du catalogue](catalogue/inventaire.md)
 - [Comprendre le catalogue et les plugins](catalogue/fonctionnement.md)
 - [Suivre les notes de version](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/blob/main/CHANGELOG.md)

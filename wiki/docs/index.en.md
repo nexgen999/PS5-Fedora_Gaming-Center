@@ -21,5 +21,6 @@ stay available even if an upstream repository disappears.
 
 - [Installing Gaming Center](installation/installation.md)
 - [Discover the interface](utilisation/interface.md)
+- [See the catalogue inventory](catalogue/inventaire.md)
 - [Understand the catalog and plugins](catalogue/fonctionnement.md)
 - [Follow the release notes](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/blob/main/CHANGELOG.md)
