@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T01:05:46Z",
+  "generated_at": "2026-12-09T01:14:01Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -528,6 +528,30 @@
           "upstream_url": "https://github.com/misobadev/neostation-frontend/releases/download/v1.0.0-rc.2%2B3002/neostation-linux-x86_64-1.0.0-rc.2%2B3002.AppImage",
           "mirrored_at": "2026-12-09T00:27:00Z",
           "mirror_ok": true
+        }
+      ]
+    },
+    "retroarch": {
+      "version": "nightly-2026-12-08",
+      "naming": 2,
+      "tag": "nightly-2026-12-08",
+      "published_at": null,
+      "notes_url": "https://www.retroarch.com/",
+      "mirror_tag": null,
+      "backup_tag": null,
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "RetroArch.7z",
+          "mirror_file": "RetroArch.7z",
+          "size": 194689822,
+          "sha256": "83bf70d9fde48f0824f4f9da3a3e04686a66ac14725733a62caaf8e00d15c84a",
+          "mirror_url": null,
+          "backup_url": null,
+          "upstream_url": "https://buildbot.libretro.com/nightly/linux/x86_64/RetroArch.7z",
+          "mirrored_at": null,
+          "mirror_ok": false
         }
       ]
     }
