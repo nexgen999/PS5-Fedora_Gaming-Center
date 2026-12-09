@@ -719,7 +719,21 @@ apps:
     license: GPL-3.0
     flatpak_id: org.libretro.RetroArch
     # RetroArch ne publie que les sources sur GitHub ; les AppImage sont sur
-    # buildbot.libretro.com. Pas de miroir pour cette entrée.
+    # buildbot.libretro.com. Pas de miroir pour cette entrée : les liens
+    # officiels sont affichés dans la fiche.
+    links:
+      - label: "Site officiel (toutes les plateformes)"
+        label_en: "Official site (all platforms)"
+        url: https://www.retroarch.com/platforms.html
+      - label: "Flatpak Flathub (.flatpakref)"
+        label_en: "Flathub Flatpak (.flatpakref)"
+        url: https://flathub.org/repo/appstream/org.libretro.RetroArch.flatpakref
+      - label: "Build nightly Linux (archive 7z)"
+        label_en: "Linux nightly build (7z archive)"
+        url: https://buildbot.libretro.com/nightly/linux/x86_64/RetroArch.7z
+      - label: "Build nightly Linux Qt (archive 7z)"
+        label_en: "Linux nightly Qt build (7z archive)"
+        url: https://buildbot.libretro.com/nightly/linux/x86_64/RetroArch_Qt.7z
     asset_pattern: '\.AppImage$'
     mode: appimage
     binary_name: RetroArch.AppImage

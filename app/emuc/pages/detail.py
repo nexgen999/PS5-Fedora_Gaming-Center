@@ -10,7 +10,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gtk  # noqa: E402
 
 from .. import icons, installer, launcher  # noqa: E402
-from ..i18n import T  # noqa: E402
+from ..i18n import T, _L  # noqa: E402
 from . import common  # noqa: E402
 
 KIND_KEYS = {
@@ -147,6 +147,26 @@ def build(window, plugin) -> Adw.NavigationPage:
                 )
             )
     right.append(technical)
+
+    if plugin.links:
+        links_group = common.group(T("detail.links"), T("detail.links_hint"))
+        for item in plugin.links:
+            url = str(item.get("url") or "")
+            if not url:
+                continue
+            label = _L(
+                str(item.get("label") or url), str(item.get("label_en") or item.get("label") or url)
+            )
+            links_group.add(
+                common.row(
+                    label,
+                    url,
+                    "web-browser-symbolic",
+                    activatable=True,
+                    callback=lambda url=url: common.open_url(url),
+                )
+            )
+        right.append(links_group)
 
     about = common.group(T("detail.about"))
     if plugin.publisher:

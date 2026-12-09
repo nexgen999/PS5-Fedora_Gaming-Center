@@ -259,10 +259,12 @@ def logs_dir_text() -> str:
 FLATPAK_LABEL = "Flatpak"
 
 
-def install_choices(plugin) -> list[tuple[str, str, str, str]]:
+def install_choices(window, plugin) -> list[tuple[str, str, str, str]]:
     """(clé, libellé, méthode, source) des téléchargements possibles."""
     choices: list[tuple[str, str, str, str]] = []
-    if plugin.mode in ("appimage", "archive"):
+    # Sans asset au catalogue, le dépôt et le miroir échoueraient : on ne
+    # propose que ce qui marche (Flatpak, par exemple pour RetroArch).
+    if plugin.mode in ("appimage", "archive") and window.catalog.asset(plugin.id):
         choices.append(("upstream", T("download.upstream"), plugin.mode, "upstream"))
         choices.append(("mirror", T("download.mirror"), plugin.mode, "mirror"))
     if plugin.flatpak_id:
@@ -287,7 +289,7 @@ def install_menu(window, plugin, *, compact: bool = True) -> Gtk.Widget:
 
     popover = Gtk.Popover()
     box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, margin_top=6, margin_bottom=6, margin_start=6, margin_end=6)
-    choices = install_choices(plugin)
+    choices = install_choices(window, plugin)
     if not choices:
         box.append(Gtk.Label(label=T("download.unavailable"), css_classes=["dim-label"], margin_start=6, margin_end=6))
     for _key, label, method, source in choices:

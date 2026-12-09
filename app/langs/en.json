@@ -96,6 +96,8 @@
   "detail.size": "Size",
   "detail.sha": "SHA-256 digest",
   "detail.downloaded_from": "Downloaded from",
+  "detail.links": "Download links",
+  "detail.links_hint": "Official pages that open in the browser.",
   "detail.about": "About",
   "detail.publisher": "Publisher",
   "detail.license": "License",

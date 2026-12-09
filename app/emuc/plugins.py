@@ -102,6 +102,12 @@ class Plugin:
         return str(self.data.get("repo") or "")
 
     @property
+    def links(self) -> list[dict[str, Any]]:
+        """Liens officiels de téléchargement déclarés par le plugin."""
+        value = self.data.get("links")
+        return [item for item in value if isinstance(item, dict)] if isinstance(value, list) else []
+
+    @property
     def flatpak_id(self) -> str:
         """Identifiant Flathub proposé en alternative à l'AppImage."""
         block = self.data.get("exec")

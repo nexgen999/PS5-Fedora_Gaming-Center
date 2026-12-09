@@ -126,6 +126,21 @@ def check_plugin(path: Path, data: object) -> None:
         if direct_url and not URL_RE.match(direct_url):
             error(f"{label} : source.url invalide (« {direct_url} »)")
 
+    links = data.get("links")
+    if links is not None:
+        if not isinstance(links, list):
+            error(f"{label} : links doit être une liste")
+        else:
+            for item in links:
+                if not isinstance(item, dict):
+                    error(f"{label} : chaque lien doit être un objet")
+                    continue
+                value = str(item.get("url") or "")
+                if not URL_RE.match(value):
+                    error(f"{label} : lien invalide « {value} »")
+                if not str(item.get("label") or ""):
+                    error(f"{label} : lien sans label « {value} »")
+
     dirs = data.get("dirs") or {}
     for key in ("config", "data", "bios"):
         value = dirs.get(key)

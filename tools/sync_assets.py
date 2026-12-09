@@ -207,6 +207,17 @@ def plugin_payload(app: dict, defaults: dict) -> dict:
             "arch": app.get("arch") or ["x86_64"],
         },
     }
+    links = app.get("links")
+    if isinstance(links, list) and links:
+        payload["links"] = [
+            {
+                "label": str(item.get("label") or item.get("url") or ""),
+                "label_en": item.get("label_en") or None,
+                "url": str(item.get("url") or ""),
+            }
+            for item in links
+            if isinstance(item, dict) and item.get("url")
+        ]
     canonical = json.dumps(
         payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")
     )

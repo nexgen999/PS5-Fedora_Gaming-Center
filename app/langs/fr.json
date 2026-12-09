@@ -96,6 +96,8 @@
   "detail.size": "Taille",
   "detail.sha": "Empreinte SHA-256",
   "detail.downloaded_from": "Téléchargé depuis",
+  "detail.links": "Liens de téléchargement",
+  "detail.links_hint": "Pages officielles à ouvrir dans le navigateur.",
   "detail.about": "À propos",
   "detail.publisher": "Éditeur",
   "detail.license": "Licence",

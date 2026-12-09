@@ -58,5 +58,27 @@
       "x86_64"
     ]
   },
-  "plugin_version": "8f34b474a33f"
+  "links": [
+    {
+      "label": "Site officiel (toutes les plateformes)",
+      "label_en": "Official site (all platforms)",
+      "url": "https://www.retroarch.com/platforms.html"
+    },
+    {
+      "label": "Flatpak Flathub (.flatpakref)",
+      "label_en": "Flathub Flatpak (.flatpakref)",
+      "url": "https://flathub.org/repo/appstream/org.libretro.RetroArch.flatpakref"
+    },
+    {
+      "label": "Build nightly Linux (archive 7z)",
+      "label_en": "Linux nightly build (7z archive)",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/RetroArch.7z"
+    },
+    {
+      "label": "Build nightly Linux Qt (archive 7z)",
+      "label_en": "Linux nightly Qt build (7z archive)",
+      "url": "https://buildbot.libretro.com/nightly/linux/x86_64/RetroArch_Qt.7z"
+    }
+  ],
+  "plugin_version": "6dabe434ec35"
 }

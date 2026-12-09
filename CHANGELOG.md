@@ -3,6 +3,18 @@
 Toutes les versions notables de **PS5 Fedora - Gaming Center**.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.2.6] - 2026-12-09
+
+### Ajouté
+
+- Liens de téléchargement officiels dans la fiche d'un logiciel.
+- RetroArch : page officielle, Flatpak Flathub et builds nightly Linux (7z).
+
+### Corrigé
+
+- « Dépôt original » et « Notre dépôt » ne sont plus proposés quand le
+  catalogue n'a pas de fichier pour le logiciel (cas de RetroArch).
+
 ## [0.2.5] - 2026-12-08
 
 ### Ajouté
