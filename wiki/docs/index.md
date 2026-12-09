@@ -21,9 +21,13 @@ depuis une seule fenêtre.
 
 ## Aperçu
 
-![Accueil de Gaming Center](assets/captures/accueil.png)
+<p align="center">
+  <img src="assets/captures/accueil.png" alt="Accueil de Gaming Center">
+</p>
 
-![Émulateurs classés par famille de console](assets/captures/emulateurs.png)
+<p align="center">
+  <img src="assets/captures/emulateurs.png" alt="Émulateurs classés par famille de console">
+</p>
 
 ## Commencer
 

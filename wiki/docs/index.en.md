@@ -21,9 +21,13 @@ from a single window.
 
 ## Overview
 
-![Gaming Center home page](../assets/captures/accueil.png)
+<p align="center">
+  <img src="../assets/captures/accueil.png" alt="Gaming Center home page">
+</p>
 
-![Emulators grouped by console family](../assets/captures/emulateurs.png)
+<p align="center">
+  <img src="../assets/captures/emulateurs.png" alt="Emulators grouped by console family">
+</p>
 
 ## Get started
 
