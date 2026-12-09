@@ -414,3 +414,23 @@ svg[role="img"] {
   display: none;
 }
 
+
+/* --- Tableaux de référence : texte sur plusieurs lignes --------------------
+   Le thème force `white-space: nowrap` dans les cellules : un tableau à
+   plusieurs colonnes dépasse alors largement la largeur de la page et il faut
+   défiler horizontalement pour lire chaque ligne. On autorise le retour à la
+   ligne pour que le tableau tienne dans la page.
+   ------------------------------------------------------------------------- */
+.table-wrapper table td,
+.table-wrapper table th,
+.typography table td,
+.typography table th {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.table-wrapper table td small,
+.typography table td small {
+  color: var(--muted-foreground);
+  line-height: 1.4;
+}
