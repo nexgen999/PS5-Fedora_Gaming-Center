@@ -3,6 +3,15 @@
 All notable versions of **PS5 Fedora - Gaming Center**.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.7] - 2026-12-09
+
+### Added
+
+- RetroArch install from the official nightly `.7z` build: the download, the
+  extraction and the shortcut happen by themselves.
+- `.7z` archives are read with `bsdtar`, `7z`, `7za` or `7zr`, with a clear
+  message when no tool is present.
+
 ## [0.2.6] - 2026-12-09
 
 ### Added

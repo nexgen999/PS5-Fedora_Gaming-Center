@@ -203,8 +203,60 @@ def _download(
     )
 
 
+SEVEN_ZIP_MAGIC = b"7z\xbc\xaf\x27\x1c"
+
+
+def _is_7z(archive: Path) -> bool:
+    try:
+        with archive.open("rb") as handle:
+            return handle.read(6) == SEVEN_ZIP_MAGIC
+    except OSError:
+        return False
+
+
+def _extract_7z(archive: Path, destination: Path) -> None:
+    """Extrait un .7z avec l'outil présent sur le système (bsdtar ou 7z)."""
+    destination.mkdir(parents=True, exist_ok=True)
+    attempts: list[list[str]] = []
+    if shutil.which("bsdtar"):
+        attempts.append(["bsdtar", "-xf", str(archive), "-C", str(destination)])
+    for tool in ("7z", "7za", "7zr"):
+        if shutil.which(tool):
+            attempts.append([tool, "x", "-y", f"-o{destination}", str(archive)])
+    if not attempts:
+        raise InstallError(
+            _L(
+                "Extraction 7z impossible : installe « p7zip » "
+                "(sudo dnf install p7zip), puis réessaie.",
+                "Cannot extract 7z: install \"p7zip\" "
+                "(sudo dnf install p7zip), then try again.",
+            )
+        )
+    last_error = ""
+    for command in attempts:
+        journal_error = command[0] + " : "
+        try:
+            result = subprocess.run(
+                command, capture_output=True, text=True, timeout=900, check=False
+            )
+        except (OSError, subprocess.SubprocessError) as exc:
+            last_error = journal_error + str(exc)
+            continue
+        if result.returncode == 0:
+            return
+        last_error = journal_error + (
+            (result.stderr or result.stdout).strip() or f"code {result.returncode}"
+        )
+    raise InstallError(
+        _L(f"Extraction 7z impossible : {last_error}", f"7z extraction failed: {last_error}")
+    )
+
+
 def _extract(archive: Path, destination: Path) -> None:
     destination.mkdir(parents=True, exist_ok=True)
+    if _is_7z(archive) or archive.suffix.lower() == ".7z":
+        _extract_7z(archive, destination)
+        return
     if zipfile.is_zipfile(archive):
         with zipfile.ZipFile(archive) as bundle:
             bundle.extractall(destination)

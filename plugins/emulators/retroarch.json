@@ -17,16 +17,16 @@
   "mirror": false,
   "source": {
     "host": "github.com",
-    "url": null,
-    "version": null
+    "url": "https://buildbot.libretro.com/nightly/linux/x86_64/RetroArch.7z",
+    "version": "nightly"
   },
   "release": {
     "asset_pattern": "\\.AppImage$",
     "include_prerelease": false
   },
   "install": {
-    "mode": "appimage",
-    "binary_name": "RetroArch.AppImage",
+    "mode": "archive",
+    "binary_name": "RetroArch-Linux-x86_64.AppImage",
     "desktop_entry": true,
     "desktop_categories": "Game;Emulator;",
     "launch_args": [],
@@ -80,5 +80,5 @@
       "url": "https://buildbot.libretro.com/nightly/linux/x86_64/RetroArch_Qt.7z"
     }
   ],
-  "plugin_version": "6dabe434ec35"
+  "plugin_version": "c298a1ae51e3"
 }

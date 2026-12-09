@@ -31,6 +31,7 @@ dossier temporaire. Il ne modifie jamais app/, wiki/ ou web/.
 from __future__ import annotations
 
 import argparse
+import email.utils
 import hashlib
 import json
 import os
@@ -136,7 +137,7 @@ def load_sources() -> tuple[dict, list[dict]]:
                 f"sources.yml : `repo`, `url` ou `flatpak_id` (mode flatpak) "
                 f"obligatoire pour {app_id} (kind: {kind})"
             )
-        if app.get("url") and not app.get("version"):
+        if app.get("url") and not app.get("version") and not app.get("rolling"):
             sys.exit(f"sources.yml : `version` obligatoire avec `url` pour {app_id}")
         if kind == "bios" and app.get("repo"):
             log(f"⚠ {app_id} : kind=bios, le champ repo est ignoré")
@@ -393,6 +394,31 @@ def pick_asset(release: dict, pattern: str | None) -> dict | None:
     if not candidates:
         return None
     return max(candidates, key=lambda asset: score_asset(asset["name"]))
+
+
+def http_last_modified(url: str) -> str:
+    """Date de dernière modification d'un fichier direct (build nightly)."""
+    request = urllib.request.Request(
+        url, method="HEAD", headers={"User-Agent": USER_AGENT}
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return str(response.headers.get("Last-Modified") or "")
+    except Exception:  # noqa: BLE001 - l'en-tête est facultatif
+        return ""
+
+
+def rolling_direct_tag(url: str) -> str:
+    """Version datée d'un fichier direct qui change chaque jour."""
+    parsed = None
+    stamp = http_last_modified(url)
+    if stamp:
+        try:
+            parsed = email.utils.parsedate_to_datetime(stamp)
+        except (TypeError, ValueError):
+            parsed = None
+    day = (parsed or datetime.now(timezone.utc)).strftime("%Y-%m-%d")
+    return f"nightly-{day}"
 
 
 def download_asset(url: str, destination: Path, token: str | None) -> tuple[int, str]:
@@ -662,8 +688,11 @@ def sync_app(
     asset: dict | None = None
 
     if direct_url:
-        # Téléchargement direct (pas d'API de releases), version manuelle.
+        # Téléchargement direct (pas d'API de releases), version manuelle ou
+        # datée pour un build nightly qui change tous les jours.
         tag = str(app.get("version") or "").strip()
+        if app.get("rolling"):
+            tag = rolling_direct_tag(direct_url)
         if not tag:
             return "error", "`version` manquante pour un téléchargement direct"
         asset = {

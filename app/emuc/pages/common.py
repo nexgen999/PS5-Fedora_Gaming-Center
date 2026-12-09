@@ -262,11 +262,14 @@ FLATPAK_LABEL = "Flatpak"
 def install_choices(window, plugin) -> list[tuple[str, str, str, str]]:
     """(clé, libellé, méthode, source) des téléchargements possibles."""
     choices: list[tuple[str, str, str, str]] = []
-    # Sans asset au catalogue, le dépôt et le miroir échoueraient : on ne
-    # propose que ce qui marche (Flatpak, par exemple pour RetroArch).
-    if plugin.mode in ("appimage", "archive") and window.catalog.asset(plugin.id):
-        choices.append(("upstream", T("download.upstream"), plugin.mode, "upstream"))
-        choices.append(("mirror", T("download.mirror"), plugin.mode, "mirror"))
+    # Sans URL au catalogue, une source échouerait : on ne propose que ce qui
+    # marche (Flatpak, ou le build upstream seul pour RetroArch).
+    asset = window.catalog.asset(plugin.id) or {}
+    if plugin.mode in ("appimage", "archive"):
+        if asset.get("upstream_url"):
+            choices.append(("upstream", T("download.upstream"), plugin.mode, "upstream"))
+        if asset.get("mirror_url") or asset.get("backup_url"):
+            choices.append(("mirror", T("download.mirror"), plugin.mode, "mirror"))
     if plugin.flatpak_id:
         choices.append(("flatpak", T("download.flatpak"), "flatpak", "mirror"))
     return choices

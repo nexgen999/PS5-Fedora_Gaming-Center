@@ -718,9 +718,9 @@ apps:
     repo: libretro/RetroArch
     license: GPL-3.0
     flatpak_id: org.libretro.RetroArch
-    # RetroArch ne publie que les sources sur GitHub ; les AppImage sont sur
-    # buildbot.libretro.com. Pas de miroir pour cette entrée : les liens
-    # officiels sont affichés dans la fiche.
+    # RetroArch ne publie que les sources sur GitHub. Le build Linux officiel
+    # est un .7z sur buildbot.libretro.com : téléchargement direct, sans
+    # miroir, l'archive change chaque nuit.
     links:
       - label: "Site officiel (toutes les plateformes)"
         label_en: "Official site (all platforms)"
@@ -734,9 +734,12 @@ apps:
       - label: "Build nightly Linux Qt (archive 7z)"
         label_en: "Linux nightly Qt build (7z archive)"
         url: https://buildbot.libretro.com/nightly/linux/x86_64/RetroArch_Qt.7z
+    url: https://buildbot.libretro.com/nightly/linux/x86_64/RetroArch.7z
+    version: nightly
+    rolling: true
     asset_pattern: '\.AppImage$'
-    mode: appimage
-    binary_name: RetroArch.AppImage
+    mode: archive
+    binary_name: RetroArch-Linux-x86_64.AppImage
     desktop_categories: "Game;Emulator;"
     mirror: false
     dirs:

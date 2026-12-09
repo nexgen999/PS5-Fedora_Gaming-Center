@@ -411,8 +411,8 @@
       "id": "retroarch",
       "kind": "emulator",
       "path": "plugins/emulators/retroarch.json",
-      "plugin_version": "6dabe434ec35",
-      "sha256": "ee361a663e9de3c0d427642ead76b0bd424a856c2b3b997d2c199b744ca7c521"
+      "plugin_version": "c298a1ae51e3",
+      "sha256": "96e01c2510a789d72a98693e05e7b3dfde9102ac6d596ca6d412b33e99ec826b"
     },
     {
       "id": "retrodeck",
