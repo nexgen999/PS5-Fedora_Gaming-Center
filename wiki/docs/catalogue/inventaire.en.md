@@ -29,11 +29,11 @@ A `—` means the source does not exist for this entry. The version comes from `
 | Arcade | 4 | 3 | 2 | 0 |
 | Multi-system | 3 | 1 | 3 | 0 |
 | Front-ends | 10 | 6 | 4 | 0 |
-| PC / Gaming | 17 | 3 | 16 | 0 |
+| PC / Gaming | 19 | 5 | 16 | 0 |
 | Utilities | 10 | 5 | 5 | 3 |
 | BIOS | 3 | 0 | 0 | 3 |
 | Other | 8 | 0 | 8 | 0 |
-| **Total** | **102** | **50** | **65** | **6** |
+| **Total** | **104** | **52** | **65** | **6** |
 
 ## Sony
 
@@ -126,7 +126,7 @@ A `—` means the source does not exist for this entry. The version comes from `
 | **EmulationStation Desktop Edition**<br><small>Graphical front-end for your whole game library.</small> | Multi-systèmes | AppImage | `3.5.0` | — | [Site](https://es-de.org/) | [125 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/ES-DE_x64.AppImage) | ✅ |
 | **NeoStation**<br><small>Modern front-end for your emulated game library.</small> | Multi-systèmes | AppImage | `v1.0.0-rc.2+3002` | — | [GitHub](https://github.com/misobadev/neostation-frontend) | [43 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/neostation-linux-x86_64-1.0.0-rc.2%2B3002.AppImage) | ✅ |
 | **ReEmu**<br><small>Front-end to organise and launch your emulated game library.</small> | Multi-systèmes | AppImage | `v0.1.21` | — | [GitHub](https://github.com/Kluis6/reemu) | [113 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/ReEmu_0.1.21_amd64.AppImage) | ✅ |
-| **OpenEmuX**<br><small>GTK4 front-end for RetroArch, inspired by OpenEmu.</small> | Multi-systèmes | AppImage | `v1.28.0` | — | [GitHub](https://github.com/guilhermefeitosa66/OpenEmux) | [134 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/OpenEmux-1.28.0-x86_64.AppImage) | ✅ |
+| **OpenEmuX**<br><small>GTK4 front-end for RetroArch, inspired by OpenEmu.</small> | Multi-systèmes | AppImage | `v1.28.1` | — | [GitHub](https://github.com/guilhermefeitosa66/OpenEmux) | [134 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/OpenEmux-1.28.1-x86_64.AppImage) | ✅ |
 | **CosmoU**<br><small>Cemu front-end for Wii U, with automatic setup and a home menu.</small> | Wii U | AppImage | `v0.15.1` | — | [GitHub](https://github.com/Eryski/CosmoU) | [126 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/CosmoU-Linux-0.15.1.AppImage) | ✅ |
 | **Boxshelf**<br><small>TV-style 3D box-art front-end for emulators, Steam games and media apps.</small> | Multi-systèmes | AppImage | `v1.82.0-beta.14` | — | [GitHub](https://github.com/sassiestrhihno/boxshelf-beta) | [119 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Boxshelf-1.82.0-beta.14-linux.AppImage) | ✅ |
 | **Pegasus**<br><small>Customisable Qt-based front-end.</small> | Multi-systèmes | AppImage | `—` | [Flathub](https://flathub.org/apps/org.pegasus_frontend.Pegasus) | [GitHub](https://github.com/mmatyas/pegasus-frontend) | — | ✅ |
@@ -143,6 +143,8 @@ A `—` means the source does not exist for this entry. The version comes from `
 | **Heroic**<br><small>Launcher for Epic, GOG and Amazon games.</small> | — | AppImage | `v3.0.0-beta.2` | [Flathub](https://flathub.org/apps/com.heroicgameslauncher.hgl) | [GitHub](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher) | [164 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Heroic-3.0.0-beta.2-linux-x86_64.AppImage) | ✅ |
 | **Lutris**<br><small>Video game preservation platform for Linux.</small> | — | AppImage | `v0.5.23` | [Flathub](https://flathub.org/apps/net.lutris.Lutris) | [GitHub](https://github.com/lutris/lutris) | [138 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Lutris-0.5.23-x86_64.AppImage) | ✅ |
 | **Universe**<br><small>Controller-first Linux game launcher: Steam, GOG, Epic, itch.io and emulators.</small> | — | Archive (archive) | `v0.0.19` | — | [GitHub](https://github.com/ilyasturki/universe) | [52 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/universe-x86_64-linux.tar.gz) | ✅ |
+| **Quiver Launcher**<br><small>Launcher for PC ports, recomps and recreations of console games, with a community catalog.</small> | — | AppImage | `v4.2.1` | — | [GitHub](https://github.com/QuiverLauncher/quiver-launcher) | [190 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/QuiverLauncher_4.2.1_amd64.AppImage) | ✅ |
+| **RecompLauncher**<br><small>PC recomp launcher: finds, installs, updates and plays native ports of console games.</small> | — | AppImage | `v0.95.0-beta.1` | — | [GitHub](https://github.com/elripalda/RecompLauncher) | [94 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RecompLauncher_0.95.0-beta.1_amd64.AppImage) | ✅ |
 | **Bottles**<br><small>Run Windows software with Wine.</small> | — | Flatpak | `—` | [Flathub](https://flathub.org/apps/com.usebottles.bottles) | [Site](https://usebottles.com/) | — | ✅ |
 | **Minigalaxy**<br><small>Simple GOG client for Linux.</small> | — | Flatpak | `—` | [Flathub](https://flathub.org/apps/io.github.sharkwouter.Minigalaxy) | [Site](https://sharkwouter.github.io/minigalaxy/) | — | ✅ |
 | **itch**<br><small>Install, update and play indie games.</small> | — | Flatpak | `—` | [Flathub](https://flathub.org/apps/io.itch.itch) | [Site](https://itch.io/app) | — | ✅ |
