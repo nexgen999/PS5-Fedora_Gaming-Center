@@ -70,6 +70,17 @@ if ! python3 -c "import gi" >/dev/null 2>&1; then
     fi
 fi
 
+# RetroArch est publié en .7z : il faut un outil pour l'extraire.
+if ! command -v bsdtar >/dev/null 2>&1 \
+   && ! command -v 7z >/dev/null 2>&1 \
+   && ! command -v 7za >/dev/null 2>&1 \
+   && ! command -v 7zr >/dev/null 2>&1; then
+    if command -v dnf >/dev/null 2>&1; then
+        echo "Installation de p7zip (archives .7z)…"
+        dnf install -y p7zip >/dev/null 2>&1 || true
+    fi
+fi
+
 if [ ! -f "$SOURCE/emu-center" ]; then
     echo "Source invalide : $SOURCE" >&2
     exit 1

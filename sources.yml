@@ -24,7 +24,7 @@
 #
 #  mode :
 #    appimage  → l'asset est une AppImage, installée telle quelle
-#    archive   → l'asset est un .tar.gz / .zip à extraire
+#    archive   → l'asset est un .tar.gz / .zip / .7z à extraire
 #    flatpak   → installation via Flatpak (exec.flatpak_id)
 #    script    → hook d'installation (hooks.post_install)
 #    external  → rien à installer (BIOS, logiciel déjà présent)
