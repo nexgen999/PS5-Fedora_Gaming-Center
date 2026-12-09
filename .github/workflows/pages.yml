@@ -6,6 +6,9 @@ on:
     paths:
       - "wiki/**"
       - "web/**"
+      # Le wiki inclut ces fichiers dans ses pages (pymdownx.snippets).
+      - "CHANGELOG.md"
+      - "CHANGELOG.en.md"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
