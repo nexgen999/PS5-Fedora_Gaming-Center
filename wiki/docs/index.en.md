@@ -3,7 +3,7 @@ title: PS5 Fedora - Gaming Center
 ---
 
 <p align="center">
-  <img src="assets/logo.png" width="160" alt="PS5 Fedora - Gaming Center logo">
+  <img src="../assets/logo.png" width="160" alt="PS5 Fedora - Gaming Center logo">
 </p>
 
 <p align="center"><b>The gaming store for Fedora: emulators, front-ends, PC games and tools.</b></p>

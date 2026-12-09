@@ -49,6 +49,10 @@ PROTON = [
 
 HEADER = "<!-- Page générée par tools/wiki_categories.py : ne pas éditer à la main. -->\n"
 
+# Les pages anglaises vivent un dossier plus bas (/en/), donc un niveau de plus.
+ICONS_FR = "../../assets/icons/"
+ICONS_EN = "../../../assets/icons/"
+
 
 def cell(text: str) -> str:
     """Échappe le texte pour une cellule de tableau Markdown."""
@@ -108,10 +112,10 @@ def repo_link(app: dict, fr: bool) -> str:
     return "—"
 
 
-def row(app: dict, fr: bool) -> str:
+def row(app: dict, fr: bool, icons: str) -> str:
     icon = f'{app["id"]}.png'
     icon_cell = (
-        f'<img src="../../assets/icons/{icon}" width="40" alt="">'
+        f'<img src="{icons}{icon}" width="40" alt="">'
         if (DOCS / "assets" / "icons" / icon).is_file()
         else "—"
     )
@@ -128,7 +132,7 @@ def row(app: dict, fr: bool) -> str:
     )
 
 
-def table(apps: list[dict], fr: bool) -> str:
+def table(apps: list[dict], fr: bool, icons: str) -> str:
     if fr:
         lines = [
             "| Icône | Application | Console | Formats disponibles | Dépôt |",
@@ -139,7 +143,7 @@ def table(apps: list[dict], fr: bool) -> str:
             "| Icon | Application | Console | Available formats | Repository |",
             "| --- | --- | --- | --- | --- |",
         ]
-    lines += [row(app, fr) for app in apps]
+    lines += [row(app, fr, icons) for app in apps]
     return "\n".join(lines) + "\n"
 
 
@@ -206,8 +210,8 @@ def main() -> None:
         group = by_name([app for app in emulators if app.get("category") == key])
         if not group:
             continue
-        fr += [f"## {title_fr}", "", table(group, True), ""]
-        en += [f"## {title_en}", "", table(group, False), ""]
+        fr += [f"## {title_fr}", "", table(group, True, ICONS_FR), ""]
+        en += [f"## {title_en}", "", table(group, False, ICONS_EN), ""]
     write("emulation/emulateurs.md", "\n".join(fr))
     write("emulation/emulateurs.en.md", "\n".join(en))
 
@@ -222,7 +226,7 @@ def main() -> None:
         "",
         "Front-ends qui rassemblent vos jeux et lancent les émulateurs.",
         "",
-        table(by_name(frontends), True),
+        table(by_name(frontends), True, ICONS_FR),
     ]
     en = [
         "---",
@@ -234,7 +238,7 @@ def main() -> None:
         "",
         "Front-ends that gather your games and start the emulators.",
         "",
-        table(by_name(frontends), False),
+        table(by_name(frontends), False, ICONS_EN),
     ]
     write("emulation/frontends.md", "\n".join(fr))
     write("emulation/frontends.en.md", "\n".join(en))
@@ -288,7 +292,7 @@ def main() -> None:
             "",
             intro_fr,
             "",
-            table(by_name(group), True),
+            table(by_name(group), True, ICONS_FR),
         ]
         en = [
             "---",
@@ -300,7 +304,7 @@ def main() -> None:
             "",
             intro_en,
             "",
-            table(by_name(group), False),
+            table(by_name(group), False, ICONS_EN),
         ]
         write(path, "\n".join(fr))
         write(path.replace(".md", ".en.md"), "\n".join(en))
