@@ -1,13 +1,12 @@
-"""Page d'une catégorie (émulateurs, front-ends, PC, utilitaires) en grille."""
+"""Page d'une catégorie (émulateurs, PC, utilitaires) en grille."""
 
 from __future__ import annotations
 
 import gi
 
-gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 
-from gi.repository import Adw, Gtk  # noqa: E402
+from gi.repository import Adw  # noqa: E402
 
 from ..i18n import T  # noqa: E402
 from ..sections import (
@@ -18,6 +17,14 @@ from ..sections import (
 )  # noqa: E402
 from . import common, store  # noqa: E402
 
+# La page Émulateurs réunit les émulateurs et leurs front-ends.
+EMULATOR_KINDS = ("emulator", "frontend")
+FRONTEND_FILTER = "frontend"
+
+# Ordre des groupes de la page PC / Gaming.
+PCAPP_ORDER = {key: index for index, (key, _label, _ids) in enumerate(PCAPP_GROUPS)}
+PCAPP_ORDER[PCAPP_OTHERS_KEY] = len(PCAPP_ORDER)
+
 
 def family_of(plugin) -> str:
     """`playstation` et `sony` désignent la même famille, idem `xbox`."""
@@ -26,7 +33,8 @@ def family_of(plugin) -> str:
 
 
 def build(window, kind: str, title: str) -> Adw.NavigationPage:
-    entries = [plugin for plugin in window.plugins.values() if plugin.kind == kind]
+    kinds = EMULATOR_KINDS if kind == "emulator" else (kind,)
+    entries = [plugin for plugin in window.plugins.values() if plugin.kind in kinds]
     entries.sort(
         key=lambda plugin: (common.category_label(plugin.category).lower(), plugin.name.lower())
     )
@@ -37,13 +45,22 @@ def build(window, kind: str, title: str) -> Adw.NavigationPage:
     filters: list[tuple[str, str]] | None = None
     match = None
     if kind == "emulator":
-        present = {family_of(plugin) for plugin in entries}
+        present = {
+            family_of(plugin) for plugin in entries if plugin.kind == "emulator"
+        }
         families = [family for family in EMULATOR_FAMILIES if family in present]
-        if len(families) > 1:
-            filters = [("all", T("store.all"))] + [
-                (family, common.category_label(family)) for family in families
-            ]
-            match = lambda plugin, key: key == "all" or family_of(plugin) == key
+        filters = [("all", T("store.all"))] + [
+            (family, common.category_label(family)) for family in families
+        ]
+        if any(plugin.kind == "frontend" for plugin in entries):
+            filters.append((FRONTEND_FILTER, T("section.frontends")))
+
+        def match(plugin, key: str) -> bool:
+            if key == "all":
+                return True
+            if key == FRONTEND_FILTER:
+                return plugin.kind == "frontend"
+            return plugin.kind == "emulator" and family_of(plugin) == key
 
     return store.grid_page(
         window,
@@ -56,33 +73,32 @@ def build(window, kind: str, title: str) -> Adw.NavigationPage:
 
 
 def _pcapps(window, title: str, entries: list) -> Adw.NavigationPage:
-    """PC / Gaming en sous-groupes : front-ends, launchers, proton, autres."""
-    groups: list[tuple[str, list]] = []
-    known = {key for key, _label, _ids in PCAPP_GROUPS}
-    for key, label_key, _ids in PCAPP_GROUPS:
-        items = sorted(
-            (plugin for plugin in entries if pcapp_group(plugin.id) == key),
-            key=lambda plugin: plugin.name.lower(),
+    """PC / Gaming : filtres par groupe (front-ends, launchers, proton, autres)."""
+    labels = [
+        ("all", T("store.all")),
+        ("frontends", T("pcapps.frontends")),
+        ("launchers", T("pcapps.launchers")),
+        ("proton", T("pcapps.proton")),
+        (PCAPP_OTHERS_KEY, T(PCAPP_OTHERS_KEY)),
+    ]
+    present = {pcapp_group(plugin.id) for plugin in entries}
+    filters = [(key, label) for key, label in labels if key == "all" or key in present]
+
+    entries.sort(
+        key=lambda plugin: (
+            PCAPP_ORDER.get(pcapp_group(plugin.id), len(PCAPP_ORDER)),
+            plugin.name.lower(),
         )
-        if items:
-            groups.append((label_key, items))
-    others = sorted(
-        (plugin for plugin in entries if pcapp_group(plugin.id) not in known),
-        key=lambda plugin: plugin.name.lower(),
     )
-    if others:
-        groups.append((PCAPP_OTHERS_KEY, others))
 
-    body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-    for label_key, items in groups:
-        heading = Gtk.Label(label=T(label_key), xalign=0)
-        heading.add_css_class("title-4")
-        heading.set_margin_start(18)
-        heading.set_margin_end(18)
-        heading.set_margin_top(16)
-        body.append(heading)
-        body.append(common.flow_grid(window, items))
+    def match(plugin, key: str) -> bool:
+        return key == "all" or pcapp_group(plugin.id) == key
 
-    scroller = Gtk.ScrolledWindow(vexpand=True, hexpand=True)
-    scroller.set_child(body)
-    return common.page(title, scroller, T("collection.count", count=len(entries)))
+    return store.grid_page(
+        window,
+        title,
+        T("collection.count", count=len(entries)),
+        entries,
+        filters=filters,
+        match=match,
+    )

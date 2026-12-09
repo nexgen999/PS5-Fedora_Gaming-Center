@@ -14,6 +14,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- PC / Gaming: filter buttons at the top ("All", "Front-ends", "Launchers",
+  "Proton") replace the group headings.
+- The "Front-ends" section leaves the sidebar. Front-ends now sit in
+  "Emulators", with a "Front-ends" filter.
 - Wiki: new "PC front-ends" page (FR and EN). Lutris, Heroic, Universe and
   Fightcade now sit there.
 

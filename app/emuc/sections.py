@@ -18,7 +18,6 @@ SECTIONS: list[Section] = [
     Section("store", "starred-symbolic", "section.store", 1),
     Section("installed", "system-software-install-symbolic", "section.installed", 1),
     Section("emulators", "applications-games-symbolic", "section.emulators", 2),
-    Section("frontends", "applications-multimedia-symbolic", "section.frontends", 2),
     Section("pcapps", "input-gaming-symbolic", "section.pcapps", 2),
     Section("bios", "drive-harddisk-symbolic", "section.bios", 2),
     Section("tools", "applications-utilities-symbolic", "section.tools", 2),
@@ -28,7 +27,6 @@ SECTIONS: list[Section] = [
 
 KIND_SECTIONS = {
     "emulators": "emulator",
-    "frontends": "frontend",
     "tools": "tool",
     "pcapps": "pcapp",
 }
