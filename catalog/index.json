@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T17:46:47Z",
+  "generated_at": "2026-12-09T18:12:23Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -815,6 +815,150 @@
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Lutris-0.5.23-x86_64.AppImage",
           "upstream_url": "https://github.com/lutris/lutris/releases/download/v0.5.23/Lutris-0.5.23-x86_64.AppImage",
           "mirrored_at": "2026-12-09T17:46:46Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "erings": {
+      "version": "v1.3.0",
+      "naming": 2,
+      "tag": "v1.3.0",
+      "published_at": "2026-12-05T15:59:46Z",
+      "notes_url": "https://github.com/user-none/erings/releases/tag/v1.3.0",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "erings-1.3.0-x86_64.AppImage",
+          "mirror_file": "erings-1.3.0-x86_64.AppImage",
+          "size": 13572600,
+          "sha256": "eb2ac4ae71ff292c4aaff511943cc9be57f3850ee8501dc70a95605fc1fd5725",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/erings-1.3.0-x86_64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/erings-1.3.0-x86_64.AppImage",
+          "upstream_url": "https://github.com/user-none/erings/releases/download/v1.3.0/erings-1.3.0-x86_64.AppImage",
+          "mirrored_at": "2026-12-09T18:11:35Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "ymir": {
+      "version": "latest-nightly-2026-12-09",
+      "naming": 2,
+      "tag": "latest-nightly",
+      "published_at": "2026-12-09T16:37:34Z",
+      "notes_url": "https://github.com/ymir-emu/Ymir/releases/tag/latest-nightly",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "ymir-linux-x86_64-AVX2-v0.4.2-dev_a15cba94.tar.xz",
+          "mirror_file": "ymir-linux-x86_64-AVX2-v0.4.2-dev_a15cba94.tar.xz",
+          "size": 23602828,
+          "sha256": "d24be7877d5d1eab449a92a4e61b0746502f108ce6bfc66a0a06cecac2e3637b",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/ymir-linux-x86_64-AVX2-v0.4.2-dev_a15cba94.tar.xz",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/ymir-linux-x86_64-AVX2-v0.4.2-dev_a15cba94.tar.xz",
+          "upstream_url": "https://github.com/ymir-emu/Ymir/releases/download/latest-nightly/ymir-linux-x86_64-AVX2-v0.4.2-dev_a15cba94.tar.xz",
+          "mirrored_at": "2026-12-09T18:11:43Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "arcadeduck": {
+      "version": "dev-2026-12-09",
+      "naming": 2,
+      "tag": "dev",
+      "published_at": "2026-12-09T13:44:05Z",
+      "notes_url": "https://github.com/StillJC/ArcadeDuck/releases/tag/dev",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "arcadeduck-linux-x64-release.AppImage",
+          "mirror_file": "arcadeduck-linux-x64-release.AppImage",
+          "size": 75645216,
+          "sha256": "243e94950fee6928bdc65c04927271d280b2828ed2af6b0c9906fd53d929ff35",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/arcadeduck-linux-x64-release.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/arcadeduck-linux-x64-release.AppImage",
+          "upstream_url": "https://github.com/StillJC/ArcadeDuck/releases/download/dev/arcadeduck-linux-x64-release.AppImage",
+          "mirrored_at": "2026-12-09T18:11:52Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "hades": {
+      "version": "v1.2.1",
+      "naming": 2,
+      "tag": "v1.2.1",
+      "published_at": "2026-12-03T18:40:17Z",
+      "notes_url": "https://github.com/hades-emu/Hades/releases/tag/v1.2.1",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "hades-1.2.1-linux-x64.appimage",
+          "mirror_file": "hades-1.2.1-linux-x64.appimage",
+          "size": 33780928,
+          "sha256": "6237c3b5a5a18f9671a1fcd11f80db479bd3c9fa5ec351aa8baed5c1d1b6cc60",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/hades-1.2.1-linux-x64.appimage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/hades-1.2.1-linux-x64.appimage",
+          "upstream_url": "https://github.com/hades-emu/Hades/releases/download/v1.2.1/hades-1.2.1-linux-x64.appimage",
+          "mirrored_at": "2026-12-09T18:12:00Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "eglantine": {
+      "version": "daily-20261209-2026-12-09",
+      "naming": 2,
+      "tag": "daily-20261209",
+      "published_at": "2026-12-09T04:27:29Z",
+      "notes_url": "https://github.com/Eglantine-Community/Eglantine/releases/tag/daily-20261209",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "eglantine-linux-x86_64-pgo.AppImage",
+          "mirror_file": "eglantine-linux-x86_64-pgo.AppImage",
+          "size": 72342008,
+          "sha256": "6762fae748380f091b1a446261e14de4a38d0197bf2254fc19d51d66d699c025",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/eglantine-linux-x86_64-pgo.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/eglantine-linux-x86_64-pgo.AppImage",
+          "upstream_url": "https://github.com/Eglantine-Community/Eglantine/releases/download/daily-20261209/eglantine-linux-x86_64-pgo.AppImage",
+          "mirrored_at": "2026-12-09T18:12:14Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "supermodel-dojo": {
+      "version": "dojo-0.4-3953186-2026-12-06",
+      "naming": 2,
+      "tag": "dojo-0.4-3953186",
+      "published_at": "2026-12-06T23:04:18Z",
+      "notes_url": "https://github.com/blueminder/supermodel-dojo/releases/tag/dojo-0.4-3953186",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "supermodel-dojo-0.4-3953186-linux.tar.gz",
+          "mirror_file": "supermodel-dojo-0.4-3953186-linux.tar.gz",
+          "size": 3037475,
+          "sha256": "eccaf8cec3409008fed970c3ed8f05df656406df29d658efc6985777774cd07e",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/supermodel-dojo-0.4-3953186-linux.tar.gz",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/supermodel-dojo-0.4-3953186-linux.tar.gz",
+          "upstream_url": "https://github.com/blueminder/supermodel-dojo/releases/download/dojo-0.4-3953186/supermodel-dojo-0.4-3953186-linux.tar.gz",
+          "mirrored_at": "2026-12-09T18:12:23Z",
           "mirror_ok": true
         }
       ]
