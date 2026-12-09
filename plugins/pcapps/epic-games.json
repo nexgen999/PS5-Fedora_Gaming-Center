@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "epic-games",
+  "kind": "pcapp",
+  "name": "Epic Games Store",
+  "publisher": "Epic Games",
+  "description": "Boutique et lanceur de jeux Epic Games.",
+  "description_en": "Epic Games store and launcher.",
+  "category": "pcapp",
+  "systems": [],
+  "homepage": "https://store.epicgames.com/",
+  "repo": null,
+  "license": "Propriétaire",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": null,
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "flatpak",
+    "binary_name": null,
+    "desktop_entry": true,
+    "desktop_categories": "Game;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "com.epicgames.EpicGamesLauncher",
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.var/app/com.epicgames.EpicGamesLauncher",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "e3a0b066e5dc"
+}

@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "universe",
+  "kind": "pcapp",
+  "name": "Universe",
+  "publisher": "Ilya Sturki",
+  "description": "Lanceur de jeux Linux piloté à la manette : Steam, GOG, Epic, itch.io et émulateurs.",
+  "description_en": "Controller-first Linux game launcher: Steam, GOG, Epic, itch.io and emulators.",
+  "category": "pcapp",
+  "systems": [],
+  "homepage": "https://github.com/ilyasturki/universe",
+  "repo": "ilyasturki/universe",
+  "license": "MIT",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "universe-x86_64-linux\\.tar\\.gz$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "archive",
+    "binary_name": "universe-desktop",
+    "desktop_entry": true,
+    "desktop_categories": "Game;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/universe",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "plugin_version": "55c07f74ad3a"
+}

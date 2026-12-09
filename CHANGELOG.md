@@ -3,6 +3,16 @@
 Toutes les versions notables de **PS5 Fedora - Gaming Center**.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.2.9] - 2026-12-09
+
+### Ajouté
+
+- Applications PC / Gaming en sous-groupes : Front-ends, Launchers, Proton et
+  Autres.
+- Universe, lanceur de jeux piloté à la manette.
+- Epic Games Store.
+- Icônes : Vita3K, ES-DE, NeoStation, Universe et Epic Games Store.
+
 ## [0.2.8] - 2026-12-09
 
 ### Ajouté

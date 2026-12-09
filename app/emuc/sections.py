@@ -35,3 +35,20 @@ KIND_SECTIONS = {
 
 # Familles proposées en filtres dans la section Émulateurs.
 EMULATOR_FAMILIES = ["sony", "nintendo", "sega", "microsoft", "neogeo", "arcade", "multi"]
+
+# Sous-groupes de la section « Applications PC / Gaming » :
+# (clé, clé de traduction, identifiants des logiciels).
+PCAPP_GROUPS: list[tuple[str, str, tuple[str, ...]]] = [
+    ("frontends", "pcapps.frontends", ("universe", "lutris", "heroic", "fightcade")),
+    ("launchers", "pcapps.launchers", ("steam", "epic-games", "itch", "minigalaxy")),
+    ("proton", "pcapps.proton", ("protonup-qt", "protonplus")),
+]
+PCAPP_OTHERS_KEY = "pcapps.others"
+
+
+def pcapp_group(plugin_id: str) -> str:
+    """Groupe d'un logiciel PC : front-end, launcher, proton ou autres."""
+    for key, _label, ids in PCAPP_GROUPS:
+        if plugin_id in ids:
+            return key
+    return "others"

@@ -156,6 +156,13 @@
       "sha256": "1d698a4a296b1e3ac6e3d957b56a89f997c9588741d493098278df67ba048937"
     },
     {
+      "id": "epic-games",
+      "kind": "pcapp",
+      "path": "plugins/pcapps/epic-games.json",
+      "plugin_version": "e3a0b066e5dc",
+      "sha256": "6b9dfb63bedd011b3bf2753132805d152e1a1ac4342ab2c5f0b534e4f5eb7910"
+    },
+    {
       "id": "es-de",
       "kind": "frontend",
       "path": "plugins/frontends/es-de.json",
@@ -497,6 +504,13 @@
       "path": "plugins/emulators/supermodel.json",
       "plugin_version": "0f131bda93d8",
       "sha256": "a92881ceb133c8aca1ee15c21de0c2655f93301afc424266bc30b1dd325181c3"
+    },
+    {
+      "id": "universe",
+      "kind": "pcapp",
+      "path": "plugins/pcapps/universe.json",
+      "plugin_version": "55c07f74ad3a",
+      "sha256": "7296b079227fa1d275ee7e91d89328a4669623ec5cbc5292b6fe0de2d8c216d7"
     },
     {
       "id": "vbam",

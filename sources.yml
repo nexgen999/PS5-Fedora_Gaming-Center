@@ -952,6 +952,21 @@ apps:
     desktop_categories: "Game;"
     dirs: {config: "~/.var/app/com.valvesoftware.Steam", data: null, bios: null}
 
+  - id: epic-games
+    name: Epic Games Store
+    kind: pcapp
+    category: pcapp
+    systems: []
+    description: "Boutique et lanceur de jeux Epic Games."
+    description_en: "Epic Games store and launcher."
+    publisher: Epic Games
+    homepage: https://store.epicgames.com/
+    license: "Propriétaire"
+    flatpak_id: com.epicgames.EpicGamesLauncher
+    mode: flatpak
+    desktop_categories: "Game;"
+    dirs: {config: "~/.var/app/com.epicgames.EpicGamesLauncher", data: null, bios: null}
+
   - id: heroic
     name: Heroic
     kind: pcapp
@@ -979,6 +994,25 @@ apps:
     mode: flatpak
     desktop_categories: "Game;"
     dirs: {config: "~/.var/app/net.lutris.Lutris", data: null, bios: null}
+
+  - id: universe
+    name: Universe
+    kind: pcapp
+    category: pcapp
+    systems: []
+    description: "Lanceur de jeux Linux piloté à la manette : Steam, GOG, Epic, itch.io et émulateurs."
+    description_en: "Controller-first Linux game launcher: Steam, GOG, Epic, itch.io and emulators."
+    publisher: Ilya Sturki
+    homepage: https://github.com/ilyasturki/universe
+    repo: ilyasturki/universe
+    license: MIT
+    # L'archive de release contient bin/universe-desktop et bin/universe.
+    asset_pattern: 'universe-x86_64-linux\.tar\.gz$'
+    mode: archive
+    binary_name: universe-desktop
+    desktop_categories: "Game;"
+    mirror: true
+    dirs: {config: "~/.config/universe", data: null, bios: null}
 
   - id: bottles
     name: Bottles
