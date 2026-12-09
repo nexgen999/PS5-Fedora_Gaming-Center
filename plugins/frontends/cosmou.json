@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "cosmou",
+  "kind": "frontend",
+  "name": "CosmoU",
+  "publisher": "Eryski",
+  "description": "Front-end Cemu pour Wii U, avec configuration automatique et menu d'accueil.",
+  "description_en": "Cemu front-end for Wii U, with automatic setup and a home menu.",
+  "category": "frontend",
+  "systems": [
+    "Wii U"
+  ],
+  "homepage": "https://github.com/Eryski/CosmoU",
+  "repo": "Eryski/CosmoU",
+  "license": "MIT",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "CosmoU-Linux-.*\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "CosmoU.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": null,
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "links": [
+    {
+      "label": "Releases GitHub",
+      "label_en": "GitHub releases",
+      "url": "https://github.com/Eryski/CosmoU/releases"
+    }
+  ],
+  "plugin_version": "79dafb1120f0"
+}

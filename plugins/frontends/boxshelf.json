@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "boxshelf",
+  "kind": "frontend",
+  "name": "Boxshelf",
+  "publisher": "sassiestrhihno",
+  "description": "Front-end TV en 3D pour émulateurs, jeux Steam et applications multimédias.",
+  "description_en": "TV-style 3D box-art front-end for emulators, Steam games and media apps.",
+  "category": "frontend",
+  "systems": [
+    "Multi-systèmes"
+  ],
+  "homepage": "https://github.com/sassiestrhihno/boxshelf-source",
+  "repo": "sassiestrhihno/boxshelf-beta",
+  "license": null,
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "Boxshelf-.*-linux\\.AppImage$",
+    "include_prerelease": true
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "Boxshelf.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": null,
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "links": [
+    {
+      "label": "Releases GitHub",
+      "label_en": "GitHub releases",
+      "url": "https://github.com/sassiestrhihno/boxshelf-beta/releases"
+    }
+  ],
+  "plugin_version": "ebdb536c2dbd"
+}

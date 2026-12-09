@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T19:28:36Z",
+  "generated_at": "2026-12-09T20:01:56Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -1055,6 +1055,150 @@
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/OpenEmux-1.28.0-x86_64.AppImage",
           "upstream_url": "https://github.com/guilhermefeitosa66/OpenEmux/releases/download/v1.28.0/OpenEmux-1.28.0-x86_64.AppImage",
           "mirrored_at": "2026-12-09T19:23:51Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "gearsystem": {
+      "version": "3.9.27",
+      "naming": 2,
+      "tag": "3.9.27",
+      "published_at": "2026-11-29T19:58:32Z",
+      "notes_url": "https://github.com/drhelius/Gearsystem/releases/tag/3.9.27",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "Gearsystem-3.9.27-desktop-ubuntu24.04-x64.zip",
+          "mirror_file": "Gearsystem-3.9.27-desktop-ubuntu24.04-x64.zip",
+          "size": 2000981,
+          "sha256": "ea12ab58bcb79a37ea222607d071a99884b7e922088a98ac1fc99005f9ed0ee7",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Gearsystem-3.9.27-desktop-ubuntu24.04-x64.zip",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Gearsystem-3.9.27-desktop-ubuntu24.04-x64.zip",
+          "upstream_url": "https://github.com/drhelius/Gearsystem/releases/download/3.9.27/Gearsystem-3.9.27-desktop-ubuntu24.04-x64.zip",
+          "mirrored_at": "2026-12-09T20:00:57Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "skyemu": {
+      "version": "v5",
+      "naming": 2,
+      "tag": "v5",
+      "published_at": "2026-02-12T05:46:32Z",
+      "notes_url": "https://github.com/skylersaleh/SkyEmu/releases/tag/v5",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "SkyEmu-v5-Linux.zip",
+          "mirror_file": "SkyEmu-v5-Linux.zip",
+          "size": 36050473,
+          "sha256": "f3904c4be148a5115ddb427356857d6b7c3cefb1843d488cbe9147a92905547f",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/SkyEmu-v5-Linux.zip",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/SkyEmu-v5-Linux.zip",
+          "upstream_url": "https://github.com/skylersaleh/SkyEmu/releases/download/v5/SkyEmu-v5-Linux.zip",
+          "mirrored_at": "2026-12-09T20:01:12Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "cosmou": {
+      "version": "v0.15.1",
+      "naming": 2,
+      "tag": "v0.15.1",
+      "published_at": "2026-12-01T16:41:16Z",
+      "notes_url": "https://github.com/Eryski/CosmoU/releases/tag/v0.15.1",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "CosmoU-Linux-0.15.1.AppImage",
+          "mirror_file": "CosmoU-Linux-0.15.1.AppImage",
+          "size": 125818351,
+          "sha256": "2f9e2eefeaf5ceb99cfdf49748347f2f9222a4ab7644f9f9644bfb80671f0f66",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/CosmoU-Linux-0.15.1.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/CosmoU-Linux-0.15.1.AppImage",
+          "upstream_url": "https://github.com/Eryski/CosmoU/releases/download/v0.15.1/CosmoU-Linux-0.15.1.AppImage",
+          "mirrored_at": "2026-12-09T20:01:26Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "boxshelf": {
+      "version": "v1.82.0-beta.14",
+      "naming": 2,
+      "tag": "v1.82.0-beta.14",
+      "published_at": "2026-11-14T18:28:53Z",
+      "notes_url": "https://github.com/sassiestrhihno/boxshelf-beta/releases/tag/v1.82.0-beta.14",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "Boxshelf-1.82.0-beta.14-linux.AppImage",
+          "mirror_file": "Boxshelf-1.82.0-beta.14-linux.AppImage",
+          "size": 118801646,
+          "sha256": "eaed35383b3f47b9ad0989c092716a1ca0d98d5975ddbbc9c865899bd8b04d19",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Boxshelf-1.82.0-beta.14-linux.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Boxshelf-1.82.0-beta.14-linux.AppImage",
+          "upstream_url": "https://github.com/sassiestrhihno/boxshelf-beta/releases/download/v1.82.0-beta.14/Boxshelf-1.82.0-beta.14-linux.AppImage",
+          "mirrored_at": "2026-12-09T20:01:38Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "dsmaster": {
+      "version": "v0.5.0",
+      "naming": 2,
+      "tag": "v0.5.0",
+      "published_at": "2026-12-07T17:33:52Z",
+      "notes_url": "https://github.com/tassak-dozu/DSMaster/releases/tag/v0.5.0",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "DSMaster-v0.5.0-linux-x86_64.tar.gz",
+          "mirror_file": "DSMaster-v0.5.0-linux-x86_64.tar.gz",
+          "size": 9772108,
+          "sha256": "3d996060b9c7679dddc57e87c6e422c599a504d5cfb7f1a090920d35a2edc2c4",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/DSMaster-v0.5.0-linux-x86_64.tar.gz",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/DSMaster-v0.5.0-linux-x86_64.tar.gz",
+          "upstream_url": "https://github.com/tassak-dozu/DSMaster/releases/download/v0.5.0/DSMaster-v0.5.0-linux-x86_64.tar.gz",
+          "mirrored_at": "2026-12-09T20:01:46Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "romsieve": {
+      "version": "v1.6.0",
+      "naming": 2,
+      "tag": "v1.6.0",
+      "published_at": "2026-12-09T11:44:35Z",
+      "notes_url": "https://github.com/madvintager/RomSieve/releases/tag/v1.6.0",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "RomSieve-1.6.0-linux-x64.tar.gz",
+          "mirror_file": "RomSieve-1.6.0-linux-x64.tar.gz",
+          "size": 88350822,
+          "sha256": "ebf5c19ee4c4f90c88d06d0b0f1652e189771950c0354dc3598f8ecc06595295",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RomSieve-1.6.0-linux-x64.tar.gz",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/RomSieve-1.6.0-linux-x64.tar.gz",
+          "upstream_url": "https://github.com/madvintager/RomSieve/releases/download/v1.6.0/RomSieve-1.6.0-linux-x64.tar.gz",
+          "mirrored_at": "2026-12-09T20:01:55Z",
           "mirror_ok": true
         }
       ]

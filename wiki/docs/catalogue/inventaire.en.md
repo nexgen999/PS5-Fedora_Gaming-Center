@@ -23,17 +23,17 @@ A `—` means the source does not exist for this entry. The version comes from `
 | Category | Entries | Mirror | Flatpak | No icon |
 | --- | :---: | :---: | :---: | :---: |
 | Sony | 7 | 5 | 6 | 0 |
-| Nintendo | 28 | 17 | 17 | 0 |
-| Sega | 6 | 4 | 3 | 0 |
+| Nintendo | 29 | 18 | 17 | 0 |
+| Sega | 7 | 5 | 3 | 0 |
 | Microsoft | 4 | 4 | 1 | 0 |
 | Arcade | 4 | 3 | 2 | 0 |
 | Multi-system | 3 | 1 | 3 | 0 |
-| Front-ends | 8 | 4 | 4 | 0 |
+| Front-ends | 10 | 6 | 4 | 0 |
 | PC / Gaming | 17 | 3 | 16 | 0 |
-| Utilities | 8 | 3 | 5 | 3 |
+| Utilities | 10 | 5 | 5 | 3 |
 | BIOS | 3 | 0 | 0 | 3 |
 | Other | 8 | 0 | 8 | 0 |
-| **Total** | **96** | **44** | **65** | **6** |
+| **Total** | **102** | **50** | **65** | **6** |
 
 ## Sony
 
@@ -68,6 +68,7 @@ A `—` means the source does not exist for this entry. The version comes from `
 | **Lichii**<br><small>Nintendo Switch 2 emulator (experimental, CI builds).</small> | Nintendo Switch 2 | AppImage | `build-596-2026-12-08` | — | [GitHub](https://github.com/zortos293/Lichii) | [133 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/lichii-linux-x86_64.AppImage) | ✅ |
 | **ScarletNX**<br><small>Nintendo Switch emulator (CI builds).</small> | Nintendo Switch | AppImage | `main-c205775-2026-12-06` | — | [GitHub](https://github.com/scarletnx/ScarletNX) | [48 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/ScarletNX-linux-x86_64.AppImage) | ✅ |
 | **Eglantine**<br><small>Nintendo Switch 2 emulator (experimental, PGO build).</small> | Nintendo Switch 2 | AppImage | `daily-20261209-2026-12-09` | — | [GitHub](https://github.com/Eglantine-Community/Eglantine) | [72 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/eglantine-linux-x86_64-pgo.AppImage) | ✅ |
+| **SkyEmu**<br><small>Game Boy, Game Boy Color, Game Boy Advance and Nintendo DS emulator.</small> | GB, GBC, GBA, NDS | Archive (zip) | `v5` | — | [GitHub](https://github.com/skylersaleh/SkyEmu) | [36 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/SkyEmu-v5-Linux.zip) | ✅ |
 | **Nestopia**<br><small>Nintendo Entertainment System emulator.</small> | NES | Flatpak | `—` | [Flathub](https://flathub.org/apps/ca._0ldsk00l.Nestopia) | [Site](https://0ldsk00l.ca/nestopia/) | — | ✅ |
 | **DeSmuME**<br><small>Nintendo DS emulator.</small> | NDS | Flatpak | `—` | [Flathub](https://flathub.org/apps/org.desmume.DeSmuME) | [Site](https://desmume.org/) | — | ✅ |
 | **Snes9x**<br><small>Super Nintendo emulator.</small> | SNES | Flatpak | `—` | [Flathub](https://flathub.org/apps/com.snes9x.Snes9x) | [Site](https://www.snes9x.com/) | — | ✅ |
@@ -84,6 +85,7 @@ A `—` means the source does not exist for this entry. The version comes from `
 
 | Application | System | Format | Version | Flathub | Upstream | Our mirror | Icon |
 | --- | --- | --- | --- | :---: | :---: | :---: | :---: |
+| **Gearsystem**<br><small>Master System, Game Gear and SG-1000 emulator with a debugger.</small> | Master System, Game Gear, SG-1000 | Archive (zip) | `3.9.27` | — | [GitHub](https://github.com/drhelius/Gearsystem) | [2 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Gearsystem-3.9.27-desktop-ubuntu24.04-x64.zip) | ✅ |
 | **Flycast**<br><small>Dreamcast, NAOMI and Atomiswave emulator.</small> | Dreamcast, NAOMI | AppImage | `v2.7` | [Flathub](https://flathub.org/apps/org.flycast.Flycast) | [GitHub](https://github.com/flyinghead/flycast) | [20 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/flycast-x86_64-2.7.AppImage) | ✅ |
 | **erings**<br><small>Sega Saturn emulator.</small> | Sega Saturn | AppImage | `v1.3.0` | — | [GitHub](https://github.com/user-none/erings) | [14 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/erings-1.3.0-x86_64.AppImage) | ✅ |
 | **Ymir**<br><small>Sega Saturn emulator. AVX2 build, for recent CPUs.</small> | Sega Saturn | Archive (archive) | `latest-nightly-2026-12-09` | — | [GitHub](https://github.com/ymir-emu/Ymir) | [24 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/ymir-linux-x86_64-AVX2-v0.4.2-dev_a15cba94.tar.xz) | ✅ |
@@ -125,6 +127,8 @@ A `—` means the source does not exist for this entry. The version comes from `
 | **NeoStation**<br><small>Modern front-end for your emulated game library.</small> | Multi-systèmes | AppImage | `v1.0.0-rc.2+3002` | — | [GitHub](https://github.com/misobadev/neostation-frontend) | [43 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/neostation-linux-x86_64-1.0.0-rc.2%2B3002.AppImage) | ✅ |
 | **ReEmu**<br><small>Front-end to organise and launch your emulated game library.</small> | Multi-systèmes | AppImage | `v0.1.21` | — | [GitHub](https://github.com/Kluis6/reemu) | [113 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/ReEmu_0.1.21_amd64.AppImage) | ✅ |
 | **OpenEmuX**<br><small>GTK4 front-end for RetroArch, inspired by OpenEmu.</small> | Multi-systèmes | AppImage | `v1.28.0` | — | [GitHub](https://github.com/guilhermefeitosa66/OpenEmux) | [134 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/OpenEmux-1.28.0-x86_64.AppImage) | ✅ |
+| **CosmoU**<br><small>Cemu front-end for Wii U, with automatic setup and a home menu.</small> | Wii U | AppImage | `v0.15.1` | — | [GitHub](https://github.com/Eryski/CosmoU) | [126 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/CosmoU-Linux-0.15.1.AppImage) | ✅ |
+| **Boxshelf**<br><small>TV-style 3D box-art front-end for emulators, Steam games and media apps.</small> | Multi-systèmes | AppImage | `v1.82.0-beta.14` | — | [GitHub](https://github.com/sassiestrhihno/boxshelf-beta) | [119 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Boxshelf-1.82.0-beta.14-linux.AppImage) | ✅ |
 | **Pegasus**<br><small>Customisable Qt-based front-end.</small> | Multi-systèmes | AppImage | `—` | [Flathub](https://flathub.org/apps/org.pegasus_frontend.Pegasus) | [GitHub](https://github.com/mmatyas/pegasus-frontend) | — | ✅ |
 | **RetroDECK**<br><small>All-in-one retro gaming platform (EmulationStation + emulators).</small> | Multi-systèmes | Flatpak | `—` | [Flathub](https://flathub.org/apps/net.retrodeck.retrodeck) | [Site](https://retrodeck.net/) | — | ✅ |
 | **Mednaffe**<br><small>Graphical front-end for Mednafen.</small> | Multi-systèmes | Flatpak | `—` | [Flathub](https://flathub.org/apps/com.github.AmatCoder.mednaffe) | [Site](https://github.com/AmatCoder/mednaffe) | — | ✅ |
@@ -159,6 +163,8 @@ A `—` means the source does not exist for this entry. The version comes from `
 | **Steam ROM Manager**<br><small>Adds your emulated games as Steam shortcuts.</small> | — | AppImage | `v2.6.3` | — | [GitHub](https://github.com/SteamGridDB/steam-rom-manager) | [174 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Steam-ROM-Manager-2.6.3.AppImage) | — |
 | **Ludusavi**<br><small>Game save backup and restore.</small> | — | Archive (archive) | `v0.31.0` | — | [GitHub](https://github.com/mtkennerly/ludusavi) | [14 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/ludusavi-v0.31.0-linux.tar.gz) | — |
 | **Skyscraper**<br><small>Artwork and metadata scraper for your library.</small> | — | AppImage | `3.21.2` | — | [GitHub](https://github.com/Gemba/skyscraper) | [27 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Skyscraper-3.21.2-x86_64.AppImage) | — |
+| **DSMaster**<br><small>DualSense controller manager and virtual gamepad (Xbox 360, DualShock 4, DualSense).</small> | — | Archive (archive) | `v0.5.0` | — | [GitHub](https://github.com/tassak-dozu/DSMaster) | [10 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/DSMaster-v0.5.0-linux-x86_64.tar.gz) | ✅ |
+| **RomSieve**<br><small>1G1R ROM set manager for TOSEC, No-Intro, Redump and MAME (audit, .m3u).</small> | — | Archive (archive) | `v1.6.0` | — | [GitHub](https://github.com/madvintager/RomSieve) | [88 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RomSieve-1.6.0-linux-x64.tar.gz) | ✅ |
 | **Flatseal**<br><small>Manage Flatpak application permissions.</small> | — | Flatpak | `—` | [Flathub](https://flathub.org/apps/com.github.tchx84.Flatseal) | [Site](https://github.com/tchx84/Flatseal) | — | ✅ |
 | **Protontricks**<br><small>Fixes and Windows components for Proton games.</small> | — | Flatpak | `—` | [Flathub](https://flathub.org/apps/com.github.Matoking.protontricks) | [Site](https://github.com/Matoking/protontricks) | — | ✅ |
 | **Warehouse**<br><small>Inspect and manage installed Flatpak applications.</small> | — | Flatpak | `—` | [Flathub](https://flathub.org/apps/io.github.flattool.Warehouse) | [Site](https://github.com/flattool/warehouse) | — | ✅ |

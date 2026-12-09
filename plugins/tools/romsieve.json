@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "id": "romsieve",
+  "kind": "tool",
+  "name": "RomSieve",
+  "publisher": "madvintager",
+  "description": "Gestion de romset 1G1R pour TOSEC, No-Intro, Redump et MAME (audit, .m3u).",
+  "description_en": "1G1R ROM set manager for TOSEC, No-Intro, Redump and MAME (audit, .m3u).",
+  "category": "outil",
+  "systems": [],
+  "homepage": "https://github.com/madvintager/RomSieve",
+  "repo": "madvintager/RomSieve",
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "linux-x64\\.tar\\.gz$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "archive",
+    "binary_name": "RomSieve",
+    "desktop_entry": true,
+    "desktop_categories": "Utility;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": null,
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "links": [
+    {
+      "label": "Releases GitHub",
+      "label_en": "GitHub releases",
+      "url": "https://github.com/madvintager/RomSieve/releases"
+    },
+    {
+      "label": "Guide utilisateur",
+      "label_en": "User guide",
+      "url": "https://github.com/madvintager/RomSieve/blob/main/docs/index.html"
+    }
+  ],
+  "plugin_version": "5b44a8aa0c6d"
+}

@@ -86,6 +86,13 @@
       "sha256": "fe11ef5e4b5f45e9d2f13bcbd1d33075874e77f2804250456375f3a508a3fda0"
     },
     {
+      "id": "boxshelf",
+      "kind": "frontend",
+      "path": "plugins/frontends/boxshelf.json",
+      "plugin_version": "ebdb536c2dbd",
+      "sha256": "dc955090340b13d288dcf12f962ff24af612d35a0e1a953f888564e3c5a5794a"
+    },
+    {
       "id": "bsnes",
       "kind": "emulator",
       "path": "plugins/emulators/bsnes.json",
@@ -121,6 +128,13 @@
       "sha256": "1f994a416bd70e4d62ce9630caf43514ad2a040a16771bfe04318ae1e5670856"
     },
     {
+      "id": "cosmou",
+      "kind": "frontend",
+      "path": "plugins/frontends/cosmou.json",
+      "plugin_version": "79dafb1120f0",
+      "sha256": "2bddd627e898ee58e5768e25b3db1f38a90f7984d6a28e9c5ef99972b72af707"
+    },
+    {
       "id": "desmume",
       "kind": "emulator",
       "path": "plugins/emulators/desmume.json",
@@ -154,6 +168,13 @@
       "path": "plugins/emulators/dosbox-x.json",
       "plugin_version": "95e9eb39ec14",
       "sha256": "3cd6a7fb9b804c443f57bd79c18a44d0e1c8646bd0d61625de050c43a603b4bd"
+    },
+    {
+      "id": "dsmaster",
+      "kind": "tool",
+      "path": "plugins/tools/dsmaster.json",
+      "plugin_version": "24e3d0f9532c",
+      "sha256": "e9f17c6110e59c7076e2701ba72338710fa7ce7ad24f75933b5bb709246c8a63"
     },
     {
       "id": "duckstation",
@@ -245,6 +266,13 @@
       "path": "plugins/emulators/gbe-plus.json",
       "plugin_version": "e4ac7e7860ac",
       "sha256": "eaf4d13c4d848a4d6485638cbd87a88a4e91fe5e7c3f44b18f83c422d075dc8c"
+    },
+    {
+      "id": "gearsystem",
+      "kind": "emulator",
+      "path": "plugins/emulators/gearsystem.json",
+      "plugin_version": "c966a349d55f",
+      "sha256": "acd03ab3452bce24b64fa867204e0374be028a284cf515e5309ec6fc8d7a9740"
     },
     {
       "id": "gopher64",
@@ -506,6 +534,13 @@
       "sha256": "98b02c7c0028cafde72b00feab572ddb1005fbe378d3ea405a715c8b89458808"
     },
     {
+      "id": "romsieve",
+      "kind": "tool",
+      "path": "plugins/tools/romsieve.json",
+      "plugin_version": "5b44a8aa0c6d",
+      "sha256": "d9dd9522d4544b5336b71c8fc44b2cb9c0ecf18aa14eaa6a6666f45c34beb91e"
+    },
+    {
       "id": "rpcs3",
       "kind": "emulator",
       "path": "plugins/emulators/rpcs3.json",
@@ -546,6 +581,13 @@
       "path": "plugins/emulators/shadps4.json",
       "plugin_version": "cc9008f4225a",
       "sha256": "a76e68a5445cd17e347c679fc4d67968885b140ff9c0ce5d7d8aad5eb09f43bd"
+    },
+    {
+      "id": "skyemu",
+      "kind": "emulator",
+      "path": "plugins/emulators/skyemu.json",
+      "plugin_version": "4f2680aa8c57",
+      "sha256": "0fe008b561a9dfbaef5e29dac040b04afeb7cee3a02b932241d31ffdb634ae62"
     },
     {
       "id": "skyscraper",
