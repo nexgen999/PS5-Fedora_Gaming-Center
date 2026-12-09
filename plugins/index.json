@@ -562,6 +562,13 @@
       "sha256": "5b23ba2e3cbc5288a9f52831f2ad5a98fad53b82905d7e3f241ccb5594138e75"
     },
     {
+      "id": "xbased",
+      "kind": "emulator",
+      "path": "plugins/emulators/xbased.json",
+      "plugin_version": "fdf0120d5c05",
+      "sha256": "de71757826a7392e1a6bce4158655056f52dea68778f872398f5e6fdb92f77b0"
+    },
+    {
       "id": "xemu",
       "kind": "emulator",
       "path": "plugins/emulators/xemu.json",

@@ -3,6 +3,14 @@
 All notable versions of **PS5 Fedora - Gaming Center**.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.1] - 2026-12-09
+
+### Added
+
+- xbased, an original Xbox emulator, in the Microsoft family. Installs from the
+  official AppImage.
+- Icon: xbased.
+
 ## [0.3.0] - 2026-12-09
 
 ### Added

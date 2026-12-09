@@ -760,6 +760,37 @@ apps:
       notes_en: "Dump the BIOS from your Dreamcast. No BIOS is distributed."
     hooks: {post_install: null, pre_uninstall: null}
 
+  - id: xbased
+    name: xbased
+    kind: emulator
+    category: microsoft
+    systems: [Xbox]
+    description: "Émulateur Xbox original écrit en C++, avec une interface moderne."
+    description_en: "Original Xbox emulator written in C++, with a modern interface."
+    publisher: crazyriddler
+    homepage: https://xbased-emu.com
+    repo: crazyriddler/xbased
+    license: GPL-3.0
+    # L'asset Linux est une AppImage x86_64.
+    asset_pattern: 'x86_64\.AppImage$'
+    mode: appimage
+    binary_name: xbased.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    links:
+      - label: "Site officiel"
+        label_en: "Official site"
+        url: https://xbased-emu.com
+      - label: "Releases xbased"
+        label_en: "xbased releases"
+        url: https://github.com/crazyriddler/xbased/releases
+    dirs:
+      config: "~/.config/xbased"
+      data: null
+      bios: null
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
+
   - id: xenia-canary
     name: Xenia Canary
     kind: emulator

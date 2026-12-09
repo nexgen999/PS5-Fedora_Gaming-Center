@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "id": "xbased",
+  "kind": "emulator",
+  "name": "xbased",
+  "publisher": "crazyriddler",
+  "description": "Émulateur Xbox original écrit en C++, avec une interface moderne.",
+  "description_en": "Original Xbox emulator written in C++, with a modern interface.",
+  "category": "microsoft",
+  "systems": [
+    "Xbox"
+  ],
+  "homepage": "https://xbased-emu.com",
+  "repo": "crazyriddler/xbased",
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "x86_64\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "xbased.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/xbased",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "links": [
+    {
+      "label": "Site officiel",
+      "label_en": "Official site",
+      "url": "https://xbased-emu.com"
+    },
+    {
+      "label": "Releases xbased",
+      "label_en": "xbased releases",
+      "url": "https://github.com/crazyriddler/xbased/releases"
+    }
+  ],
+  "plugin_version": "fdf0120d5c05"
+}
