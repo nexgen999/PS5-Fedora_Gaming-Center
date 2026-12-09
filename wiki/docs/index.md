@@ -6,6 +6,8 @@ title: PS5 Fedora - Gaming Center
   <img src="assets/logo.png" width="160" alt="Logo PS5 Fedora - Gaming Center">
 </p>
 
+<p align="center" style="font-size:1.5rem;font-weight:600;margin-bottom:0.25rem">PS5 Fedora - Gaming Center</p>
+
 <p align="center"><b>Le store gaming de Fedora : émulateurs, front-ends, jeux PC et utilitaires.</b></p>
 
 Gaming Center installe, met à jour et désinstalle vos logiciels de jeu sous Fedora,
