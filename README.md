@@ -39,6 +39,10 @@
 - **Addons** : packs BIOS et jeux déposés dans la release `addons`.
 - **Miroir** : chaque asset est republié dans la release `latest`, avec une copie de
   secours dans `backup`, conservée même si un dépôt amont disparaît.
+- **Releases** : le dépôt n'en garde que trois — `latest`, `backup` et `addons`.
+  Les autres releases et les anciens assets sont supprimés à chaque synchro.
+  Les fichiers gardent leur nom d'origine (`rpcs3-v0.0.44-…AppImage`), sans
+  préfixe d'identifiant.
 - **Suivi du projet** : journal des versions intégré à l'accueil.
 
 > Gaming Center ne distribue **aucune ROM, ISO, BIOS ni firmware**. Les fichiers BIOS

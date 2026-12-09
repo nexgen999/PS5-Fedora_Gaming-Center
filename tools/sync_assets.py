@@ -14,7 +14,10 @@ Deux modes :
                      `backup` (copie de secours, jamais supprimée) ;
                    - met à jour catalog/index.json.
 
-  La release `addons` (packs BIOS/jeux fournis à la main) est créée si besoin.
+  Le dépôt ne garde que trois releases : `latest`, `backup` et `addons`.
+  Toute autre release est supprimée, et les assets qui ne sont plus au
+  catalogue sont retirés de `latest` et `backup`. La release `addons`
+  (packs BIOS/jeux fournis à la main) n'est jamais nettoyée.
 
 Exemples :
   python tools/sync_assets.py --emit-plugins
@@ -65,6 +68,9 @@ KIND_DIRS = {
 LATEST_TAG = "latest"
 BACKUP_TAG = "backup"
 ADDONS_TAG = "addons"
+# Schéma des noms d'assets : 2 = nom amont nettoyé, sans préfixe d'id inutile.
+NAMING_SCHEME = 2
+ALLOWED_RELEASES = (LATEST_TAG, BACKUP_TAG, ADDONS_TAG)
 ADDONS_NOTES = (
     "Packs d'addons (BIOS, jeux, patchs) téléchargeables depuis Gaming Center.\n\n"
     "Déposez simplement vos archives .zip / .tar.gz ici : l'application les liste "
@@ -526,6 +532,94 @@ def upload_to_release(
     rest_upload(repo, tag, file_path, file_path.name, token)
 
 
+def api_delete(url: str, token: str | None) -> None:
+    if not token:
+        raise RuntimeError("GITHUB_TOKEN manquant")
+    request = urllib.request.Request(
+        url,
+        method="DELETE",
+        headers={
+            "User-Agent": USER_AGENT,
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+        },
+    )
+    with urllib.request.urlopen(request, timeout=60):
+        pass
+
+
+def prune_assets(
+    repo: str, tag: str, keep: set[str], token: str | None, dry_run: bool = False
+) -> int:
+    """Retire d'une release tout asset absent du catalogue."""
+    try:
+        release, _ = api_get(f"{GITHUB_API}/repos/{repo}/releases/tags/{tag}", token)
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return 0
+        raise
+    removed = 0
+    for asset in release.get("assets") or []:
+        name = str(asset.get("name") or "")
+        if not name or name in keep:
+            continue
+        if dry_run:
+            log(f"  [dry-run] supprimerait {tag}/{name}")
+        else:
+            api_delete(
+                f"{GITHUB_API}/repos/{repo}/releases/assets/{asset['id']}", token
+            )
+            log(f"  supprime {tag}/{name}")
+        removed += 1
+    return removed
+
+
+def prune_releases(repo: str, token: str | None, dry_run: bool = False) -> int:
+    """Supprime toutes les releases sauf `latest`, `backup` et `addons`."""
+    releases, _ = api_get(f"{GITHUB_API}/repos/{repo}/releases?per_page=100", token)
+    if not isinstance(releases, list):
+        return 0
+    removed = 0
+    for release in releases:
+        tag = str(release.get("tag_name") or "")
+        if not tag or tag in ALLOWED_RELEASES:
+            continue
+        if dry_run:
+            log(f"  [dry-run] supprimerait la release {tag}")
+        else:
+            api_delete(f"{GITHUB_API}/repos/{repo}/releases/{release['id']}", token)
+            try:
+                api_delete(
+                    f"{GITHUB_API}/repos/{repo}/git/refs/tags/"
+                    f"{urllib.parse.quote(tag)}",
+                    token,
+                )
+            except urllib.error.HTTPError:
+                pass
+            log(f"  supprime la release {tag}")
+        removed += 1
+    return removed
+
+
+def mirror_filename(original: str) -> str:
+    """Nom d'asset propre : nom amont, espaces et caractères gênants remplacés."""
+    name = re.sub(r"\s+", "-", original.strip())
+    name = re.sub(r"[^A-Za-z0-9._+-]", "-", name)
+    name = re.sub(r"-{2,}", "-", name)
+    return name.strip(".-") or "asset"
+
+
+def unique_mirror_name(app_id: str, name: str, catalog: dict) -> str:
+    """Évite deux assets de même nom dans `latest` : préfixe par l'id au besoin."""
+    for other_id, entry in catalog.get("entries", {}).items():
+        if other_id == app_id:
+            continue
+        for asset in entry.get("assets") or []:
+            if asset.get("mirror_file") == name:
+                return f"{app_id}-{name}"
+    return name
+
+
 def mirror_url_for(mirror_repo: str, tag: str, filename: str) -> str:
     """URL de téléchargement d'un asset dans une release fixe du miroir."""
     return (
@@ -620,7 +714,11 @@ def sync_app(
 
     # Un catalogue encore pointé vers les anciennes releases `assets-*` est
     # repris une fois pour migrer les fichiers dans `latest`.
-    migration = bool(existing) and existing.get("mirror_tag") != LATEST_TAG
+    # Un ancien schéma de nommage force aussi une republication.
+    migration = bool(existing) and (
+        existing.get("mirror_tag") != LATEST_TAG
+        or existing.get("naming") != NAMING_SCHEME
+    )
     if (
         existing
         and existing.get("version") == version
@@ -637,12 +735,14 @@ def sync_app(
             "non mirroré"
         )
 
+    cleaned = unique_mirror_name(
+        app_id, mirror_filename(str(asset["name"])), catalog
+    )
     if options.dry_run:
-        return "dry", f"{tag} → {asset['name']} ({declared_size} octets)"
+        return "dry", f"{tag} → {cleaned} ({declared_size} octets)"
 
     with tempfile.TemporaryDirectory(prefix=f"emu-center-{app_id}-") as temporary:
-        # Nom préfixé par l'id : tous les assets cohabitent dans `latest`.
-        destination = Path(temporary) / f"{app_id}-{asset['name']}"
+        destination = Path(temporary) / cleaned
         try:
             size, digest = download_asset(
                 asset["browser_download_url"], destination, options.token
@@ -688,6 +788,7 @@ def sync_app(
     platform = defaults.get("platform", "linux-x86_64")
     catalog["entries"][app_id] = {
         "version": version,
+        "naming": NAMING_SCHEME,
         "tag": tag,
         "published_at": release.get("published_at"),
         "notes_url": release.get("html_url") or app.get("homepage"),
@@ -828,6 +929,34 @@ def main() -> int:
             )
         except Exception as error:  # noqa: BLE001
             log(f"⚠ release addons : {error}")
+
+        # Nettoyage : seuls les assets du catalogue restent dans latest/backup,
+        # et le dépôt ne garde que les trois releases du miroir.
+        keep = {
+            str(asset["mirror_file"])
+            for entry in catalog["entries"].values()
+            for asset in entry.get("assets") or []
+            if asset.get("mirror_file")
+        }
+        for tag in (LATEST_TAG, BACKUP_TAG):
+            try:
+                removed = prune_assets(
+                    options.repo, tag, keep, options.token, dry_run=options.dry_run
+                )
+            except Exception as error:  # noqa: BLE001
+                log(f"⚠ nettoyage {tag} : {error}")
+                continue
+            if removed:
+                log(f"✔ {removed} ancien(s) asset(s) retiré(s) de {tag}")
+        try:
+            removed = prune_releases(
+                options.repo, options.token, dry_run=options.dry_run
+            )
+        except Exception as error:  # noqa: BLE001
+            log(f"⚠ nettoyage des releases : {error}")
+        else:
+            if removed:
+                log(f"✔ {removed} release(s) en trop supprimée(s)")
 
     errors = sum(1 for status, _i, _m in results if status == "error")
     warnings = sum(1 for status, _i, _m in results if status == "warn")
