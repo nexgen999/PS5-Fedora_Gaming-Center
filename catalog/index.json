@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T01:19:12Z",
+  "generated_at": "2026-12-09T01:24:30Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -537,8 +537,8 @@
       "tag": "nightly-2026-12-08",
       "published_at": null,
       "notes_url": "https://www.retroarch.com/",
-      "mirror_tag": null,
-      "backup_tag": null,
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
@@ -547,11 +547,35 @@
           "mirror_file": "RetroArch.7z",
           "size": 194689822,
           "sha256": "83bf70d9fde48f0824f4f9da3a3e04686a66ac14725733a62caaf8e00d15c84a",
-          "mirror_url": null,
-          "backup_url": null,
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RetroArch.7z",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/RetroArch.7z",
           "upstream_url": "https://buildbot.libretro.com/nightly/linux/x86_64/RetroArch.7z",
-          "mirrored_at": null,
-          "mirror_ok": false
+          "mirrored_at": "2026-12-09T01:24:29Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "dolphin": {
+      "version": "2609b",
+      "naming": 2,
+      "tag": "2609b",
+      "published_at": null,
+      "notes_url": "https://dolphin-emu.org/",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "dolphin-2609b-x64.AppImage",
+          "mirror_file": "dolphin-2609b-x64.AppImage",
+          "size": 100022776,
+          "sha256": "0552108226dd2cdb912973cafc6d94bb68b1a7495756e2d3024fce69ff376c4d",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/dolphin-2609b-x64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/dolphin-2609b-x64.AppImage",
+          "upstream_url": "https://dl.dolphin-emu.org/releases/2609b/dolphin-2609b-x64.AppImage",
+          "mirrored_at": "2026-12-09T01:23:59Z",
+          "mirror_ok": true
         }
       ]
     }
