@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T21:10:22Z",
+  "generated_at": "2026-12-09T22:19:14Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -1036,25 +1036,25 @@
       ]
     },
     "openemux": {
-      "version": "v1.28.0",
+      "version": "v1.28.1",
       "naming": 2,
-      "tag": "v1.28.0",
-      "published_at": "2026-12-09T13:48:55Z",
-      "notes_url": "https://github.com/guilhermefeitosa66/OpenEmux/releases/tag/v1.28.0",
+      "tag": "v1.28.1",
+      "published_at": "2026-12-09T21:39:05Z",
+      "notes_url": "https://github.com/guilhermefeitosa66/OpenEmux/releases/tag/v1.28.1",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "OpenEmux-1.28.0-x86_64.AppImage",
-          "mirror_file": "OpenEmux-1.28.0-x86_64.AppImage",
-          "size": 134031864,
-          "sha256": "03c4c7589fe5a16b5a40006975afb1c2b60567c1700c64f35d5828b34330d477",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/OpenEmux-1.28.0-x86_64.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/OpenEmux-1.28.0-x86_64.AppImage",
-          "upstream_url": "https://github.com/guilhermefeitosa66/OpenEmux/releases/download/v1.28.0/OpenEmux-1.28.0-x86_64.AppImage",
-          "mirrored_at": "2026-12-09T19:23:51Z",
+          "file": "OpenEmux-1.28.1-x86_64.AppImage",
+          "mirror_file": "OpenEmux-1.28.1-x86_64.AppImage",
+          "size": 134048248,
+          "sha256": "9662ad9ed711302b3eb0b86bfdaee8b86bcef09e4bfac6f9abb034d9f499d4ac",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/OpenEmux-1.28.1-x86_64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/OpenEmux-1.28.1-x86_64.AppImage",
+          "upstream_url": "https://github.com/guilhermefeitosa66/OpenEmux/releases/download/v1.28.1/OpenEmux-1.28.1-x86_64.AppImage",
+          "mirrored_at": "2026-12-09T22:18:32Z",
           "mirror_ok": true
         }
       ]
@@ -1199,6 +1199,54 @@
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/RomSieve-1.6.0-linux-x64.tar.gz",
           "upstream_url": "https://github.com/madvintager/RomSieve/releases/download/v1.6.0/RomSieve-1.6.0-linux-x64.tar.gz",
           "mirrored_at": "2026-12-09T20:01:55Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "quiver": {
+      "version": "v4.2.1",
+      "naming": 2,
+      "tag": "v4.2.1",
+      "published_at": "2026-12-06T12:27:38Z",
+      "notes_url": "https://github.com/QuiverLauncher/quiver-launcher/releases/tag/v4.2.1",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "QuiverLauncher_4.2.1_amd64.AppImage",
+          "mirror_file": "QuiverLauncher_4.2.1_amd64.AppImage",
+          "size": 190415589,
+          "sha256": "0af15f39060f0467ab9286ee7d88a91a75a2ddf74c20da8d8186bfd81048d9af",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/QuiverLauncher_4.2.1_amd64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/QuiverLauncher_4.2.1_amd64.AppImage",
+          "upstream_url": "https://github.com/QuiverLauncher/quiver-launcher/releases/download/v4.2.1/QuiverLauncher_4.2.1_amd64.AppImage",
+          "mirrored_at": "2026-12-09T22:19:00Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "recomplauncher": {
+      "version": "v0.95.0-beta.1",
+      "naming": 2,
+      "tag": "v0.95.0-beta.1",
+      "published_at": "2026-12-03T22:59:07Z",
+      "notes_url": "https://github.com/elripalda/RecompLauncher/releases/tag/v0.95.0-beta.1",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "RecompLauncher_0.95.0-beta.1_amd64.AppImage",
+          "mirror_file": "RecompLauncher_0.95.0-beta.1_amd64.AppImage",
+          "size": 94202360,
+          "sha256": "cbeb4a4c85f0b6d1b0a86597783bdaea22d3c8cd16859c74f9069642e47051eb",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RecompLauncher_0.95.0-beta.1_amd64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/RecompLauncher_0.95.0-beta.1_amd64.AppImage",
+          "upstream_url": "https://github.com/elripalda/RecompLauncher/releases/download/v0.95.0-beta.1/RecompLauncher_0.95.0-beta.1_amd64.AppImage",
+          "mirrored_at": "2026-12-09T22:19:13Z",
           "mirror_ok": true
         }
       ]
