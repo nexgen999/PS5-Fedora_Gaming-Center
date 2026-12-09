@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "id": "ryujinx-nextendo",
+  "kind": "emulator",
+  "name": "Ryujinx-Nextendo",
+  "publisher": "Nextendo Network",
+  "description": "Émulateur Nintendo Switch (fourche de Ryujinx) relié au réseau Nextendo.",
+  "description_en": "Nintendo Switch emulator (Ryujinx fork) connected to the Nextendo network.",
+  "category": "nintendo",
+  "systems": [
+    "Nintendo Switch"
+  ],
+  "homepage": "https://nextendo.network/download",
+  "repo": "NextendoNetwork/Ryujinx-Nextendo",
+  "license": "MIT",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "git.nextendo.network",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "linux-x64\\.tar\\.gz$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "archive",
+    "binary_name": "Ryujinx.sh",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/Ryujinx",
+    "data": null,
+    "bios": "~/.config/Ryujinx/system"
+  },
+  "bios": {
+    "required": true,
+    "files": [
+      {
+        "path": "prod.keys",
+        "sha256": null,
+        "note": "Clés Switch extraites de votre console."
+      },
+      {
+        "path": "title.keys",
+        "sha256": null,
+        "note": "Clés de titres, optionnelles selon les jeux."
+      }
+    ],
+    "notes_fr": "Placez prod.keys et title.keys dans le dossier system de Ryujinx-Nextendo. Aucune clé n'est distribuée.",
+    "notes_en": "Place prod.keys and title.keys in Ryujinx-Nextendo's system folder. No key is distributed."
+  },
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "links": [
+    {
+      "label": "Téléchargements officiels",
+      "label_en": "Official downloads",
+      "url": "https://nextendo.network/download"
+    },
+    {
+      "label": "Releases Ryujinx-Nextendo",
+      "label_en": "Ryujinx-Nextendo releases",
+      "url": "https://git.nextendo.network/NextendoNetwork/Ryujinx-Nextendo/releases/"
+    }
+  ],
+  "plugin_version": "bc724cb3fed4"
+}

@@ -21,7 +21,7 @@
     "version": null
   },
   "release": {
-    "asset_pattern": "\\.AppImage$",
+    "asset_pattern": "anylinux-x86_64\\.AppImage$",
     "include_prerelease": false
   },
   "install": {
@@ -53,5 +53,22 @@
       "x86_64"
     ]
   },
-  "plugin_version": "dd706dd0efee"
+  "links": [
+    {
+      "label": "Site officiel",
+      "label_en": "Official site",
+      "url": "https://www.ppsspp.org/"
+    },
+    {
+      "label": "Téléchargements",
+      "label_en": "Downloads",
+      "url": "https://www.ppsspp.org/download/"
+    },
+    {
+      "label": "Releases GitHub",
+      "label_en": "GitHub releases",
+      "url": "https://github.com/hrydgard/ppsspp/releases"
+    }
+  ],
+  "plugin_version": "192eadf806b6"
 }

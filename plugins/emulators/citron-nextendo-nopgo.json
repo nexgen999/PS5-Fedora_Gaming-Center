@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "id": "citron-nextendo-nopgo",
+  "kind": "emulator",
+  "name": "Citron Nextendo (NoPGO)",
+  "publisher": "Nextendo Network",
+  "description": "Émulateur Nintendo Switch (fourche de Citron), build sans PGO : compatible avec les processeurs anciens.",
+  "description_en": "Nintendo Switch emulator (Citron fork), build without PGO: works on older CPUs.",
+  "category": "nintendo",
+  "systems": [
+    "Nintendo Switch"
+  ],
+  "homepage": "https://nextendo.network/download",
+  "repo": "NextendoNetwork/citron-nextendo",
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "git.nextendo.network",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "linux-x86_64-use-nopgo\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "Citron-Nextendo-NoPGO.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/citron",
+    "data": null,
+    "bios": "~/.local/share/citron/keys"
+  },
+  "bios": {
+    "required": true,
+    "files": [
+      {
+        "path": "prod.keys",
+        "sha256": null,
+        "note": "Clés Switch extraites de votre console."
+      }
+    ],
+    "notes_fr": "Placez vos clés Switch dans le dossier keys de Citron. Aucune clé n'est distribuée.",
+    "notes_en": "Place your Switch keys in Citron's keys folder. No key is distributed."
+  },
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "links": [
+    {
+      "label": "Téléchargements officiels",
+      "label_en": "Official downloads",
+      "url": "https://nextendo.network/download"
+    },
+    {
+      "label": "Releases Citron Nextendo",
+      "label_en": "Citron Nextendo releases",
+      "url": "https://git.nextendo.network/NextendoNetwork/citron-nextendo/releases"
+    }
+  ],
+  "plugin_version": "31a206f71920"
+}

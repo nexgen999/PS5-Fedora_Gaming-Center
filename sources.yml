@@ -188,11 +188,22 @@ apps:
     repo: hrydgard/ppsspp
     license: GPL-2.0
     flatpak_id: org.ppsspp.PPSSPP
-    asset_pattern: '\.AppImage$'
+    # PPSSPP 2.0 et suivants : AppImage Linux x86_64 (aarch64 exclu).
+    asset_pattern: 'anylinux-x86_64\.AppImage$'
     mode: appimage
     binary_name: PPSSPP.AppImage
     desktop_categories: "Game;Emulator;"
     mirror: true
+    links:
+      - label: "Site officiel"
+        label_en: "Official site"
+        url: https://www.ppsspp.org/
+      - label: "Téléchargements"
+        label_en: "Downloads"
+        url: https://www.ppsspp.org/download/
+      - label: "Releases GitHub"
+        label_en: "GitHub releases"
+        url: https://github.com/hrydgard/ppsspp/releases
     dirs:
       config: "~/.config/ppsspp"
       data: null
@@ -557,6 +568,131 @@ apps:
           note: "Clés de titres, optionnelles selon les jeux."
       notes_fr: "Placez prod.keys et title.keys dans le dossier system de Ryubing. Aucune clé n'est distribuée."
       notes_en: "Place prod.keys and title.keys in Ryubing's system folder. No key is distributed."
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: ryujinx-nextendo
+    name: Ryujinx-Nextendo
+    kind: emulator
+    category: nintendo
+    systems: [Nintendo Switch]
+    description: "Émulateur Nintendo Switch (fourche de Ryujinx) relié au réseau Nextendo."
+    description_en: "Nintendo Switch emulator (Ryujinx fork) connected to the Nextendo network."
+    publisher: Nextendo Network
+    homepage: https://nextendo.network/download
+    # Releases sur une instance Forgejo (git.nextendo.network).
+    host: git.nextendo.network
+    repo: NextendoNetwork/Ryujinx-Nextendo
+    license: MIT
+    # L'asset Linux est une archive tar.gz : publish/Ryujinx.sh + publish/Ryujinx
+    # et ses bibliothèques. Le script officiel fixe LANG et appelle gamemoderun.
+    asset_pattern: 'linux-x64\.tar\.gz$'
+    mode: archive
+    binary_name: Ryujinx.sh
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    links:
+      - label: "Téléchargements officiels"
+        label_en: "Official downloads"
+        url: https://nextendo.network/download
+      - label: "Releases Ryujinx-Nextendo"
+        label_en: "Ryujinx-Nextendo releases"
+        url: https://git.nextendo.network/NextendoNetwork/Ryujinx-Nextendo/releases/
+    dirs:
+      config: "~/.config/Ryujinx"
+      data: null
+      bios: "~/.config/Ryujinx/system"
+    bios:
+      required: true
+      files:
+        - path: "prod.keys"
+          sha256: null
+          note: "Clés Switch extraites de votre console."
+        - path: "title.keys"
+          sha256: null
+          note: "Clés de titres, optionnelles selon les jeux."
+      notes_fr: "Placez prod.keys et title.keys dans le dossier system de Ryujinx-Nextendo. Aucune clé n'est distribuée."
+      notes_en: "Place prod.keys and title.keys in Ryujinx-Nextendo's system folder. No key is distributed."
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: citron-nextendo
+    name: Citron Nextendo
+    kind: emulator
+    category: nintendo
+    systems: [Nintendo Switch]
+    description: "Émulateur Nintendo Switch (fourche de Citron) relié au réseau Nextendo, build optimisé (PGO)."
+    description_en: "Nintendo Switch emulator (Citron fork) connected to the Nextendo network, optimized build (PGO)."
+    publisher: Nextendo Network
+    homepage: https://nextendo.network/download
+    # Releases sur une instance Forgejo (git.nextendo.network). Le tag ne
+    # change pas : la version affichée prend la date de publication.
+    host: git.nextendo.network
+    repo: NextendoNetwork/citron-nextendo
+    license: GPL-3.0
+    # Build x86_64_v3 = version normale (optimisations PGO).
+    asset_pattern: 'linux-x86_64_v3\.AppImage$'
+    rolling: true
+    mode: appimage
+    binary_name: Citron-Nextendo.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    links:
+      - label: "Téléchargements officiels"
+        label_en: "Official downloads"
+        url: https://nextendo.network/download
+      - label: "Releases Citron Nextendo"
+        label_en: "Citron Nextendo releases"
+        url: https://git.nextendo.network/NextendoNetwork/citron-nextendo/releases
+    dirs:
+      config: "~/.config/citron"
+      data: null
+      bios: "~/.local/share/citron/keys"
+    bios:
+      required: true
+      files:
+        - path: "prod.keys"
+          sha256: null
+          note: "Clés Switch extraites de votre console."
+      notes_fr: "Placez vos clés Switch dans le dossier keys de Citron. Aucune clé n'est distribuée."
+      notes_en: "Place your Switch keys in Citron's keys folder. No key is distributed."
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: citron-nextendo-nopgo
+    name: Citron Nextendo (NoPGO)
+    kind: emulator
+    category: nintendo
+    systems: [Nintendo Switch]
+    description: "Émulateur Nintendo Switch (fourche de Citron), build sans PGO : compatible avec les processeurs anciens."
+    description_en: "Nintendo Switch emulator (Citron fork), build without PGO: works on older CPUs."
+    publisher: Nextendo Network
+    homepage: https://nextendo.network/download
+    host: git.nextendo.network
+    repo: NextendoNetwork/citron-nextendo
+    license: GPL-3.0
+    asset_pattern: 'linux-x86_64-use-nopgo\.AppImage$'
+    rolling: true
+    mode: appimage
+    binary_name: Citron-Nextendo-NoPGO.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    links:
+      - label: "Téléchargements officiels"
+        label_en: "Official downloads"
+        url: https://nextendo.network/download
+      - label: "Releases Citron Nextendo"
+        label_en: "Citron Nextendo releases"
+        url: https://git.nextendo.network/NextendoNetwork/citron-nextendo/releases
+    dirs:
+      config: "~/.config/citron"
+      data: null
+      bios: "~/.local/share/citron/keys"
+    bios:
+      required: true
+      files:
+        - path: "prod.keys"
+          sha256: null
+          note: "Clés Switch extraites de votre console."
+      notes_fr: "Placez vos clés Switch dans le dossier keys de Citron. Aucune clé n'est distribuée."
+      notes_en: "Place your Switch keys in Citron's keys folder. No key is distributed."
     hooks: {post_install: null, pre_uninstall: null}
 
   - id: lichii

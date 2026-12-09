@@ -336,7 +336,12 @@ def fetch_release(repo: str, include_prerelease: bool, token: str | None) -> dic
     return release
 
 
-def fetch_release_any(app: dict, include_prerelease: bool, token: str | None) -> dict:
+def fetch_release_any(
+    app: dict,
+    include_prerelease: bool,
+    token: str | None,
+    pattern: str | None = None,
+) -> dict:
     """Dernière release publiée, sur GitHub ou sur une instance Forgejo/Gitea."""
     host = str(app.get("host") or "github.com").strip()
     repo = str(app.get("repo") or "")
@@ -351,6 +356,12 @@ def fetch_release_any(app: dict, include_prerelease: bool, token: str | None) ->
     if not include_prerelease:
         stable = [release for release in published if not release.get("prerelease")]
         published = stable or published
+    # Une même instance publie plusieurs releases (Windows, Linux, macOS) :
+    # on prend la plus récente qui contient un asset correspondant au motif.
+    if pattern:
+        for release in published:
+            if pick_asset(release, pattern) is not None:
+                return release
     # Les releases de CI n'ont souvent aucun asset : on garde la plus récente.
     for release in published:
         if release.get("assets"):
@@ -703,7 +714,9 @@ def sync_app(
         }
     else:
         try:
-            release = fetch_release_any(app, include_prerelease, options.token)
+            release = fetch_release_any(
+                app, include_prerelease, options.token, app.get("asset_pattern")
+            )
         except urllib.error.HTTPError as error:
             if error.code == 404:
                 if existing:

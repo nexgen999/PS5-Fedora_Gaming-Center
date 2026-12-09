@@ -3,6 +3,23 @@
 All notable versions of **PS5 Fedora - Gaming Center**.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.0] - 2026-12-09
+
+### Added
+
+- Ryujinx-Nextendo: installs from the official `.tar.gz` archive, with
+  automatic extraction and a desktop shortcut.
+- Citron Nextendo, in two builds: optimized (PGO) and NoPGO for older CPUs.
+- Icons: Ryujinx-Nextendo and Citron Nextendo.
+- Official links on the PPSSPP page (site, downloads, releases).
+
+### Changed
+
+- PPSSPP follows version 2.0: the Linux x86_64 AppImage is picked explicitly
+  (the aarch64 AppImage is ignored).
+- On Forgejo/Gitea instances, the chosen release is the newest one that holds a
+  file matching the expected pattern.
+
 ## [0.2.9] - 2026-12-09
 
 ### Added

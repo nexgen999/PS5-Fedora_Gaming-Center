@@ -93,6 +93,20 @@
       "sha256": "901be0cda1ac0b2e3a6640f8e5f2a85adcc0dbc69f2f1f10280e3bbd3be799a5"
     },
     {
+      "id": "citron-nextendo",
+      "kind": "emulator",
+      "path": "plugins/emulators/citron-nextendo.json",
+      "plugin_version": "1781c974ccf7",
+      "sha256": "d7d411004753dd6042650635646e0188e3d369e72e50562962954c26f809c971"
+    },
+    {
+      "id": "citron-nextendo-nopgo",
+      "kind": "emulator",
+      "path": "plugins/emulators/citron-nextendo-nopgo.json",
+      "plugin_version": "31a206f71920",
+      "sha256": "1f994a416bd70e4d62ce9630caf43514ad2a040a16771bfe04318ae1e5670856"
+    },
+    {
       "id": "desmume",
       "kind": "emulator",
       "path": "plugins/emulators/desmume.json",
@@ -383,8 +397,8 @@
       "id": "ppsspp",
       "kind": "emulator",
       "path": "plugins/emulators/ppsspp.json",
-      "plugin_version": "dd706dd0efee",
-      "sha256": "730466a8bf617a21e829d31916320e5f02213c98295cb029590866a494504f5e"
+      "plugin_version": "192eadf806b6",
+      "sha256": "a3a41c82d236181bf208493124f1ea5af31c70808e3b549861507eb7e431be07"
     },
     {
       "id": "protonplus",
@@ -441,6 +455,13 @@
       "path": "plugins/emulators/ryubing.json",
       "plugin_version": "71c12bdf11c8",
       "sha256": "dfb9bafe16adeaa66cf536d0fc6f6fe3a1421c781651102080633599f25ca23c"
+    },
+    {
+      "id": "ryujinx-nextendo",
+      "kind": "emulator",
+      "path": "plugins/emulators/ryujinx-nextendo.json",
+      "plugin_version": "bc724cb3fed4",
+      "sha256": "f3b0d4029b7e11bf7e28a80e4492c5f0ad1f90029991f79e70f6b1022fa22100"
     },
     {
       "id": "sameboy",
