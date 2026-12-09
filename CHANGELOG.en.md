@@ -3,6 +3,17 @@
 All notable versions of **PS5 Fedora - Gaming Center**.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.7] - 2026-12-09
+
+### Changed
+
+- App page: one single column, easier to read.
+- New "Information" page: GitHub and official links, license, technical
+  details and BIOS files.
+- The "Download" button is replaced by one button per available format
+  (AppImage, archive, Flatpak), with the source shown.
+- A progress bar in the app page shows the download and the install.
+
 ## [0.3.6] - 2026-12-09
 
 ### Added

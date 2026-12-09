@@ -278,6 +278,78 @@ def install_choices(window, plugin) -> list[tuple[str, str, str, str]]:
     return choices
 
 
+class ProgressView:
+    """Barre de progression d'une installation : téléchargement puis pose."""
+
+    def __init__(self) -> None:
+        self.group = group(T("detail.progress"))
+        self.status = Gtk.Label(label=T("detail.waiting"), xalign=0, wrap=True)
+        self.status.add_css_class("heading")
+        self.detail = Gtk.Label(label="", xalign=0, wrap=True)
+        self.detail.add_css_class("caption")
+        self.detail.add_css_class("dim-label")
+        self.bar = Gtk.ProgressBar(show_text=False)
+        self.bar.set_margin_top(6)
+
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        box.set_margin_top(10)
+        box.set_margin_bottom(12)
+        box.set_margin_start(12)
+        box.set_margin_end(12)
+        box.append(self.status)
+        box.append(self.detail)
+        box.append(self.bar)
+        self.group.add(box)
+        self.group.set_visible(False)
+        self._timer = 0
+        self._total: int | None = None
+
+    def start(self, label: str) -> None:
+        self.group.set_visible(True)
+        self.status.set_label(label)
+        self.detail.set_label("")
+        self._total = None
+        self.bar.set_fraction(0.0)
+        if not self._timer:
+            self._timer = GLib.timeout_add(120, self._pulse)
+
+    def _pulse(self) -> bool:
+        if self._total is None:
+            self.bar.pulse()
+        return True
+
+    def update(self, done: int, total) -> None:
+        self._total = int(total) if total else None
+        if self._total:
+            fraction = min(1.0, max(0.0, done / self._total))
+            self.bar.set_fraction(fraction)
+            self.detail.set_label(
+                T(
+                    "detail.download_size",
+                    done=human_size(done),
+                    total=human_size(self._total),
+                    percent=int(fraction * 100),
+                )
+            )
+            if done >= self._total:
+                self.status.set_label(T("detail.installing"))
+        else:
+            self.detail.set_label(T("detail.download_count", done=human_size(done)))
+
+    def finish(self, ok: bool, message: str) -> None:
+        self._stop()
+        self._total = None
+        self.bar.set_fraction(1.0 if ok else 0.0)
+        if message:
+            self.status.set_label(message)
+        self.detail.set_label("")
+
+    def _stop(self) -> None:
+        if self._timer:
+            GLib.source_remove(self._timer)
+            self._timer = 0
+
+
 def install_menu(window, plugin, *, compact: bool = True) -> Gtk.Widget:
     """Bouton « Télécharger » avec le choix AppImage / miroir / Flatpak."""
     update = installer.needs_update(plugin, window.catalog)
@@ -420,17 +492,14 @@ def card(window, plugin) -> Gtk.Widget:
     if plugin.kind != "bios":
         footer.append(install_menu(window, plugin))
     box.append(footer)
-
-    # Le clic sur le texte ouvre la fiche ; les boutons gardent leur action.
-    gesture = Gtk.GestureClick()
-    gesture.connect("released", lambda *_args: window.open_detail(plugin))
-    top.add_controller(gesture)
     return box
 
 
 def flow_grid(window, plugins: list) -> Gtk.FlowBox:
     flow = Gtk.FlowBox()
-    flow.set_selection_mode(Gtk.SelectionMode.NONE)
+    # Sélection simple : c'est elle qui déclenche l'ouverture de la fiche.
+    flow.set_selection_mode(Gtk.SelectionMode.SINGLE)
+    flow.set_activate_on_single_click(True)
     flow.set_homogeneous(True)
     flow.set_valign(Gtk.Align.START)
     flow.set_max_children_per_line(4)
@@ -443,6 +512,15 @@ def flow_grid(window, plugins: list) -> Gtk.FlowBox:
     flow.set_margin_end(18)
     fill_flow(flow, window, plugins)
     return flow
+
+
+def _on_child_activated(flow: Gtk.FlowBox, child: Gtk.FlowBoxChild) -> None:
+    """Ouvre la fiche depuis la carte ; les boutons gardent leur action."""
+    window = getattr(flow, "emu_window", None)
+    plugin = getattr(child, "plugin", None)
+    flow.unselect_all()
+    if window is not None and plugin is not None:
+        window.open_detail(plugin)
 
 
 def fill_flow(flow: Gtk.FlowBox, window, plugins: list) -> None:
@@ -458,8 +536,13 @@ def fill_flow(flow: Gtk.FlowBox, window, plugins: list) -> None:
         child.set_child(wrapper)
         flow.append(child)
         return
+    flow.emu_window = window  # type: ignore[attr-defined]
+    if not getattr(flow, "detail_bound", False):
+        flow.connect("child-activated", _on_child_activated)
+        flow.detail_bound = True  # type: ignore[attr-defined]
     for plugin in plugins:
         child = Gtk.FlowBoxChild()
+        child.plugin = plugin  # type: ignore[attr-defined]
         child.set_child(card(window, plugin))
         flow.append(child)
 

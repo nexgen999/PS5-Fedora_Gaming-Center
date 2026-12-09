@@ -242,6 +242,9 @@ class MainWindow(Adw.ApplicationWindow):
     def open_detail(self, plugin) -> None:
         self.nav.push(detail.build(self, plugin))
 
+    def open_info(self, plugin) -> None:
+        self.nav.push(detail.build_info(self, plugin))
+
     def open_changelog(self) -> None:
         self.nav.push(changelog.build(self))
 
@@ -253,28 +256,45 @@ class MainWindow(Adw.ApplicationWindow):
         toast = Adw.Toast(title=message, timeout=4)
         self.overlay.add_toast(toast)
 
-    def run_task(self, title: str, task, on_done=None) -> None:
+    def run_task(self, title: str, task, on_done=None, progress=None) -> None:
+        """Lance une tâche en fond.
+
+        ``progress`` est la barre affichée dans la page : elle remplace la
+        fenêtre de journal, et reçoit l'avancement du téléchargement.
+        """
         if self.busy:
             self.toast(T("state.busy"))
             return
         self.busy = True
         self.spinner.start()
-        self.open_log_window(title)
+        if progress is None:
+            self.open_log_window(title)
+
+        def report(done: int, total) -> None:
+            GLib.idle_add(progress.update, done, total)
 
         def worker() -> None:
             try:
-                ok, message = task(self.journal)
+                if progress is not None:
+                    ok, message = task(self.journal, report)
+                else:
+                    ok, message = task(self.journal)
             except Exception as exc:  # noqa: BLE001 - remonté dans le journal et le toast
                 self.journal.emit(str(exc), "error")
                 ok, message = False, str(exc)
-            GLib.idle_add(self._finish_task, ok, message, on_done)
+            GLib.idle_add(self._finish_task, ok, message, on_done, progress)
 
         threading.Thread(target=worker, daemon=True).start()
 
-    def _finish_task(self, ok: bool, message: str, on_done) -> bool:
+    def _finish_task(self, ok: bool, message: str, on_done, progress=None) -> bool:
         self.busy = False
         self.spinner.stop()
         self.toast(message)
+        if progress is not None:
+            try:
+                progress.finish(ok, message)
+            except Exception as exc:  # noqa: BLE001
+                self.journal.emit(str(exc), "error")
         if on_done:
             try:
                 on_done(ok, message)
@@ -319,13 +339,20 @@ class MainWindow(Adw.ApplicationWindow):
 
     # ------------------------------------------------------------------ plugins
 
-    def install_from(self, plugin, method: str | None = None, source: str = "mirror") -> None:
+    def install_from(
+        self, plugin, method: str | None = None, source: str = "mirror", progress=None
+    ) -> None:
         """Installe depuis la source et la méthode choisies (AppImage, Flatpak, miroir)."""
 
-        def task(journal):
+        def task(journal, report):
             try:
                 result = installer.install(
-                    plugin, self.catalog, source=source, method=method, journal=journal
+                    plugin,
+                    self.catalog,
+                    source=source,
+                    method=method,
+                    journal=journal,
+                    progress=report,
                 )
                 return result.ok, result.message
             except installer.InstallError as exc:
@@ -336,7 +363,7 @@ class MainWindow(Adw.ApplicationWindow):
                 self.pop_to_root()
                 self.refresh_section()
 
-        self.run_task(T("action.download"), task, after)
+        self.run_task(T("action.download"), task, after, progress=progress)
 
     def quick_install(self, plugin) -> None:
         self.install_from(plugin, plugin.mode, str(self.config.get("source") or "mirror"))

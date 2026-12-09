@@ -42,6 +42,13 @@ APP_CSS = """
 .emu-pill.muted {
     color: alpha(@window_fg_color, 0.55);
 }
+.emu-method {
+    padding: 10px 14px;
+}
+.emu-method image {
+    -gtk-icon-size: 20px;
+    opacity: 0.85;
+}
 .emu-source {
     font-size: smaller;
     color: alpha(@window_fg_color, 0.6);
