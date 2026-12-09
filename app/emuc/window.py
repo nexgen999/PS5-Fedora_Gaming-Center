@@ -12,7 +12,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 gi.require_version("Gdk", "4.0")
 
-from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
+from gi.repository import Adw, Gdk, GLib, Gtk  # noqa: E402
 
 from . import catalog as catalog_module  # noqa: E402
 from . import installer, i18n, launcher, paths, plugins as plugins_module, updater  # noqa: E402
@@ -105,30 +105,10 @@ class MainWindow(Adw.ApplicationWindow):
         self.header_title = Gtk.Label(label=paths.APP_NAME, css_classes=["title"])
         header.set_title_widget(self.header_title)
         header.pack_start(self.spinner)
-
-        search_button = Gtk.ToggleButton(icon_name="system-search-symbolic")
-        search_button.set_tooltip_text(T("search.placeholder"))
-        self.search_button = search_button
-        header.pack_start(search_button)
-
-        menu_button = Gtk.MenuButton(icon_name="open-menu-symbolic")
-        self.menu_button = menu_button
-        self._install_menu()
-        header.pack_end(menu_button)
         box.append(header)
-
-        self.search_entry = Gtk.SearchEntry(placeholder_text=T("search.placeholder"))
-        search_bar = Gtk.SearchBar(child=self.search_entry)
-        search_bar.connect_entry(self.search_entry)
-        search_button.bind_property(
-            "active", search_bar, "search-mode-enabled", 2
-        )
-        self.search_entry.connect("search-changed", lambda *_: self.sidebar_list.invalidate_filter())
-        box.append(search_bar)
 
         self.sidebar_list = Gtk.ListBox(css_classes=["navigation-sidebar"])
         self.sidebar_list.set_selection_mode(Gtk.SelectionMode.SINGLE)
-        self.sidebar_list.set_filter_func(self._filter_row)
         self.sidebar_list.connect("row-activated", self._on_row_activated)
 
         previous_group = 1
@@ -157,36 +137,6 @@ class MainWindow(Adw.ApplicationWindow):
         scroll = Gtk.ScrolledWindow(child=self.sidebar_list, hexpand=True, vexpand=True)
         box.append(scroll)
         return Adw.NavigationPage(child=box, title=paths.APP_NAME)
-
-    def _install_menu(self) -> None:
-        if not getattr(self, "_actions_ready", False):
-            for name, callback in (
-                ("check", lambda *_: self.check_app_update()),
-                ("journal", lambda *_: self.open_log_window()),
-                ("quit", lambda *_: self.get_application().quit()),
-            ):
-                action = Gio.SimpleAction.new(name, None)
-                action.connect("activate", callback)
-                self.add_action(action)
-            self._actions_ready = True
-
-        menu = Gio.Menu()
-        menu.append(T("menu.check"), "win.check")
-        menu.append(T("menu.journal"), "win.journal")
-        menu.append(T("menu.quit"), "win.quit")
-        self.menu_model = menu
-        self.menu_button.set_menu_model(menu)
-
-    def _filter_row(self, row: Gtk.ListBoxRow) -> bool:
-        query = self.search_entry.get_text().strip().lower()
-        if not query:
-            return True
-        if getattr(row, "is_separator", False):
-            return False
-        section_id = getattr(row, "section_id", "")
-        label_key = getattr(row, "label_key", "")
-        title = T(label_key).lower() if label_key else ""
-        return query in title or query in section_id
 
     def _on_row_activated(self, _list_box, row: Gtk.ListBoxRow) -> None:
         section_id = getattr(row, "section_id", None)
@@ -328,13 +278,10 @@ class MainWindow(Adw.ApplicationWindow):
 
     def _apply_language(self) -> None:
         self.header_title.set_label(paths.APP_NAME)
-        self.search_entry.set_placeholder_text(T("search.placeholder"))
-        self.search_button.set_tooltip_text(T("search.placeholder"))
         for section in SECTIONS:
             row = self.sidebar_rows.get(section.id)
             if row is not None:
                 row.set_title(T(section.label_key) or section.id)
-        self._install_menu()
         self._select_section(self.active_section)
 
     # ------------------------------------------------------------------ plugins

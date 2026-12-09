@@ -3,6 +3,19 @@
 All notable versions of **PS5 Fedora - Gaming Center**.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.8] - 2026-12-09
+
+### Added
+
+- A search field at the top of the Emulators, PC / Gaming and Utilities
+  pages: type an app name to filter the grid.
+
+### Changed
+
+- The sidebar is simpler: the magnifier that only searched a section and the
+  three-line menu are removed. All app management is already on the home
+  page.
+
 ## [0.3.7] - 2026-12-09
 
 ### Changed

@@ -3,6 +3,19 @@
 Toutes les versions notables de **PS5 Fedora - Gaming Center**.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.3.8] - 2026-12-09
+
+### Ajouté
+
+- Champ de recherche en haut des pages Émulateurs, PC / Gaming et
+  Utilitaires : tape le nom d'une application pour filtrer la grille.
+
+### Modifié
+
+- La barre latérale est plus simple : la loupe qui ne cherchait qu'une
+  section et le menu à trois traits sont retirés. Toute la gestion de
+  l'application est déjà dans l'accueil.
+
 ## [0.3.7] - 2026-12-09
 
 ### Modifié

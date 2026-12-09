@@ -43,8 +43,16 @@ def preferences_page() -> Adw.PreferencesPage:
     return Adw.PreferencesPage()
 
 
-def page(title: str, content: Gtk.Widget, subtitle: str = "") -> Adw.NavigationPage:
-    """Page de navigation avec barre de titre : bouton retour et boutons de fenêtre."""
+def page(
+    title: str,
+    content: Gtk.Widget,
+    subtitle: str = "",
+    end_widgets: list[Gtk.Widget] | None = None,
+) -> Adw.NavigationPage:
+    """Page de navigation avec barre de titre : bouton retour et boutons de fenêtre.
+
+    ``end_widgets`` place des widgets à droite de la barre de titre (recherche).
+    """
     toolbar = Adw.ToolbarView()
     header = Adw.HeaderBar()
     # Boutons de fenêtre explicites : fermer, réduire et agrandir sont toujours
@@ -60,6 +68,8 @@ def page(title: str, content: Gtk.Widget, subtitle: str = "") -> Adw.NavigationP
         label = Gtk.Label(label=title)
         label.add_css_class("title")
         header.set_title_widget(label)
+    for widget in end_widgets or []:
+        header.pack_end(widget)
     toolbar.add_top_bar(header)
     toolbar.set_content(content)
     return Adw.NavigationPage(child=toolbar, title=title)
@@ -523,11 +533,13 @@ def _on_child_activated(flow: Gtk.FlowBox, child: Gtk.FlowBoxChild) -> None:
         window.open_detail(plugin)
 
 
-def fill_flow(flow: Gtk.FlowBox, window, plugins: list) -> None:
+def fill_flow(flow: Gtk.FlowBox, window, plugins: list, empty_text: str = "") -> None:
     while flow.get_first_child() is not None:
         flow.remove(flow.get_first_child())
     if not plugins:
-        empty = Gtk.Label(label=T("store.empty"), margin_top=24, margin_bottom=24)
+        empty = Gtk.Label(
+            label=empty_text or T("store.empty"), margin_top=24, margin_bottom=24
+        )
         empty.add_css_class("dim-label")
         child = Gtk.FlowBoxChild()
         # Un FlowBoxChild ne peut pas être vide : on emballe le message.
