@@ -13,7 +13,7 @@
     var link = document.querySelector('link[href$="css/emu-center.css"]');
     if (link) {
       return new URL(link.getAttribute("href"), document.baseURI).pathname
-        .replace(/css\/fedora\.css$/, "")
+        .replace(/css\/[^/]+\.css$/, "")
         .replace(/\/$/, "");
     }
     return "";
