@@ -28,12 +28,18 @@ FAMILIES = [
 ]
 
 # Groupes de la catégorie PC. Tout pcapp / outil non listé va dans « Autres ».
+FRONTENDS_PC = [
+    "universe",
+    "lutris",
+    "heroic",
+    "fightcade",
+    "quiver",
+    "recomplauncher",
+]
+
 LAUNCHERS = [
     "steam",
     "epic-games",
-    "heroic",
-    "lutris",
-    "universe",
     "minigalaxy",
     "itch",
     "sober",
@@ -244,6 +250,7 @@ def main() -> None:
     write("emulation/frontends.en.md", "\n".join(en))
 
     # --- PC ----------------------------------------------------------------
+    frontends_pc = [app for app in pc_apps if app["id"] in FRONTENDS_PC]
     launchers = [app for app in pc_apps if app["id"] in LAUNCHERS]
     proton = [app for app in pc_apps if app["id"] in PROTON]
     others = [
@@ -251,11 +258,24 @@ def main() -> None:
         for app in pc_apps
         if app["id"] not in LAUNCHERS and app["id"] not in PROTON
     ]
-    missing = {app_id for app_id in LAUNCHERS + PROTON if app_id not in pc_ids}
+    missing = {
+        app_id
+        for app_id in FRONTENDS_PC + LAUNCHERS + PROTON
+        if app_id not in pc_ids
+    }
     if missing:
         print(f"attention : identifiants absents de sources.yml : {sorted(missing)}")
 
     pc_pages = [
+        (
+            "pc/frontends.md",
+            "Front-ends PC",
+            "PC front-ends",
+            "Front-ends qui rassemblent les jeux PC et les recomps, puis lancent "
+            "les émulateurs.",
+            "Front-ends that gather PC games and recomps, then start the emulators.",
+            frontends_pc,
+        ),
         (
             "pc/launcher.md",
             "Launchers",

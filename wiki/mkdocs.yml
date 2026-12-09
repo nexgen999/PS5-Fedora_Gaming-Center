@@ -33,6 +33,7 @@ nav:
     - "Émulateurs": emulation/emulateurs.md
     - "Front-ends émulateur": emulation/frontends.md
   - "PC":
+    - "Front-ends PC": pc/frontends.md
     - "Launchers": pc/launcher.md
     - "Proton": pc/proton.md
     - "Autres": pc/autre.md
@@ -64,6 +65,7 @@ plugins:
             "Émulateurs": "Emulators"
             "Front-ends émulateur": "Emulator front-ends"
             "PC": "PC"
+            "Front-ends PC": "PC front-ends"
             "Launchers": "Launchers"
             "Proton": "Proton"
             "Autres": "Other"

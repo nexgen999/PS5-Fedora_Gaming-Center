@@ -3,6 +3,20 @@
 Toutes les versions notables de **PS5 Fedora - Gaming Center**.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.3.6] - 2026-12-09
+
+### Ajouté
+
+- Quiver Launcher, lanceur de portages PC, de recomps et de recréations de
+  jeux consoles (AppImage).
+- RecompLauncher, lanceur de recomps PC (AppImage ; releases en bêta).
+- Icônes : quiver, recomplauncher.
+
+### Modifié
+
+- Wiki : nouvelle page « Front-ends PC » (FR et EN). Lutris, Heroic,
+  Universe et Fightcade y sont regroupés.
+
 ## [0.3.5] - 2026-12-09
 
 ### Ajouté

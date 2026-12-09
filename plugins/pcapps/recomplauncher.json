@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "id": "recomplauncher",
+  "kind": "pcapp",
+  "name": "RecompLauncher",
+  "publisher": "elripalda",
+  "description": "Lanceur de recomps PC : trouve, installe, met à jour et lance les portages natifs de jeux consoles.",
+  "description_en": "PC recomp launcher: finds, installs, updates and plays native ports of console games.",
+  "category": "pcapp",
+  "systems": [],
+  "homepage": "https://recomplauncher.com/",
+  "repo": "elripalda/RecompLauncher",
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "_amd64\\.AppImage$",
+    "include_prerelease": true
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "RecompLauncher.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": null,
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "links": [
+    {
+      "label": "Site officiel",
+      "label_en": "Official site",
+      "url": "https://recomplauncher.com/"
+    },
+    {
+      "label": "Releases GitHub (AppImage, DEB, Arch)",
+      "label_en": "GitHub releases (AppImage, DEB, Arch)",
+      "url": "https://github.com/elripalda/RecompLauncher/releases"
+    }
+  ],
+  "plugin_version": "b86f5cde5e16"
+}

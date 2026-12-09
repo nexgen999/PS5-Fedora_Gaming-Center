@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "id": "quiver",
+  "kind": "pcapp",
+  "name": "Quiver Launcher",
+  "publisher": "Quiver Launcher",
+  "description": "Lanceur de portages PC, recomps et recréations de jeux consoles, avec un catalogue communautaire.",
+  "description_en": "Launcher for PC ports, recomps and recreations of console games, with a community catalog.",
+  "category": "pcapp",
+  "systems": [],
+  "homepage": "https://quiverlauncher.com/",
+  "repo": "QuiverLauncher/quiver-launcher",
+  "license": "MIT",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "_amd64\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "QuiverLauncher.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": null,
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "links": [
+    {
+      "label": "Site officiel",
+      "label_en": "Official site",
+      "url": "https://quiverlauncher.com/"
+    },
+    {
+      "label": "Releases GitHub (AppImage, Flatpak, APK)",
+      "label_en": "GitHub releases (AppImage, Flatpak, APK)",
+      "url": "https://github.com/QuiverLauncher/quiver-launcher/releases"
+    }
+  ],
+  "plugin_version": "b7c25b92c006"
+}

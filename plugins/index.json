@@ -513,6 +513,20 @@
       "sha256": "d849078a2d1b4b5fe7a4797d927dd3a5242e05f56729d2b043310d6e4d2ff9f6"
     },
     {
+      "id": "quiver",
+      "kind": "pcapp",
+      "path": "plugins/pcapps/quiver.json",
+      "plugin_version": "b7c25b92c006",
+      "sha256": "84ab0d05a688d9c3b272ba68a1fd722b3f7d9f4358f9a6a077a01050bf19791a"
+    },
+    {
+      "id": "recomplauncher",
+      "kind": "pcapp",
+      "path": "plugins/pcapps/recomplauncher.json",
+      "plugin_version": "b86f5cde5e16",
+      "sha256": "099ce06612f8e0f1987f61ea806a2cca2916499169897d9886adb75b3f896698"
+    },
+    {
       "id": "reemu",
       "kind": "frontend",
       "path": "plugins/frontends/reemu.json",

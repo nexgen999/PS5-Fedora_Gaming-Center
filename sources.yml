@@ -1830,6 +1830,59 @@ apps:
     mirror: true
     dirs: {config: "~/.config/universe", data: null, bios: null}
 
+  - id: quiver
+    name: Quiver Launcher
+    kind: pcapp
+    category: pcapp
+    systems: []
+    description: "Lanceur de portages PC, recomps et recréations de jeux consoles, avec un catalogue communautaire."
+    description_en: "Launcher for PC ports, recomps and recreations of console games, with a community catalog."
+    publisher: Quiver Launcher
+    homepage: https://quiverlauncher.com/
+    repo: QuiverLauncher/quiver-launcher
+    license: MIT
+    # AppImage Linux x86_64 de la release stable.
+    asset_pattern: '_amd64\.AppImage$'
+    mode: appimage
+    binary_name: QuiverLauncher.AppImage
+    desktop_categories: "Game;"
+    mirror: true
+    links:
+      - label: "Site officiel"
+        label_en: "Official site"
+        url: https://quiverlauncher.com/
+      - label: "Releases GitHub (AppImage, Flatpak, APK)"
+        label_en: "GitHub releases (AppImage, Flatpak, APK)"
+        url: https://github.com/QuiverLauncher/quiver-launcher/releases
+    dirs: {config: null, data: null, bios: null}
+
+  - id: recomplauncher
+    name: RecompLauncher
+    kind: pcapp
+    category: pcapp
+    systems: []
+    description: "Lanceur de recomps PC : trouve, installe, met à jour et lance les portages natifs de jeux consoles."
+    description_en: "PC recomp launcher: finds, installs, updates and plays native ports of console games."
+    publisher: elripalda
+    homepage: https://recomplauncher.com/
+    repo: elripalda/RecompLauncher
+    license: GPL-3.0
+    # AppImage Linux x86_64. Les releases actuelles sont des bêtas.
+    asset_pattern: '_amd64\.AppImage$'
+    include_prerelease: true
+    mode: appimage
+    binary_name: RecompLauncher.AppImage
+    desktop_categories: "Game;"
+    mirror: true
+    links:
+      - label: "Site officiel"
+        label_en: "Official site"
+        url: https://recomplauncher.com/
+      - label: "Releases GitHub (AppImage, DEB, Arch)"
+        label_en: "GitHub releases (AppImage, DEB, Arch)"
+        url: https://github.com/elripalda/RecompLauncher/releases
+    dirs: {config: null, data: null, bios: null}
+
   - id: bottles
     name: Bottles
     kind: pcapp

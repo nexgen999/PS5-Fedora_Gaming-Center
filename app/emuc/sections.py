@@ -39,7 +39,11 @@ EMULATOR_FAMILIES = ["sony", "nintendo", "sega", "microsoft", "neogeo", "arcade"
 # Sous-groupes de la section « Applications PC / Gaming » :
 # (clé, clé de traduction, identifiants des logiciels).
 PCAPP_GROUPS: list[tuple[str, str, tuple[str, ...]]] = [
-    ("frontends", "pcapps.frontends", ("universe", "lutris", "heroic", "fightcade")),
+    (
+        "frontends",
+        "pcapps.frontends",
+        ("universe", "lutris", "heroic", "fightcade", "quiver", "recomplauncher"),
+    ),
     ("launchers", "pcapps.launchers", ("steam", "epic-games", "itch", "minigalaxy")),
     ("proton", "pcapps.proton", ("protonup-qt", "protonplus")),
 ]
