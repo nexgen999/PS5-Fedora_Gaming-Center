@@ -28,7 +28,6 @@ from .pages import (  # noqa: E402
     home,
     installed as installed_page,
     journalpage,
-    store,
 )
 from .sections import KIND_SECTIONS, SECTIONS  # noqa: E402
 
@@ -208,8 +207,6 @@ class MainWindow(Adw.ApplicationWindow):
             )
         if section_id == "home":
             return home.build(self)
-        if section_id == "store":
-            return store.build(self)
         if section_id == "installed":
             return installed_page.build(self)
         if section_id == "bios":

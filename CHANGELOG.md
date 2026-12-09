@@ -14,6 +14,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ### Modifié
 
+- L'entrée « Découvrir » quitte la barre latérale : chaque application
+  reste dans sa catégorie.
 - PC / Gaming : des filtres en haut de page (« Tout », « Front-ends »,
   « Launchers », « Proton ») remplacent les sous-titres de groupe.
 - La catégorie « Front-ends » quitte la barre latérale. Les front-ends sont

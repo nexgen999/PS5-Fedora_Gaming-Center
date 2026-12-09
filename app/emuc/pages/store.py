@@ -1,4 +1,4 @@
-"""Découvrir : store visuel façon Bazaar, avec filtres par catégorie."""
+"""Page en grille (cartes avec filtres), partagée par les catégories."""
 
 from __future__ import annotations
 
@@ -11,17 +11,6 @@ from gi.repository import Adw, Gtk  # noqa: E402
 
 from ..i18n import T  # noqa: E402
 from . import common  # noqa: E402
-
-# Ordre d'affichage des catégories dans le store.
-KIND_ORDER = {"emulator": 0, "frontend": 1, "pcapp": 2, "bios": 3, "tool": 4}
-KIND_LABELS = {
-    "emulator": "section.emulators",
-    "frontend": "section.frontends",
-    "pcapp": "section.pcapps",
-    "bios": "section.bios",
-    "tool": "section.tools",
-}
-
 
 def grid_page(
     window,
@@ -56,22 +45,3 @@ def grid_page(
     scroller = Gtk.ScrolledWindow(vexpand=True, hexpand=True)
     scroller.set_child(body)
     return common.page(title, scroller, subtitle)
-
-
-def build(window) -> Adw.NavigationPage:
-    entries = sorted(
-        window.plugins.values(),
-        key=lambda plugin: (KIND_ORDER.get(plugin.kind, 9), plugin.name.lower()),
-    )
-    present = {plugin.kind for plugin in entries}
-    filters = [("all", T("store.all"))]
-    filters += [
-        (kind, T(label)) for kind, label in KIND_LABELS.items() if kind in present
-    ]
-    return grid_page(
-        window,
-        T("store.title"),
-        T("store.subtitle", count=len(entries)),
-        entries,
-        filters=filters,
-    )
