@@ -1,28 +1,30 @@
 ---
-title: Bienvenue
-order: 1
+title: Accueil
 ---
 
-**PS5 Fedora - Gaming Center** rassemble au même endroit l'installation, la mise à
-jour et la configuration de vos **émulateurs**, **front-ends**, **BIOS**, **jeux PC**
-et **utilitaires** sous Fedora.
+<p align="center">
+  <img src="assets/logo.png" width="160" alt="PS5 Fedora - Gaming Center">
+</p>
 
-L'application reprend l'interface de **PS5 Fedora Manager** (GTK4 / Libadwaita) : une
-barre latérale par catégorie, un store en cartes, un journal en direct et des mises à
-jour depuis l'interface. Chaque logiciel est décrit par un plugin généré depuis
-`sources.yml`, et les binaires sont récupérés depuis les dépôts upstream puis mirrorés
-dans les releases du projet : ils restent donc disponibles même si un dépôt amont
-disparaît.
+<h1 align="center">PS5 Fedora - Gaming Center</h1>
+
+<p align="center"><b>Le store gaming de Fedora : émulateurs, front-ends, jeux PC et utilitaires.</b></p>
+
+Gaming Center installe, met à jour et désinstalle vos logiciels de jeu sous Fedora,
+depuis une seule fenêtre.
+
+- **Installer** : AppImage, Flatpak ou archive, toujours disponible dans nos releases.
+- **Lancer et mettre à jour** : la version installée est comparée à celle du catalogue.
+- **Désinstaller** : chaque logiciel se retire depuis l'application.
 
 !!! info "ROM et BIOS"
-    Gaming Center ne distribue **aucune ROM, ISO, BIOS ni firmware**. Les fichiers
-    de BIOS sont fournis par l'utilisateur ; l'application vérifie simplement
-    leur présence.
+    Gaming Center ne distribue **aucune ROM, ISO, BIOS ni firmware**.
+    Les fichiers BIOS viennent de votre propre console.
 
 ## Commencer
 
 - [Installer Gaming Center](installation/installation.md)
-- [Découvrir l'interface](utilisation/interface.md)
-- [Voir l'inventaire du catalogue](catalogue/inventaire.md)
-- [Comprendre le catalogue et les plugins](catalogue/fonctionnement.md)
-- [Suivre les notes de version](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/blob/main/CHANGELOG.md)
+- [Voir les émulateurs](emulation/emulateurs.md)
+- [Voir les front-ends](emulation/frontends.md)
+- [Parcourir le catalogue complet](catalogue/inventaire.md)
+- [Lire le journal des versions](changelog.md)

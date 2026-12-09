@@ -1,0 +1,26 @@
+---
+title: Other
+---
+
+<!-- Page générée par tools/wiki_categories.py : ne pas éditer à la main. -->
+
+# Other
+
+PC tools and applications from the catalogue.
+
+| Icon | Application | Console | Available formats | Repository |
+| --- | --- | --- | --- | --- |
+| <img src="../../assets/icons/boxbuddy.png" width="40" alt=""> | **BoxBuddy**<br><small>Manage Distrobox containers graphically.</small> | — | [Flatpak](https://flathub.org/apps/io.github.dvlv.boxbuddyrs) | [Site](https://github.com/Dvlv/BoxBuddyRS) |
+| <img src="../../assets/icons/chiaki-ng.png" width="40" alt=""> | **chiaki-ng**<br><small>PlayStation 4 and 5 Remote Play on Linux.</small> | PS5, PS4 | [Flatpak](https://flathub.org/apps/io.github.streetpea.Chiaki4deck) | [Site](https://streetpea.github.io/chiaki-ng/) |
+| <img src="../../assets/icons/discord.png" width="40" alt=""> | **Discord**<br><small>Voice chat and gaming communities.</small> | — | [Flatpak](https://flathub.org/apps/com.discordapp.Discord) | [Site](https://discord.com/) |
+| <img src="../../assets/icons/dsmaster.png" width="40" alt=""> | **DSMaster**<br><small>DualSense controller manager and virtual gamepad (Xbox 360, DualShock 4, DualSense).</small> | — | Archive (tar.gz) | [Repository](https://github.com/tassak-dozu/DSMaster) |
+| <img src="../../assets/icons/fightcade.png" width="40" alt=""> | **Fightcade**<br><small>Play arcade classics online.</small> | Arcade | [Flatpak](https://flathub.org/apps/com.fightcade.Fightcade) | [Site](https://www.fightcade.com/) |
+| <img src="../../assets/icons/flatseal.png" width="40" alt=""> | **Flatseal**<br><small>Manage Flatpak application permissions.</small> | — | [Flatpak](https://flathub.org/apps/com.github.tchx84.Flatseal) | [Site](https://github.com/tchx84/Flatseal) |
+| — | **Ludusavi**<br><small>Game save backup and restore.</small> | — | Archive (tar.gz) | [Repository](https://github.com/mtkennerly/ludusavi) |
+| <img src="../../assets/icons/modloader64.png" width="40" alt=""> | **ModLoader64**<br><small>Network-capable mod loading for Nintendo 64 games.</small> | N64 | [Flatpak](https://flathub.org/apps/com.hylianmodding.modloader64) | [Site](https://modloader64.com/) |
+| <img src="../../assets/icons/obs-studio.png" width="40" alt=""> | **OBS Studio**<br><small>Record and live stream your gameplay.</small> | — | [Flatpak](https://flathub.org/apps/com.obsproject.Studio) | [Site](https://obsproject.com/) |
+| <img src="../../assets/icons/pokemmo.png" width="40" alt=""> | **PokeMMO**<br><small>Multiplayer MMO based on Pokémon games.</small> | NDS, GBA | [Flatpak](https://flathub.org/apps/com.pokemmo.PokeMMO) | [Site](https://pokemmo.com/) |
+| <img src="../../assets/icons/romsieve.png" width="40" alt=""> | **RomSieve**<br><small>1G1R ROM set manager for TOSEC, No-Intro, Redump and MAME (audit, .m3u).</small> | — | Archive (tar.gz) | [Repository](https://github.com/madvintager/RomSieve) |
+| — | **Skyscraper**<br><small>Artwork and metadata scraper for your library.</small> | — | AppImage | [Repository](https://github.com/Gemba/skyscraper) |
+| — | **Steam ROM Manager**<br><small>Adds your emulated games as Steam shortcuts.</small> | — | AppImage | [Repository](https://github.com/SteamGridDB/steam-rom-manager) |
+| <img src="../../assets/icons/warehouse.png" width="40" alt=""> | **Warehouse**<br><small>Inspect and manage installed Flatpak applications.</small> | — | [Flatpak](https://flathub.org/apps/io.github.flattool.Warehouse) | [Site](https://github.com/flattool/warehouse) |

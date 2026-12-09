@@ -28,42 +28,16 @@ extra_javascript:
 
 nav:
   - "Accueil": index.md
-  - "Bienvenue":
-    - "Présentation du projet": bienvenue/presentation.md
-    - "Fonctionnalités": bienvenue/fonctionnalites.md
-    - "Liens utiles": bienvenue/liens-utiles.md
-  - "Installation":
-    - "Prérequis": installation/prerequis.md
-    - "Installer Emu Center": installation/installation.md
-    - "Premier lancement": installation/premier-lancement.md
-    - "Désinstallation": installation/desinstallation.md
-  - "Utilisation":
-    - "L'interface": utilisation/interface.md
-    - "Émulateurs": utilisation/emulateurs.md
-    - "Front-ends": utilisation/frontends.md
-    - "BIOS": utilisation/bios.md
-    - "Utilitaires": utilisation/utilitaires.md
-    - "Dossiers": utilisation/dossiers.md
-  - "Catalogue et plugins":
-    - "Inventaire du catalogue": catalogue/inventaire.md
-    - "Fonctionnement": catalogue/fonctionnement.md
-    - "Ajouter un dépôt": catalogue/ajouter-un-depot.md
-    - "Miroir des assets": catalogue/miroir.md
-    - "Workflow": catalogue/workflow.md
-  - "Plugins":
-    - "Écrire un plugin": plugins/ecrire-un-plugin.md
-    - "Schéma d'un plugin": plugins/schema.md
-    - "Hooks": plugins/hooks.md
-  - "Mises à jour":
-    - "Application": mises-a-jour/application.md
-    - "Catalogue": mises-a-jour/catalogue.md
-    - "Dépannage": mises-a-jour/depannage.md
-  - "FAQ": faq.md
-  - "Contribuer": contribuer.md
-  - "Le wiki":
-    - "Installation du wiki": le-wiki/installation.md
-    - "Personnalisation": le-wiki/personnalisation.md
-    - "Écrire une page": le-wiki/redaction.md
+  - "Installation": installation/installation.md
+  - "Émulation":
+    - "Émulateurs": emulation/emulateurs.md
+    - "Front-ends émulateur": emulation/frontends.md
+  - "PC":
+    - "Launchers": pc/launcher.md
+    - "Proton": pc/proton.md
+    - "Autres": pc/autre.md
+  - "Inventaire du catalogue": catalogue/inventaire.md
+  - "Changelog": changelog.md
 
 plugins:
   - search:
@@ -85,42 +59,16 @@ plugins:
             locale: en
           nav_translations:
             "Accueil": "Home"
-            "Bienvenue": "Welcome"
-            "Présentation du projet": "Project overview"
-            "Fonctionnalités": "Features"
-            "Liens utiles": "Useful links"
             "Installation": "Installation"
-            "Prérequis": "Requirements"
-            "Installer Emu Center": "Installing Emu Center"
-            "Premier lancement": "First launch"
-            "Désinstallation": "Uninstallation"
-            "Utilisation": "Usage"
-            "L'interface": "The interface"
+            "Émulation": "Emulation"
             "Émulateurs": "Emulators"
-            "Front-ends": "Front-ends"
-            "BIOS": "BIOS"
-            "Utilitaires": "Utilities"
-            "Dossiers": "Folders"
-            "Catalogue et plugins": "Catalog and plugins"
+            "Front-ends émulateur": "Emulator front-ends"
+            "PC": "PC"
+            "Launchers": "Launchers"
+            "Proton": "Proton"
+            "Autres": "Other"
             "Inventaire du catalogue": "Catalogue inventory"
-            "Fonctionnement": "How it works"
-            "Ajouter un dépôt": "Adding a repository"
-            "Miroir des assets": "Asset mirror"
-            "Workflow": "Workflow"
-            "Plugins": "Plugins"
-            "Écrire un plugin": "Writing a plugin"
-            "Schéma d'un plugin": "Plugin schema"
-            "Hooks": "Hooks"
-            "Mises à jour": "Updates"
-            "Application": "Application"
-            "Catalogue": "Catalog"
-            "Dépannage": "Troubleshooting"
-            "FAQ": "FAQ"
-            "Contribuer": "Contributing"
-            "Le wiki": "The wiki"
-            "Installation du wiki": "Wiki setup"
-            "Personnalisation": "Customization"
-            "Écrire une page": "Writing a page"
+            "Changelog": "Changelog"
 
   # mkdocs-video doit passer avant glightbox, sinon la vidéo est aussi
   # transformée en lien de lightbox (iframe dans un <a>).
@@ -152,7 +100,11 @@ markdown_extensions:
   - codehilite:
       guess_lang: false
       css_class: codehilite
-  - pymdownx.snippets
+  - pymdownx.snippets:
+      # Le changelog du wiki est le fichier CHANGELOG.md du dépôt :
+      # une seule source, pas de copie à maintenir.
+      base_path: ["..", "../.."]
+      check_paths: true
   - pymdownx.arithmatex:
       generic: true
   - pymdownx.blocks.caption

@@ -78,11 +78,13 @@ jobs:
           fi
           python tools/sync_assets.py "${args[@]}"
 
-      # La page d'inventaire du wiki est générée depuis sources.yml et le
-      # catalogue : on la régénère après chaque synchro pour qu'elle reste juste.
-      - name: Regenerate wiki inventory
+      # Les pages du wiki sont générées depuis sources.yml et le catalogue :
+      # on les régénère après chaque synchro pour qu'elles restent justes.
+      - name: Regenerate wiki pages
         if: ${{ inputs.dry_run != true }}
-        run: python tools/wiki_inventory.py
+        run: |
+          python tools/wiki_inventory.py
+          python tools/wiki_categories.py
 
       - name: Commit catalog and plugins
         if: ${{ inputs.dry_run != true }}
@@ -94,7 +96,8 @@ jobs:
             echo "Aucun changement à committer."
             exit 0
           fi
-          git add sources.yml plugins catalog wiki/docs/catalogue
+          git add sources.yml plugins catalog wiki/docs/catalogue \
+            wiki/docs/emulation wiki/docs/pc wiki/docs/assets/icons
           git commit -m "chore(catalog): sync assets $(date -u +%Y-%m-%d)"
           git push
 

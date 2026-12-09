@@ -1,26 +1,30 @@
 ---
-title: Welcome
-order: 1
+title: Home
 ---
 
-**PS5 Fedora - Gaming Center** brings together the installation, update and
-configuration of your **emulators**, **front-ends**, **BIOS**, **PC games** and
-**utilities** on Fedora.
+<p align="center">
+  <img src="assets/logo.png" width="160" alt="PS5 Fedora - Gaming Center">
+</p>
 
-The application follows the interface of **PS5 Fedora Manager** (GTK4 / Libadwaita):
-a sidebar per category, a card store, a live log and updates from the interface. Each
-app is described by a plugin generated from `sources.yml`, and the binaries are
-fetched from the upstream repositories then mirrored into the project releases: they
-stay available even if an upstream repository disappears.
+<h1 align="center">PS5 Fedora - Gaming Center</h1>
+
+<p align="center"><b>The gaming store for Fedora: emulators, front-ends, PC games and tools.</b></p>
+
+Gaming Center installs, updates and removes your gaming software on Fedora,
+from a single window.
+
+- **Install**: AppImage, Flatpak or archive, always available in our releases.
+- **Run and update**: the installed version is compared with the catalogue.
+- **Uninstall**: each software is removed from the app.
 
 !!! info "ROM and BIOS"
-    Gaming Center distributes **no ROM, ISO, BIOS or firmware**. BIOS files are
-    provided by the user; the app only checks that they are present.
+    Gaming Center does **not** distribute any ROM, ISO, BIOS or firmware.
+    BIOS files come from your own console.
 
 ## Get started
 
-- [Installing Gaming Center](installation/installation.md)
-- [Discover the interface](utilisation/interface.md)
-- [See the catalogue inventory](catalogue/inventaire.md)
-- [Understand the catalog and plugins](catalogue/fonctionnement.md)
-- [Follow the release notes](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/blob/main/CHANGELOG.md)
+- [Install Gaming Center](installation/installation.md)
+- [See the emulators](emulation/emulateurs.md)
+- [See the front-ends](emulation/frontends.md)
+- [Browse the full catalogue](catalogue/inventaire.md)
+- [Read the changelog](changelog.md)
