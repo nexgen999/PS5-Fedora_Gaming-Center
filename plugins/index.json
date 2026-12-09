@@ -110,8 +110,8 @@
       "id": "dolphin",
       "kind": "emulator",
       "path": "plugins/emulators/dolphin.json",
-      "plugin_version": "756305735505",
-      "sha256": "8362be397653c731841703f6307b1ea4f2b040691b790dc70cb10eff48da3888"
+      "plugin_version": "6c2aeeab8ec9",
+      "sha256": "43a1944cb7f1b195a933c53eebc5d529eed283bf76959f458816f56e83dd9881"
     },
     {
       "id": "dosbox",
@@ -411,8 +411,8 @@
       "id": "retroarch",
       "kind": "emulator",
       "path": "plugins/emulators/retroarch.json",
-      "plugin_version": "c298a1ae51e3",
-      "sha256": "96e01c2510a789d72a98693e05e7b3dfde9102ac6d596ca6d412b33e99ec826b"
+      "plugin_version": "5ca81c5efc7d",
+      "sha256": "a1d81db3cae495e1cbd9bf19c4e26140fc2830f43ebeb4a9c33e79bc10659aee"
     },
     {
       "id": "retrodeck",

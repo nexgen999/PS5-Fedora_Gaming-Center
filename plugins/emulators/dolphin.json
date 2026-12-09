@@ -18,8 +18,8 @@
   "mirror": true,
   "source": {
     "host": "github.com",
-    "url": null,
-    "version": null
+    "url": "https://dl.dolphin-emu.org/releases/2609b/dolphin-2609b-x64.AppImage",
+    "version": "2609b"
   },
   "release": {
     "asset_pattern": "\\.AppImage$",
@@ -54,5 +54,37 @@
       "x86_64"
     ]
   },
-  "plugin_version": "756305735505"
+  "links": [
+    {
+      "label": "Téléchargements officiels",
+      "label_en": "Official downloads",
+      "url": "https://dolphin-emu.org/download/"
+    },
+    {
+      "label": "Stable 2609b — AppImage",
+      "label_en": "Stable 2609b — AppImage",
+      "url": "https://dl.dolphin-emu.org/releases/2609b/dolphin-2609b-x64.AppImage"
+    },
+    {
+      "label": "Stable 2609b — Flatpak",
+      "label_en": "Stable 2609b — Flatpak",
+      "url": "https://dl.dolphin-emu.org/releases/2609b/dolphin-2609b-x86_64.flatpak"
+    },
+    {
+      "label": "Développement — AppImage (2609-356)",
+      "label_en": "Development — AppImage (2609-356)",
+      "url": "https://dl.dolphin-emu.org/builds/f8/c9/dolphin-master-2609-356-x64.AppImage"
+    },
+    {
+      "label": "Développement — Flatpak (2609-358)",
+      "label_en": "Development — Flatpak (2609-358)",
+      "url": "https://dl.dolphin-emu.org/builds/a8/d6/dolphin-master-2609-358-x86_64.flatpak"
+    },
+    {
+      "label": "Flatpak Flathub",
+      "label_en": "Flathub Flatpak",
+      "url": "https://flathub.org/apps/org.DolphinEmu.dolphin-emu"
+    }
+  ],
+  "plugin_version": "6c2aeeab8ec9"
 }

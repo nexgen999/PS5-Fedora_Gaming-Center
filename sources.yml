@@ -212,9 +212,29 @@ apps:
     repo: dolphin-emu/dolphin
     license: GPL-2.0
     flatpak_id: org.DolphinEmu.dolphin-emu
-    # Dolphin ne publie pas de release GitHub avec binaire Linux (builds sur
-    # dolphin-emu.org). L'entrée reste prête : le workflow signalera l'absence
-    # d'asset tant qu'une source GitHub n'existera pas.
+    # Dolphin ne publie pas d'AppImage sur GitHub : les binaires Linux sont
+    # sur dl.dolphin-emu.org. Téléchargement direct de l'AppImage stable.
+    url: https://dl.dolphin-emu.org/releases/2609b/dolphin-2609b-x64.AppImage
+    version: "2609b"
+    links:
+      - label: "Téléchargements officiels"
+        label_en: "Official downloads"
+        url: https://dolphin-emu.org/download/
+      - label: "Stable 2609b — AppImage"
+        label_en: "Stable 2609b — AppImage"
+        url: https://dl.dolphin-emu.org/releases/2609b/dolphin-2609b-x64.AppImage
+      - label: "Stable 2609b — Flatpak"
+        label_en: "Stable 2609b — Flatpak"
+        url: https://dl.dolphin-emu.org/releases/2609b/dolphin-2609b-x86_64.flatpak
+      - label: "Développement — AppImage (2609-356)"
+        label_en: "Development — AppImage (2609-356)"
+        url: https://dl.dolphin-emu.org/builds/f8/c9/dolphin-master-2609-356-x64.AppImage
+      - label: "Développement — Flatpak (2609-358)"
+        label_en: "Development — Flatpak (2609-358)"
+        url: https://dl.dolphin-emu.org/builds/a8/d6/dolphin-master-2609-358-x86_64.flatpak
+      - label: "Flatpak Flathub"
+        label_en: "Flathub Flatpak"
+        url: https://flathub.org/apps/org.DolphinEmu.dolphin-emu
     asset_pattern: '\.AppImage$'
     mode: appimage
     binary_name: dolphin-emu.AppImage
@@ -741,7 +761,7 @@ apps:
     mode: archive
     binary_name: RetroArch-Linux-x86_64.AppImage
     desktop_categories: "Game;Emulator;"
-    mirror: false
+    mirror: true
     dirs:
       config: "~/.config/retroarch"
       data: null

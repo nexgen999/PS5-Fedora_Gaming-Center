@@ -3,6 +3,19 @@
 Toutes les versions notables de **PS5 Fedora - Gaming Center**.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.2.8] - 2026-12-09
+
+### Ajouté
+
+- Dolphin s'installe depuis l'AppImage officielle (2609b). La fiche liste les
+  builds stable et développement, en AppImage et en Flatpak.
+- Icônes : Eden nightly, Lichii, Flycast Dojo et Xenia Canary.
+
+### Modifié
+
+- Dolphin et RetroArch sont copiés dans les releases `latest` et `backup` du
+  miroir, comme les autres logiciels.
+
 ## [0.2.7] - 2026-12-09
 
 ### Ajouté

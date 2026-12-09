@@ -14,7 +14,7 @@
   "repo": "libretro/RetroArch",
   "license": "GPL-3.0",
   "icon": null,
-  "mirror": false,
+  "mirror": true,
   "source": {
     "host": "github.com",
     "url": "https://buildbot.libretro.com/nightly/linux/x86_64/RetroArch.7z",
@@ -80,5 +80,5 @@
       "url": "https://buildbot.libretro.com/nightly/linux/x86_64/RetroArch_Qt.7z"
     }
   ],
-  "plugin_version": "c298a1ae51e3"
+  "plugin_version": "5ca81c5efc7d"
 }
