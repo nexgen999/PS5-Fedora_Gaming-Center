@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T18:20:00Z",
+  "generated_at": "2026-12-09T19:23:56Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -959,6 +959,102 @@
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/supermodel-dojo-0.4-3953186-linux.tar.gz",
           "upstream_url": "https://github.com/blueminder/supermodel-dojo/releases/download/dojo-0.4-3953186/supermodel-dojo-0.4-3953186-linux.tar.gz",
           "mirrored_at": "2026-12-09T18:12:23Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "azaharplus": {
+      "version": "AZAHAR_PLUS_2127_1_A",
+      "naming": 2,
+      "tag": "AZAHAR_PLUS_2127_1_A",
+      "published_at": "2026-12-04T07:47:02Z",
+      "notes_url": "https://github.com/AzaharPlus/AzaharPlus/releases/tag/AZAHAR_PLUS_2127_1_A",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "azaharplus-2127.1-A-linux.AppImage",
+          "mirror_file": "azaharplus-2127.1-A-linux.AppImage",
+          "size": 192464572,
+          "sha256": "d651e7a1b5d788388535bb711764b5ee15f6f9b89016a495d3b7220e6c7dd719",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/azaharplus-2127.1-A-linux.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/azaharplus-2127.1-A-linux.AppImage",
+          "upstream_url": "https://github.com/AzaharPlus/AzaharPlus/releases/download/AZAHAR_PLUS_2127_1_A/azaharplus-2127.1-A-linux.AppImage",
+          "mirrored_at": "2026-12-09T19:23:08Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "nxemu": {
+      "version": "0.8.0-1152",
+      "naming": 2,
+      "tag": "0.8.0-1152",
+      "published_at": null,
+      "notes_url": "https://www.nxemu.com/",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "nxemu-0-8-0-1152-0ea97fb8-appimage",
+          "mirror_file": "nxemu-0-8-0-1152-0ea97fb8-appimage",
+          "size": 21916152,
+          "sha256": "d322077871bf6e98075e7698ccb71ced3c1a35f884c07667a09f2d9a80aa5fca",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/nxemu-0-8-0-1152-0ea97fb8-appimage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/nxemu-0-8-0-1152-0ea97fb8-appimage",
+          "upstream_url": "https://www.nxemu.com/download/nxemu-0-8-0-1152-0ea97fb8-appimage",
+          "mirrored_at": "2026-12-09T19:23:18Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "nxemu-dev": {
+      "version": "0.9.0-dev-1185",
+      "naming": 2,
+      "tag": "0.9.0-dev-1185",
+      "published_at": null,
+      "notes_url": "https://www.nxemu.com/downloads.html",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "nxemu-dev-0-9-0-1185-b30a678b-appimage",
+          "mirror_file": "nxemu-dev-0-9-0-1185-b30a678b-appimage",
+          "size": 22006264,
+          "sha256": "db54e64758e520d5d3e241d81efaba6736e1e05db6552983ddc54cf662c0c9c3",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/nxemu-dev-0-9-0-1185-b30a678b-appimage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/nxemu-dev-0-9-0-1185-b30a678b-appimage",
+          "upstream_url": "https://www.nxemu.com/download/nxemu-dev-0-9-0-1185-b30a678b-appimage",
+          "mirrored_at": "2026-12-09T19:23:25Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "openemux": {
+      "version": "v1.28.0",
+      "naming": 2,
+      "tag": "v1.28.0",
+      "published_at": "2026-12-09T13:48:55Z",
+      "notes_url": "https://github.com/guilhermefeitosa66/OpenEmux/releases/tag/v1.28.0",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "OpenEmux-1.28.0-x86_64.AppImage",
+          "mirror_file": "OpenEmux-1.28.0-x86_64.AppImage",
+          "size": 134031864,
+          "sha256": "03c4c7589fe5a16b5a40006975afb1c2b60567c1700c64f35d5828b34330d477",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/OpenEmux-1.28.0-x86_64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/OpenEmux-1.28.0-x86_64.AppImage",
+          "upstream_url": "https://github.com/guilhermefeitosa66/OpenEmux/releases/download/v1.28.0/OpenEmux-1.28.0-x86_64.AppImage",
+          "mirrored_at": "2026-12-09T19:23:51Z",
           "mirror_ok": true
         }
       ]
