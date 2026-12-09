@@ -3,6 +3,19 @@
 All notable versions of **PS5 Fedora - Gaming Center**.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.3] - 2026-12-09
+
+### Added
+
+- ArcadeDuck, a DuckStation fork for PlayStation 1 arcade hardware (AppImage).
+- erings, a Sega Saturn emulator (x86_64 AppImage).
+- Ymir, a Sega Saturn emulator. AVX2 build, faster on the Zen 2 CPU of the
+  PS5 (tar.xz archive).
+- Eglantine, a Nintendo Switch 2 emulator (x86_64 PGO AppImage).
+- Hades, a Game Boy Advance emulator (AppImage).
+- Supermodel Dojo, a Supermodel fork for netplay (tar.gz archive).
+- Icons: arcadeduck, erings, ymir, eglantine, hades, supermodel-dojo.
+
 ## [0.3.2] - 2026-12-09
 
 ### Added

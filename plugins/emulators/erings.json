@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "id": "erings",
+  "kind": "emulator",
+  "name": "erings",
+  "publisher": "user-none",
+  "description": "Émulateur Sega Saturn.",
+  "description_en": "Sega Saturn emulator.",
+  "category": "sega",
+  "systems": [
+    "Sega Saturn"
+  ],
+  "homepage": "https://github.com/user-none/erings",
+  "repo": "user-none/erings",
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "x86_64\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "erings.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/erings",
+    "data": null,
+    "bios": "~/.local/share/erings"
+  },
+  "bios": {
+    "required": true,
+    "files": [
+      {
+        "path": "sega_101.bin",
+        "sha256": null,
+        "note": "BIOS Sega Saturn (Japon, v1.01)."
+      },
+      {
+        "path": "mpr-17933.bin",
+        "sha256": null,
+        "note": "BIOS Sega Saturn (Europe/États-Unis, v1.01)."
+      }
+    ],
+    "notes_fr": "Extrayez le BIOS de votre Saturn. Aucun BIOS n'est distribué.",
+    "notes_en": "Dump the BIOS from your Saturn. No BIOS is distributed."
+  },
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "links": [
+    {
+      "label": "Releases GitHub",
+      "label_en": "GitHub releases",
+      "url": "https://github.com/user-none/erings/releases"
+    }
+  ],
+  "plugin_version": "af090cbb4d7e"
+}

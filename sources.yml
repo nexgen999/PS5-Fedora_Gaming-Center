@@ -350,6 +350,85 @@ apps:
       notes_en: "Dump the BIOS from your Dreamcast; place it in Flycast's data folder."
     hooks: {post_install: null, pre_uninstall: null}
 
+  - id: erings
+    name: erings
+    kind: emulator
+    category: sega
+    systems: [Sega Saturn]
+    description: "Émulateur Sega Saturn."
+    description_en: "Sega Saturn emulator."
+    publisher: user-none
+    homepage: https://github.com/user-none/erings
+    repo: user-none/erings
+    license: GPL-3.0
+    # Le motif exclut l'AppImage aarch64.
+    asset_pattern: 'x86_64\.AppImage$'
+    mode: appimage
+    binary_name: erings.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    links:
+      - label: "Releases GitHub"
+        label_en: "GitHub releases"
+        url: https://github.com/user-none/erings/releases
+    dirs:
+      config: "~/.config/erings"
+      data: null
+      bios: "~/.local/share/erings"
+    bios:
+      required: true
+      files:
+        - path: "sega_101.bin"
+          sha256: null
+          note: "BIOS Sega Saturn (Japon, v1.01)."
+        - path: "mpr-17933.bin"
+          sha256: null
+          note: "BIOS Sega Saturn (Europe/États-Unis, v1.01)."
+      notes_fr: "Extrayez le BIOS de votre Saturn. Aucun BIOS n'est distribué."
+      notes_en: "Dump the BIOS from your Saturn. No BIOS is distributed."
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: ymir
+    name: Ymir
+    kind: emulator
+    category: sega
+    systems: [Sega Saturn]
+    description: "Émulateur Sega Saturn. Build AVX2, pour les processeurs récents."
+    description_en: "Sega Saturn emulator. AVX2 build, for recent CPUs."
+    publisher: ymir-emu
+    homepage: https://github.com/ymir-emu/Ymir
+    repo: ymir-emu/Ymir
+    license: GPL-3.0
+    # Deux builds x86_64 : SSE2 et AVX2. On prend AVX2 : le CPU de la PS5
+    # (Zen 2) le gère, et il est plus rapide que SSE2.
+    asset_pattern: 'linux-x86_64-AVX2-.*\.tar\.xz$'
+    include_prerelease: true
+    rolling: true
+    mode: archive
+    binary_name: ymir-sdl3
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    links:
+      - label: "Releases GitHub (AVX2, SSE2)"
+        label_en: "GitHub releases (AVX2, SSE2)"
+        url: https://github.com/ymir-emu/Ymir/releases
+    dirs:
+      config: "~/.config/ymir-sdl3"
+      data: "~/.local/share/ymir-sdl3"
+      bios: "~/.local/share/ymir-sdl3"
+    bios:
+      required: true
+      files:
+        - path: "sega_101.bin"
+          sha256: null
+          note: "BIOS Sega Saturn (Japon, v1.01)."
+        - path: "mpr-17933.bin"
+          sha256: null
+          note: "BIOS Sega Saturn (Europe/États-Unis, v1.01)."
+      notes_fr: "Extrayez le BIOS de votre Saturn. Aucun BIOS n'est distribué."
+      notes_en: "Dump the BIOS from your Saturn. No BIOS is distributed."
+    hooks: {post_install: null, pre_uninstall: null}
+
   - id: melonds
     name: melonDS
     kind: emulator
@@ -402,6 +481,39 @@ apps:
       files: []
       notes_fr: "Les ROMs d'arcade et les BIOS Neo-Geo/CPS doivent être fournis par l'utilisateur."
       notes_en: "Arcade ROMs and Neo-Geo/CPS BIOS must be user-provided."
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: arcadeduck
+    name: ArcadeDuck
+    kind: emulator
+    category: arcade
+    systems: [Arcade, PlayStation]
+    description: "Fourche de DuckStation pour le matériel d'arcade PlayStation 1 (System 573, ZN-1/ZN-2)."
+    description_en: "DuckStation fork for PlayStation 1 based arcade hardware (System 573, ZN-1/ZN-2)."
+    publisher: StillJC
+    homepage: https://stilljc.github.io/ArcadeDuck-Site/
+    repo: StillJC/ArcadeDuck
+    license: GPL-3.0
+    # L'AppImage Linux n'est publiée que sur le tag préliminaire `dev`.
+    asset_pattern: 'linux-x64-release\.AppImage$'
+    include_prerelease: true
+    rolling: true
+    mode: appimage
+    binary_name: arcadeduck.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    links:
+      - label: "Site officiel"
+        label_en: "Official site"
+        url: https://stilljc.github.io/ArcadeDuck-Site/
+      - label: "Releases GitHub"
+        label_en: "GitHub releases"
+        url: https://github.com/StillJC/ArcadeDuck/releases
+    dirs:
+      config: "~/.config/arcadeduck"
+      data: "~/.local/share/arcadeduck"
+      bios: null
+    bios: null
     hooks: {post_install: null, pre_uninstall: null}
 
   - id: vita3k
@@ -463,6 +575,34 @@ apps:
           note: "Fichiers système 3DS extraits de votre console."
       notes_fr: "Azahar a besoin des fichiers système de votre 3DS (fournis par l'utilisateur)."
       notes_en: "Azahar needs system files dumped from your own 3DS (user-provided)."
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: hades
+    name: Hades
+    kind: emulator
+    category: nintendo
+    systems: [Game Boy Advance]
+    description: "Émulateur Game Boy Advance."
+    description_en: "Game Boy Advance emulator."
+    publisher: hades-emu
+    homepage: https://github.com/hades-emu/Hades
+    repo: hades-emu/Hades
+    license: GPL-2.0
+    # L'extension de l'asset est en minuscules : linux-x64.appimage.
+    asset_pattern: 'linux-x64\.appimage$'
+    mode: appimage
+    binary_name: hades.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    links:
+      - label: "Releases GitHub"
+        label_en: "GitHub releases"
+        url: https://github.com/hades-emu/Hades/releases
+    dirs:
+      config: "~/.config/hades"
+      data: null
+      bios: null
+    bios: null
     hooks: {post_install: null, pre_uninstall: null}
 
   # --- Nintendo Switch / Switch 2 --------------------------------------------
@@ -761,6 +901,43 @@ apps:
           note: "Clés Switch extraites de votre console."
       notes_fr: "Placez vos clés Switch dans le dossier keys. Aucune clé n'est distribuée."
       notes_en: "Place your Switch keys in the keys folder. No key is distributed."
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: eglantine
+    name: Eglantine
+    kind: emulator
+    category: nintendo
+    systems: [Nintendo Switch 2]
+    description: "Émulateur Nintendo Switch 2 (expérimental, build PGO)."
+    description_en: "Nintendo Switch 2 emulator (experimental, PGO build)."
+    publisher: Eglantine Community
+    homepage: https://github.com/Eglantine-Community/Eglantine
+    repo: Eglantine-Community/Eglantine
+    license: GPL-3.0
+    # Build PGO = plus rapide que le build normal. Releases quotidiens.
+    asset_pattern: 'eglantine-linux-x86_64-pgo\.AppImage$'
+    include_prerelease: true
+    rolling: true
+    mode: appimage
+    binary_name: eglantine.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    links:
+      - label: "Releases GitHub"
+        label_en: "GitHub releases"
+        url: https://github.com/Eglantine-Community/Eglantine/releases
+    dirs:
+      config: "~/.config/eglantine"
+      data: null
+      bios: null
+    bios:
+      required: true
+      files:
+        - path: "prod.keys"
+          sha256: null
+          note: "Clés Switch 2 extraites de votre console."
+      notes_fr: "Placez vos clés Switch 2 dans le dossier keys. Aucune clé n'est distribuée."
+      notes_en: "Place your Switch 2 keys in the keys folder. No key is distributed."
     hooks: {post_install: null, pre_uninstall: null}
 
   - id: flycast-dojo
@@ -1808,6 +1985,39 @@ apps:
     mode: flatpak
     desktop_categories: "Game;Emulator;"
     dirs: {config: "~/.var/app/com.supermodel3.Supermodel", data: null, bios: null}
+
+  - id: supermodel-dojo
+    name: Supermodel Dojo
+    kind: emulator
+    category: arcade
+    systems: [Model 3]
+    description: "Fourche de Supermodel orientée jeu en réseau (replay, entraînement)."
+    description_en: "Supermodel fork focused on netplay (replay, training)."
+    publisher: blueminder
+    homepage: https://github.com/blueminder/supermodel-dojo
+    repo: blueminder/supermodel-dojo
+    license: GPL-3.0
+    # L'asset Linux est une archive tar.gz avec le binaire `supermodel`.
+    asset_pattern: 'linux\.tar\.gz$'
+    rolling: true
+    mode: archive
+    binary_name: supermodel
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    links:
+      - label: "Releases GitHub"
+        label_en: "GitHub releases"
+        url: https://github.com/blueminder/supermodel-dojo/releases
+    dirs:
+      config: "~/.local/share/supermodel-dojo"
+      data: null
+      bios: null
+    bios:
+      required: false
+      files: []
+      notes_fr: "Les ROMs des jeux Model 3 doivent être fournies par l'utilisateur, dans le dossier ROMs."
+      notes_en: "Model 3 game ROMs must be user-provided, in the ROMs folder."
+    hooks: {post_install: null, pre_uninstall: null}
 
   - id: bigpemu
     name: BigPEmu

@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "id": "arcadeduck",
+  "kind": "emulator",
+  "name": "ArcadeDuck",
+  "publisher": "StillJC",
+  "description": "Fourche de DuckStation pour le matériel d'arcade PlayStation 1 (System 573, ZN-1/ZN-2).",
+  "description_en": "DuckStation fork for PlayStation 1 based arcade hardware (System 573, ZN-1/ZN-2).",
+  "category": "arcade",
+  "systems": [
+    "Arcade",
+    "PlayStation"
+  ],
+  "homepage": "https://stilljc.github.io/ArcadeDuck-Site/",
+  "repo": "StillJC/ArcadeDuck",
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "linux-x64-release\\.AppImage$",
+    "include_prerelease": true
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "arcadeduck.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/arcadeduck",
+    "data": "~/.local/share/arcadeduck",
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "links": [
+    {
+      "label": "Site officiel",
+      "label_en": "Official site",
+      "url": "https://stilljc.github.io/ArcadeDuck-Site/"
+    },
+    {
+      "label": "Releases GitHub",
+      "label_en": "GitHub releases",
+      "url": "https://github.com/StillJC/ArcadeDuck/releases"
+    }
+  ],
+  "plugin_version": "a52b0da385a4"
+}

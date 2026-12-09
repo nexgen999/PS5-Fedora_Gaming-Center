@@ -9,6 +9,13 @@
       "sha256": "98d24e05aa4f3189694900f50e33b6cd764831da7db0ac8bc3f54f77360837bc"
     },
     {
+      "id": "arcadeduck",
+      "kind": "emulator",
+      "path": "plugins/emulators/arcadeduck.json",
+      "plugin_version": "a52b0da385a4",
+      "sha256": "f8abe56b14215babe0d21bfea453943b6795dfb7081058181418192367d7b218"
+    },
+    {
       "id": "ares",
       "kind": "emulator",
       "path": "plugins/emulators/ares.json",
@@ -163,6 +170,13 @@
       "sha256": "4c53a314854b686415d43d84ce81b6fa79c2850f53f59080fb91a56bbf665eb7"
     },
     {
+      "id": "eglantine",
+      "kind": "emulator",
+      "path": "plugins/emulators/eglantine.json",
+      "plugin_version": "4fa3e7a64b27",
+      "sha256": "49d6c2827efe63d01ffa64520618ba8256195eda895b27a658d122e3790c68e4"
+    },
+    {
       "id": "emulicious",
       "kind": "emulator",
       "path": "plugins/emulators/emulicious.json",
@@ -175,6 +189,13 @@
       "path": "plugins/pcapps/epic-games.json",
       "plugin_version": "e3a0b066e5dc",
       "sha256": "6b9dfb63bedd011b3bf2753132805d152e1a1ac4342ab2c5f0b534e4f5eb7910"
+    },
+    {
+      "id": "erings",
+      "kind": "emulator",
+      "path": "plugins/emulators/erings.json",
+      "plugin_version": "af090cbb4d7e",
+      "sha256": "9a744b509e142b07bca63854840f6c9a726448becc27c44220386aa6010b246d"
     },
     {
       "id": "es-de",
@@ -231,6 +252,13 @@
       "path": "plugins/pcapps/goverlay.json",
       "plugin_version": "d55c9aa67578",
       "sha256": "85eff3db8c912cc4b3992f0cd5057df8eea9849ebc04ea0939760234d49f1a51"
+    },
+    {
+      "id": "hades",
+      "kind": "emulator",
+      "path": "plugins/emulators/hades.json",
+      "plugin_version": "7099d66f6042",
+      "sha256": "8158ad8268ed67ec8471d9bee42475dbdb1d6c691243284cb55c7c6aa8b17a71"
     },
     {
       "id": "heroic",
@@ -541,6 +569,13 @@
       "sha256": "a92881ceb133c8aca1ee15c21de0c2655f93301afc424266bc30b1dd325181c3"
     },
     {
+      "id": "supermodel-dojo",
+      "kind": "emulator",
+      "path": "plugins/emulators/supermodel-dojo.json",
+      "plugin_version": "a7389ffd87a9",
+      "sha256": "62d21ec24829358f7b60f77c901dece60eb9dafa4c869649506fc2bc3fee3c72"
+    },
+    {
       "id": "universe",
       "kind": "pcapp",
       "path": "plugins/pcapps/universe.json",
@@ -602,6 +637,13 @@
       "path": "plugins/emulators/xenia-edge.json",
       "plugin_version": "452ed39ac178",
       "sha256": "dc8f2bf0161bdca9403bca11893ed78b43ded2ecb2327dc0cc4cc20590763751"
+    },
+    {
+      "id": "ymir",
+      "kind": "emulator",
+      "path": "plugins/emulators/ymir.json",
+      "plugin_version": "1988cce494e7",
+      "sha256": "44b0452d162fe63bed768c1cc648b2448270c0f09459d0b68b6d20684e92da53"
     }
   ]
 }

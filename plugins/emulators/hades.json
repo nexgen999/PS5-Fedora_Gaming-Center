@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "hades",
+  "kind": "emulator",
+  "name": "Hades",
+  "publisher": "hades-emu",
+  "description": "Émulateur Game Boy Advance.",
+  "description_en": "Game Boy Advance emulator.",
+  "category": "nintendo",
+  "systems": [
+    "Game Boy Advance"
+  ],
+  "homepage": "https://github.com/hades-emu/Hades",
+  "repo": "hades-emu/Hades",
+  "license": "GPL-2.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "linux-x64\\.appimage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "hades.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/hades",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "links": [
+    {
+      "label": "Releases GitHub",
+      "label_en": "GitHub releases",
+      "url": "https://github.com/hades-emu/Hades/releases"
+    }
+  ],
+  "plugin_version": "7099d66f6042"
+}

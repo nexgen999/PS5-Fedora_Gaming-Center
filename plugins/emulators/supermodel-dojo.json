@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "id": "supermodel-dojo",
+  "kind": "emulator",
+  "name": "Supermodel Dojo",
+  "publisher": "blueminder",
+  "description": "Fourche de Supermodel orientée jeu en réseau (replay, entraînement).",
+  "description_en": "Supermodel fork focused on netplay (replay, training).",
+  "category": "arcade",
+  "systems": [
+    "Model 3"
+  ],
+  "homepage": "https://github.com/blueminder/supermodel-dojo",
+  "repo": "blueminder/supermodel-dojo",
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "linux\\.tar\\.gz$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "archive",
+    "binary_name": "supermodel",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.local/share/supermodel-dojo",
+    "data": null,
+    "bios": null
+  },
+  "bios": {
+    "required": false,
+    "files": [],
+    "notes_fr": "Les ROMs des jeux Model 3 doivent être fournies par l'utilisateur, dans le dossier ROMs.",
+    "notes_en": "Model 3 game ROMs must be user-provided, in the ROMs folder."
+  },
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "links": [
+    {
+      "label": "Releases GitHub",
+      "label_en": "GitHub releases",
+      "url": "https://github.com/blueminder/supermodel-dojo/releases"
+    }
+  ],
+  "plugin_version": "a7389ffd87a9"
+}
