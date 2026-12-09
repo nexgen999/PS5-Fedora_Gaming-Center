@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "id": "azaharplus",
+  "kind": "emulator",
+  "name": "AzaharPlus",
+  "publisher": "AzaharPlus",
+  "description": "Fourche d'Azahar (Nintendo 3DS) avec des fonctions en plus.",
+  "description_en": "Azahar fork (Nintendo 3DS) with extra features.",
+  "category": "nintendo",
+  "systems": [
+    "Nintendo 3DS"
+  ],
+  "homepage": "https://github.com/AzaharPlus/AzaharPlus",
+  "repo": "AzaharPlus/AzaharPlus",
+  "license": "GPL-2.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "azaharplus-.*-linux\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "azaharplus.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/azahar",
+    "data": null,
+    "bios": "~/.local/share/azahar/sysdata"
+  },
+  "bios": {
+    "required": true,
+    "files": [
+      {
+        "path": "sysdata/…",
+        "sha256": null,
+        "note": "Fichiers système 3DS extraits de votre console."
+      }
+    ],
+    "notes_fr": "AzaharPlus utilise les dossiers d'Azahar : mêmes fichiers système 3DS, fournis par vous.",
+    "notes_en": "AzaharPlus uses Azahar's folders: same 3DS system files, provided by you."
+  },
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "links": [
+    {
+      "label": "Releases GitHub",
+      "label_en": "GitHub releases",
+      "url": "https://github.com/AzaharPlus/AzaharPlus/releases"
+    }
+  ],
+  "plugin_version": "580a18c6a991"
+}

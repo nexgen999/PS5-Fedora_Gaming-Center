@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "id": "nxemu-dev",
+  "kind": "emulator",
+  "name": "nxemu (dev)",
+  "publisher": "N3xoX1",
+  "description": "Émulateur Nintendo Switch, build de développement (fonctions en avant-première).",
+  "description_en": "Nintendo Switch emulator, development build (bleeding edge).",
+  "category": "nintendo",
+  "systems": [
+    "Nintendo Switch"
+  ],
+  "homepage": "https://www.nxemu.com/downloads.html",
+  "repo": null,
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": "https://www.nxemu.com/download/nxemu-dev-0-9-0-1185-b30a678b-appimage",
+    "version": "0.9.0-dev-1185"
+  },
+  "release": {
+    "asset_pattern": "^nxemu-dev-.*-appimage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "nxemu-dev.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": null,
+    "data": null,
+    "bios": null
+  },
+  "bios": {
+    "required": true,
+    "files": [
+      {
+        "path": "prod.keys",
+        "sha256": null,
+        "note": "Clés Switch (prod.keys, title.keys) extraites de votre console."
+      }
+    ],
+    "notes_fr": "Placez vos clés Switch dans le dossier system de nxemu. Aucune clé n'est distribuée.",
+    "notes_en": "Place your Switch keys in nxemu's system folder. No key is distributed."
+  },
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "links": [
+    {
+      "label": "Téléchargements officiels",
+      "label_en": "Official downloads",
+      "url": "https://www.nxemu.com/downloads-development.html"
+    },
+    {
+      "label": "Dépôt GitHub",
+      "label_en": "GitHub repository",
+      "url": "https://github.com/N3xoX1/nxemu"
+    },
+    {
+      "label": "Builds CI",
+      "label_en": "CI builds",
+      "url": "https://github.com/N3xoX1/nxemu/actions/workflows/linux.yml"
+    }
+  ],
+  "plugin_version": "6e43ada2c6ae"
+}

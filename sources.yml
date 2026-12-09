@@ -577,6 +577,42 @@ apps:
       notes_en: "Azahar needs system files dumped from your own 3DS (user-provided)."
     hooks: {post_install: null, pre_uninstall: null}
 
+  - id: azaharplus
+    name: AzaharPlus
+    kind: emulator
+    category: nintendo
+    systems: [Nintendo 3DS]
+    description: "Fourche d'Azahar (Nintendo 3DS) avec des fonctions en plus."
+    description_en: "Azahar fork (Nintendo 3DS) with extra features."
+    publisher: AzaharPlus
+    homepage: https://github.com/AzaharPlus/AzaharPlus
+    repo: AzaharPlus/AzaharPlus
+    license: GPL-2.0
+    # Les assets Linux s'appellent azaharplus-<version>-A-linux.AppImage.
+    asset_pattern: 'azaharplus-.*-linux\.AppImage$'
+    mode: appimage
+    binary_name: azaharplus.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    links:
+      - label: "Releases GitHub"
+        label_en: "GitHub releases"
+        url: https://github.com/AzaharPlus/AzaharPlus/releases
+    # Même identifiant d'application qu'Azahar : dossiers partagés.
+    dirs:
+      config: "~/.config/azahar"
+      data: null
+      bios: "~/.local/share/azahar/sysdata"
+    bios:
+      required: true
+      files:
+        - path: "sysdata/…"
+          sha256: null
+          note: "Fichiers système 3DS extraits de votre console."
+      notes_fr: "AzaharPlus utilise les dossiers d'Azahar : mêmes fichiers système 3DS, fournis par vous."
+      notes_en: "AzaharPlus uses Azahar's folders: same 3DS system files, provided by you."
+    hooks: {post_install: null, pre_uninstall: null}
+
   - id: hades
     name: Hades
     kind: emulator
@@ -672,6 +708,91 @@ apps:
           note: "Clés Switch (prod.keys, title.keys) extraites de votre console."
       notes_fr: "Placez vos clés Switch dans le dossier keys d'Eden. Aucune clé n'est distribuée."
       notes_en: "Place your Switch keys in Eden's keys folder. No key is distributed."
+    hooks: {post_install: null, pre_uninstall: null}
+
+  # --- nxemu -----------------------------------------------------------------
+  # Aucune release publique sur GitHub : les builds de CI restent dans Actions,
+  # sans asset téléchargeable. Les binaires stables et de développement sont
+  # servis par le site officiel, d'où un téléchargement direct (url + version).
+  # Nouvelle version = changer `version` et l'URL ci-dessous.
+  - id: nxemu
+    name: nxemu (stable)
+    kind: emulator
+    category: nintendo
+    systems: [Nintendo Switch]
+    description: "Émulateur Nintendo Switch, version stable du site officiel."
+    description_en: "Nintendo Switch emulator, stable build from the official site."
+    publisher: N3xoX1
+    homepage: https://www.nxemu.com/
+    url: https://www.nxemu.com/download/nxemu-0-8-0-1152-0ea97fb8-appimage
+    version: "0.8.0-1152"
+    license: GPL-3.0
+    # Fichier servi sans extension .AppImage : le nom reste celui de l'URL.
+    asset_pattern: '^nxemu-[0-9].*-appimage$'
+    mode: appimage
+    binary_name: nxemu.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    links:
+      - label: "Téléchargements officiels"
+        label_en: "Official downloads"
+        url: https://www.nxemu.com/downloads.html
+      - label: "Dépôt GitHub"
+        label_en: "GitHub repository"
+        url: https://github.com/N3xoX1/nxemu
+    dirs:
+      config: null
+      data: null
+      bios: null
+    bios:
+      required: true
+      files:
+        - path: "prod.keys"
+          sha256: null
+          note: "Clés Switch (prod.keys, title.keys) extraites de votre console."
+      notes_fr: "Placez vos clés Switch dans le dossier system de nxemu. Aucune clé n'est distribuée."
+      notes_en: "Place your Switch keys in nxemu's system folder. No key is distributed."
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: nxemu-dev
+    name: nxemu (dev)
+    kind: emulator
+    category: nintendo
+    systems: [Nintendo Switch]
+    description: "Émulateur Nintendo Switch, build de développement (fonctions en avant-première)."
+    description_en: "Nintendo Switch emulator, development build (bleeding edge)."
+    publisher: N3xoX1
+    homepage: https://www.nxemu.com/downloads.html
+    url: https://www.nxemu.com/download/nxemu-dev-0-9-0-1185-b30a678b-appimage
+    version: "0.9.0-dev-1185"
+    license: GPL-3.0
+    asset_pattern: '^nxemu-dev-.*-appimage$'
+    mode: appimage
+    binary_name: nxemu-dev.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    links:
+      - label: "Téléchargements officiels"
+        label_en: "Official downloads"
+        url: https://www.nxemu.com/downloads-development.html
+      - label: "Dépôt GitHub"
+        label_en: "GitHub repository"
+        url: https://github.com/N3xoX1/nxemu
+      - label: "Builds CI"
+        label_en: "CI builds"
+        url: https://github.com/N3xoX1/nxemu/actions/workflows/linux.yml
+    dirs:
+      config: null
+      data: null
+      bios: null
+    bios:
+      required: true
+      files:
+        - path: "prod.keys"
+          sha256: null
+          note: "Clés Switch (prod.keys, title.keys) extraites de votre console."
+      notes_fr: "Placez vos clés Switch dans le dossier system de nxemu. Aucune clé n'est distribuée."
+      notes_en: "Place your Switch keys in nxemu's system folder. No key is distributed."
     hooks: {post_install: null, pre_uninstall: null}
 
   - id: ryubing
@@ -1136,6 +1257,44 @@ apps:
         url: https://github.com/Kluis6/reemu/releases
     dirs:
       config: "~/.config/reemu"
+      data: null
+      bios: null
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: openemux
+    name: OpenEmuX
+    kind: frontend
+    category: frontend
+    systems: [Multi-systèmes]
+    description: "Front-end GTK4 pour RetroArch, inspiré d'OpenEmu."
+    description_en: "GTK4 front-end for RetroArch, inspired by OpenEmu."
+    publisher: Guilherme Feitoza
+    homepage: https://openemux.libre-apps.org/
+    repo: guilhermefeitosa66/OpenEmux
+    license: MIT
+    # Une AppImage x86_64 par release (il existe aussi un build aarch64).
+    asset_pattern: 'OpenEmux-.*-x86_64\.AppImage$'
+    mode: appimage
+    binary_name: OpenEmux.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    links:
+      - label: "Site officiel"
+        label_en: "Official site"
+        url: https://openemux.libre-apps.org/fr/
+      - label: "Releases GitHub"
+        label_en: "GitHub releases"
+        url: https://github.com/guilhermefeitosa66/OpenEmux/releases
+      # Pas de fiche Flathub : le Flatpak vient du dépôt du projet.
+      - label: "Paquet Flatpak"
+        label_en: "Flatpak package"
+        url: https://github.com/guilhermefeitosa66/openemux-flatpak
+      - label: "Paquet RPM (Fedora)"
+        label_en: "RPM package (Fedora)"
+        url: https://github.com/guilhermefeitosa66/OpenEmux/releases/latest
+    dirs:
+      config: null
       data: null
       bios: null
     bios: null

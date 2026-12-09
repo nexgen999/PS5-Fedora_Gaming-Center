@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "id": "nxemu",
+  "kind": "emulator",
+  "name": "nxemu (stable)",
+  "publisher": "N3xoX1",
+  "description": "Émulateur Nintendo Switch, version stable du site officiel.",
+  "description_en": "Nintendo Switch emulator, stable build from the official site.",
+  "category": "nintendo",
+  "systems": [
+    "Nintendo Switch"
+  ],
+  "homepage": "https://www.nxemu.com/",
+  "repo": null,
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": "https://www.nxemu.com/download/nxemu-0-8-0-1152-0ea97fb8-appimage",
+    "version": "0.8.0-1152"
+  },
+  "release": {
+    "asset_pattern": "^nxemu-[0-9].*-appimage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "nxemu.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": null,
+    "data": null,
+    "bios": null
+  },
+  "bios": {
+    "required": true,
+    "files": [
+      {
+        "path": "prod.keys",
+        "sha256": null,
+        "note": "Clés Switch (prod.keys, title.keys) extraites de votre console."
+      }
+    ],
+    "notes_fr": "Placez vos clés Switch dans le dossier system de nxemu. Aucune clé n'est distribuée.",
+    "notes_en": "Place your Switch keys in nxemu's system folder. No key is distributed."
+  },
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "links": [
+    {
+      "label": "Téléchargements officiels",
+      "label_en": "Official downloads",
+      "url": "https://www.nxemu.com/downloads.html"
+    },
+    {
+      "label": "Dépôt GitHub",
+      "label_en": "GitHub repository",
+      "url": "https://github.com/N3xoX1/nxemu"
+    }
+  ],
+  "plugin_version": "070a7c2124b4"
+}

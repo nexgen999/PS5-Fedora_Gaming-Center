@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "id": "openemux",
+  "kind": "frontend",
+  "name": "OpenEmuX",
+  "publisher": "Guilherme Feitoza",
+  "description": "Front-end GTK4 pour RetroArch, inspiré d'OpenEmu.",
+  "description_en": "GTK4 front-end for RetroArch, inspired by OpenEmu.",
+  "category": "frontend",
+  "systems": [
+    "Multi-systèmes"
+  ],
+  "homepage": "https://openemux.libre-apps.org/",
+  "repo": "guilhermefeitosa66/OpenEmux",
+  "license": "MIT",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "OpenEmux-.*-x86_64\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "OpenEmux.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": null,
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "links": [
+    {
+      "label": "Site officiel",
+      "label_en": "Official site",
+      "url": "https://openemux.libre-apps.org/fr/"
+    },
+    {
+      "label": "Releases GitHub",
+      "label_en": "GitHub releases",
+      "url": "https://github.com/guilhermefeitosa66/OpenEmux/releases"
+    },
+    {
+      "label": "Paquet Flatpak",
+      "label_en": "Flatpak package",
+      "url": "https://github.com/guilhermefeitosa66/openemux-flatpak"
+    },
+    {
+      "label": "Paquet RPM (Fedora)",
+      "label_en": "RPM package (Fedora)",
+      "url": "https://github.com/guilhermefeitosa66/OpenEmux/releases/latest"
+    }
+  ],
+  "plugin_version": "1f18f0eb18e3"
+}

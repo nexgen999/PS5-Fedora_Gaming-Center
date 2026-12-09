@@ -3,6 +3,22 @@
 Toutes les versions notables de **PS5 Fedora - Gaming Center**.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.3.4] - 2026-12-09
+
+### Ajouté
+
+- AzaharPlus, fourche d'Azahar pour la Nintendo 3DS (AppImage).
+- nxemu (stable), émulateur Nintendo Switch. Le projet ne publie pas de
+  release GitHub : l'AppImage vient du site officiel (téléchargement direct).
+- nxemu (dev), même émulateur en version de développement.
+- OpenEmuX, front-end GTK4 pour RetroArch (AppImage, lien Flatpak et RPM).
+- Icônes : azaharplus, nxemu, nxemu-dev, openemux.
+
+### Modifié
+
+- Le workflow « Sync assets » régénère maintenant la page d'inventaire du
+  wiki après chaque synchronisation.
+
 ## [0.3.3] - 2026-12-09
 
 ### Ajouté

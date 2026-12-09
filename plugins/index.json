@@ -30,6 +30,13 @@
       "sha256": "43201b1c4d094a0f8ff278901e7bb1931bfdf21231884f1269d976b38d66f8d1"
     },
     {
+      "id": "azaharplus",
+      "kind": "emulator",
+      "path": "plugins/emulators/azaharplus.json",
+      "plugin_version": "580a18c6a991",
+      "sha256": "6755aeda37eb95279cc9b17385470942be93642e885c00aa552aed72668ee995"
+    },
+    {
       "id": "bigpemu",
       "kind": "emulator",
       "path": "plugins/emulators/bigpemu.json",
@@ -373,11 +380,32 @@
       "sha256": "b4b19667b6e7d7097d424dde9a9c65fce2f8426edc698b3d46fef36a337b51b6"
     },
     {
+      "id": "nxemu",
+      "kind": "emulator",
+      "path": "plugins/emulators/nxemu.json",
+      "plugin_version": "070a7c2124b4",
+      "sha256": "c3b4f80f045d2950fd97c472b904e34122717fb581244332e953d5d6f8e09144"
+    },
+    {
+      "id": "nxemu-dev",
+      "kind": "emulator",
+      "path": "plugins/emulators/nxemu-dev.json",
+      "plugin_version": "6e43ada2c6ae",
+      "sha256": "94f3a4fcef19b4c5bab426688acb38a49eb468eb59bfba39c6782398f8e37248"
+    },
+    {
       "id": "obs-studio",
       "kind": "pcapp",
       "path": "plugins/pcapps/obs-studio.json",
       "plugin_version": "3c98ffc73825",
       "sha256": "ea7960e7e07555903a002a700b36becb44f3693ecdb78a64bae73e01c1e33702"
+    },
+    {
+      "id": "openemux",
+      "kind": "frontend",
+      "path": "plugins/frontends/openemux.json",
+      "plugin_version": "1f18f0eb18e3",
+      "sha256": "aa8f2e37dbecd5328c71511601b5334e118bd22a10424d3fdf577269df8eec5d"
     },
     {
       "id": "openmsx",
