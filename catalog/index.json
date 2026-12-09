@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T01:24:30Z",
+  "generated_at": "2026-12-09T01:46:08Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -532,9 +532,9 @@
       ]
     },
     "retroarch": {
-      "version": "nightly-2026-12-08",
+      "version": "nightly-2026-12-09",
       "naming": 2,
-      "tag": "nightly-2026-12-08",
+      "tag": "nightly-2026-12-09",
       "published_at": null,
       "notes_url": "https://www.retroarch.com/",
       "mirror_tag": "latest",
@@ -545,12 +545,12 @@
           "platform": "linux-x86_64",
           "file": "RetroArch.7z",
           "mirror_file": "RetroArch.7z",
-          "size": 194689822,
-          "sha256": "83bf70d9fde48f0824f4f9da3a3e04686a66ac14725733a62caaf8e00d15c84a",
+          "size": 194691356,
+          "sha256": "fdcd496cbbb466711fed6f994200e223cd8e28d0e7307adffe85dc894eb0a214",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RetroArch.7z",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/RetroArch.7z",
           "upstream_url": "https://buildbot.libretro.com/nightly/linux/x86_64/RetroArch.7z",
-          "mirrored_at": "2026-12-09T01:24:29Z",
+          "mirrored_at": "2026-12-09T01:46:01Z",
           "mirror_ok": true
         }
       ]
@@ -575,6 +575,30 @@
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/dolphin-2609b-x64.AppImage",
           "upstream_url": "https://dl.dolphin-emu.org/releases/2609b/dolphin-2609b-x64.AppImage",
           "mirrored_at": "2026-12-09T01:23:59Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "universe": {
+      "version": "v0.0.19",
+      "naming": 2,
+      "tag": "v0.0.19",
+      "published_at": "2026-12-05T11:40:26Z",
+      "notes_url": "https://github.com/ilyasturki/universe/releases/tag/v0.0.19",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "universe-x86_64-linux.tar.gz",
+          "mirror_file": "universe-x86_64-linux.tar.gz",
+          "size": 52283384,
+          "sha256": "7b3fffc20b155d19b33070bf520eb7165e42278e4e66d85f32fa67d06170b3d6",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/universe-x86_64-linux.tar.gz",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/universe-x86_64-linux.tar.gz",
+          "upstream_url": "https://github.com/ilyasturki/universe/releases/download/v0.0.19/universe-x86_64-linux.tar.gz",
+          "mirrored_at": "2026-12-09T01:46:08Z",
           "mirror_ok": true
         }
       ]
