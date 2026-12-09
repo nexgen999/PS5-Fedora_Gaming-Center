@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T20:01:56Z",
+  "generated_at": "2026-12-09T20:45:53Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -604,25 +604,25 @@
       ]
     },
     "ryujinx-nextendo": {
-      "version": "v1.10.8",
+      "version": "v1.10.9",
       "naming": 2,
-      "tag": "v1.10.8",
-      "published_at": "2026-12-09T04:00:22Z",
-      "notes_url": "https://git.nextendo.network/NextendoNetwork/Ryujinx-Nextendo/releases/tag/v1.10.8",
+      "tag": "v1.10.9",
+      "published_at": "2026-12-09T20:41:41Z",
+      "notes_url": "https://git.nextendo.network/NextendoNetwork/Ryujinx-Nextendo/releases/tag/v1.10.9",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "Nextendo-1.10.8-linux-x64.tar.gz",
-          "mirror_file": "Nextendo-1.10.8-linux-x64.tar.gz",
-          "size": 39779323,
-          "sha256": "21c61701c09e53ce9a67032abb8608887b649a13badbfbac7af9745ff321dedc",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Nextendo-1.10.8-linux-x64.tar.gz",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Nextendo-1.10.8-linux-x64.tar.gz",
-          "upstream_url": "https://git.nextendo.network/NextendoNetwork/Ryujinx-Nextendo/releases/download/v1.10.8/Nextendo-1.10.8-linux-x64.tar.gz",
-          "mirrored_at": "2026-12-09T17:19:44Z",
+          "file": "Nextendo-1.10.9-linux-x64.tar.gz",
+          "mirror_file": "Nextendo-1.10.9-linux-x64.tar.gz",
+          "size": 39780444,
+          "sha256": "95b7cbd2ae91e69d345f5a9f4ddec51de4537c921baab305519475fd85d268ef",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Nextendo-1.10.9-linux-x64.tar.gz",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Nextendo-1.10.9-linux-x64.tar.gz",
+          "upstream_url": "https://git.nextendo.network/NextendoNetwork/Ryujinx-Nextendo/releases/download/v1.10.9/Nextendo-1.10.9-linux-x64.tar.gz",
+          "mirrored_at": "2026-12-09T20:45:40Z",
           "mirror_ok": true
         }
       ]
