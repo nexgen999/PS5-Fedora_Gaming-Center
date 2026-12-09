@@ -19,6 +19,12 @@ depuis une seule fenêtre.
     Gaming Center ne distribue **aucune ROM, ISO, BIOS ni firmware**.
     Les fichiers BIOS viennent de votre propre console.
 
+## Aperçu
+
+![Accueil de Gaming Center](assets/captures/accueil.png)
+
+![Émulateurs classés par famille de console](assets/captures/emulateurs.png)
+
 ## Commencer
 
 - [Installer Gaming Center](installation/installation.md)
