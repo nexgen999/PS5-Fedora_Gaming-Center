@@ -45,6 +45,7 @@ nav:
     - "Utilitaires": utilisation/utilitaires.md
     - "Dossiers": utilisation/dossiers.md
   - "Catalogue et plugins":
+    - "Inventaire du catalogue": catalogue/inventaire.md
     - "Fonctionnement": catalogue/fonctionnement.md
     - "Ajouter un dépôt": catalogue/ajouter-un-depot.md
     - "Miroir des assets": catalogue/miroir.md
@@ -101,6 +102,7 @@ plugins:
             "Utilitaires": "Utilities"
             "Dossiers": "Folders"
             "Catalogue et plugins": "Catalog and plugins"
+            "Inventaire du catalogue": "Catalogue inventory"
             "Fonctionnement": "How it works"
             "Ajouter un dépôt": "Adding a repository"
             "Miroir des assets": "Asset mirror"
