@@ -1,28 +1,28 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T01:46:08Z",
+  "generated_at": "2026-12-09T17:20:14Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
-      "version": "build-b42e424bfda29b12c35a9f7f704d5a4edb304e01-2026-12-07",
+      "version": "build-10714e5f6158ae72c1cd444dda3d524ce29b156b-2026-12-09",
       "naming": 2,
-      "tag": "build-b42e424bfda29b12c35a9f7f704d5a4edb304e01",
-      "published_at": "2026-12-07T22:16:36Z",
-      "notes_url": "https://github.com/RPCS3/rpcs3-binaries-linux/releases/tag/build-b42e424bfda29b12c35a9f7f704d5a4edb304e01",
+      "tag": "build-10714e5f6158ae72c1cd444dda3d524ce29b156b",
+      "published_at": "2026-12-09T15:27:12Z",
+      "notes_url": "https://github.com/RPCS3/rpcs3-binaries-linux/releases/tag/build-10714e5f6158ae72c1cd444dda3d524ce29b156b",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "rpcs3-v0.0.44-20697-b42e424b_linux64.AppImage",
-          "mirror_file": "rpcs3-v0.0.44-20697-b42e424b_linux64.AppImage",
-          "size": 83909343,
-          "sha256": "292bd6aade490c8a3aba84e588bf9b5d272a8bf0c852e30fe4205fc85134ccdf",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/rpcs3-v0.0.44-20697-b42e424b_linux64.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/rpcs3-v0.0.44-20697-b42e424b_linux64.AppImage",
-          "upstream_url": "https://github.com/RPCS3/rpcs3-binaries-linux/releases/download/build-b42e424bfda29b12c35a9f7f704d5a4edb304e01/rpcs3-v0.0.44-20697-b42e424b_linux64.AppImage",
-          "mirrored_at": "2026-12-09T00:24:30Z",
+          "file": "rpcs3-v0.0.44-20699-10714e5f_linux64.AppImage",
+          "mirror_file": "rpcs3-v0.0.44-20699-10714e5f_linux64.AppImage",
+          "size": 83863199,
+          "sha256": "f80b1febaff70f60c8b1fb5be8ab21e2ceb88a883679fd475d59d692e8bd8d1e",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/rpcs3-v0.0.44-20699-10714e5f_linux64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/rpcs3-v0.0.44-20699-10714e5f_linux64.AppImage",
+          "upstream_url": "https://github.com/RPCS3/rpcs3-binaries-linux/releases/download/build-10714e5f6158ae72c1cd444dda3d524ce29b156b/rpcs3-v0.0.44-20699-10714e5f_linux64.AppImage",
+          "mirrored_at": "2026-12-09T17:19:08Z",
           "mirror_ok": true
         }
       ]
@@ -76,25 +76,25 @@
       ]
     },
     "ppsspp": {
-      "version": "v1.20.4",
+      "version": "v2.0",
       "naming": 2,
-      "tag": "v1.20.4",
-      "published_at": "2026-05-16T12:35:08Z",
-      "notes_url": "https://github.com/hrydgard/ppsspp/releases/tag/v1.20.4",
+      "tag": "v2.0",
+      "published_at": "2026-12-09T13:58:58Z",
+      "notes_url": "https://github.com/hrydgard/ppsspp/releases/tag/v2.0",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "PPSSPP-v1.20.4-anylinux-x86_64.AppImage",
-          "mirror_file": "PPSSPP-v1.20.4-anylinux-x86_64.AppImage",
-          "size": 50689748,
-          "sha256": "661c098e6b7f7610171a57b7c533ce8bba6f2312b71e76d61e850461973eba21",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/PPSSPP-v1.20.4-anylinux-x86_64.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/PPSSPP-v1.20.4-anylinux-x86_64.AppImage",
-          "upstream_url": "https://github.com/hrydgard/ppsspp/releases/download/v1.20.4/PPSSPP-v1.20.4-anylinux-x86_64.AppImage",
-          "mirrored_at": "2026-12-09T00:24:55Z",
+          "file": "PPSSPP-v2.0-anylinux-x86_64.AppImage",
+          "mirror_file": "PPSSPP-v2.0-anylinux-x86_64.AppImage",
+          "size": 60940026,
+          "sha256": "3246e24f7eac5f53f19022bda9e75f59acce7e8c2f71ef1bf3718a20e3668ef7",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/PPSSPP-v2.0-anylinux-x86_64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/PPSSPP-v2.0-anylinux-x86_64.AppImage",
+          "upstream_url": "https://github.com/hrydgard/ppsspp/releases/download/v2.0/PPSSPP-v2.0-anylinux-x86_64.AppImage",
+          "mirrored_at": "2026-12-09T17:19:18Z",
           "mirror_ok": true
         }
       ]
@@ -220,10 +220,10 @@
       ]
     },
     "vita3k": {
-      "version": "continuous-2026-12-08",
+      "version": "continuous-2026-12-09",
       "naming": 2,
       "tag": "continuous",
-      "published_at": "2026-12-08T16:14:01Z",
+      "published_at": "2026-12-09T02:08:50Z",
       "notes_url": "https://github.com/Vita3K/Vita3K/releases/tag/continuous",
       "mirror_tag": "latest",
       "backup_tag": "backup",
@@ -233,12 +233,12 @@
           "platform": "linux-x86_64",
           "file": "Vita3K-x86_64.AppImage",
           "mirror_file": "Vita3K-x86_64.AppImage",
-          "size": 90941331,
-          "sha256": "8d3c211357421b68c733149ce576bc0cc60cecec3aef2e213a60d2aaf0db0c20",
+          "size": 90941359,
+          "sha256": "c008a18191f6c3735e33bae73e77248237c5e3c53683de4a8857de57b586a0d8",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Vita3K-x86_64.AppImage",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Vita3K-x86_64.AppImage",
           "upstream_url": "https://github.com/Vita3K/Vita3K/releases/download/continuous/Vita3K-x86_64.AppImage",
-          "mirrored_at": "2026-12-09T00:25:34Z",
+          "mirrored_at": "2026-12-09T17:19:32Z",
           "mirror_ok": true
         }
       ]
@@ -599,6 +599,78 @@
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/universe-x86_64-linux.tar.gz",
           "upstream_url": "https://github.com/ilyasturki/universe/releases/download/v0.0.19/universe-x86_64-linux.tar.gz",
           "mirrored_at": "2026-12-09T01:46:08Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "ryujinx-nextendo": {
+      "version": "v1.10.8",
+      "naming": 2,
+      "tag": "v1.10.8",
+      "published_at": "2026-12-09T04:00:22Z",
+      "notes_url": "https://git.nextendo.network/NextendoNetwork/Ryujinx-Nextendo/releases/tag/v1.10.8",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "Nextendo-1.10.8-linux-x64.tar.gz",
+          "mirror_file": "Nextendo-1.10.8-linux-x64.tar.gz",
+          "size": 39779323,
+          "sha256": "21c61701c09e53ce9a67032abb8608887b649a13badbfbac7af9745ff321dedc",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Nextendo-1.10.8-linux-x64.tar.gz",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Nextendo-1.10.8-linux-x64.tar.gz",
+          "upstream_url": "https://git.nextendo.network/NextendoNetwork/Ryujinx-Nextendo/releases/download/v1.10.8/Nextendo-1.10.8-linux-x64.tar.gz",
+          "mirrored_at": "2026-12-09T17:19:44Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "citron-nextendo": {
+      "version": "nightly-linux-2026-11-02",
+      "naming": 2,
+      "tag": "nightly-linux",
+      "published_at": "2026-11-02T01:39:54Z",
+      "notes_url": "https://git.nextendo.network/NextendoNetwork/citron-nextendo/releases/tag/nightly-linux",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "citron_nightly-d3df71e55-linux-x86_64_v3.AppImage",
+          "mirror_file": "citron_nightly-d3df71e55-linux-x86_64_v3.AppImage",
+          "size": 79881901,
+          "sha256": "674a97437a35b705acb9dfed76d91e0499091bffec71f513b7ee606cb20050f2",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/citron_nightly-d3df71e55-linux-x86_64_v3.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/citron_nightly-d3df71e55-linux-x86_64_v3.AppImage",
+          "upstream_url": "https://git.nextendo.network/NextendoNetwork/citron-nextendo/releases/download/nightly-linux/citron_nightly-d3df71e55-linux-x86_64_v3.AppImage",
+          "mirrored_at": "2026-12-09T17:19:57Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "citron-nextendo-nopgo": {
+      "version": "nightly-linux-2026-11-02",
+      "naming": 2,
+      "tag": "nightly-linux",
+      "published_at": "2026-11-02T01:39:54Z",
+      "notes_url": "https://git.nextendo.network/NextendoNetwork/citron-nextendo/releases/tag/nightly-linux",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "citron_nightly-d3df71e55-linux-x86_64-use-nopgo.AppImage",
+          "mirror_file": "citron_nightly-d3df71e55-linux-x86_64-use-nopgo.AppImage",
+          "size": 79708503,
+          "sha256": "d766e31c98d8b62bea8db9879b1f02015ad592b4b1cf2c92a7c51b5a8434fef3",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/citron_nightly-d3df71e55-linux-x86_64-use-nopgo.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/citron_nightly-d3df71e55-linux-x86_64-use-nopgo.AppImage",
+          "upstream_url": "https://git.nextendo.network/NextendoNetwork/citron-nextendo/releases/download/nightly-linux/citron_nightly-d3df71e55-linux-x86_64-use-nopgo.AppImage",
+          "mirrored_at": "2026-12-09T17:20:10Z",
           "mirror_ok": true
         }
       ]
