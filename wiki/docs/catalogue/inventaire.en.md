@@ -23,17 +23,17 @@ A `—` means the source does not exist for this entry. The version comes from `
 | Category | Entries | Mirror | Flatpak | No icon |
 | --- | :---: | :---: | :---: | :---: |
 | Sony | 7 | 5 | 6 | 0 |
-| Nintendo | 28 | 14 | 17 | 0 |
+| Nintendo | 28 | 17 | 17 | 0 |
 | Sega | 6 | 4 | 3 | 0 |
 | Microsoft | 4 | 4 | 1 | 0 |
 | Arcade | 4 | 3 | 2 | 0 |
 | Multi-system | 3 | 1 | 3 | 0 |
-| Front-ends | 8 | 3 | 4 | 0 |
+| Front-ends | 8 | 4 | 4 | 0 |
 | PC / Gaming | 17 | 3 | 16 | 0 |
 | Utilities | 8 | 3 | 5 | 3 |
 | BIOS | 3 | 0 | 0 | 3 |
 | Other | 8 | 0 | 8 | 0 |
-| **Total** | **96** | **40** | **65** | **6** |
+| **Total** | **96** | **44** | **65** | **6** |
 
 ## Sony
 
@@ -55,12 +55,12 @@ A `—` means the source does not exist for this entry. The version comes from `
 | **Cemu**<br><small>Wii U emulator.</small> | Wii U | AppImage | `v2.6` | [Flathub](https://flathub.org/apps/info.cemu.Cemu) | [GitHub](https://github.com/cemu-project/Cemu) | [61 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Cemu-2.6-x86_64.AppImage) | ✅ |
 | **melonDS**<br><small>Nintendo DS emulator.</small> | Nintendo DS | Archive (zip) | `1.1` | [Flathub](https://flathub.org/apps/net.kuribo64.melonDS) | [GitHub](https://github.com/melonDS-emu/melonDS) | [34 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/melonDS-1.1-appimage-x86_64.zip) | ✅ |
 | **Azahar**<br><small>Nintendo 3DS emulator (Citra successor).</small> | Nintendo 3DS | AppImage | `2127.1` | [Flathub](https://flathub.org/apps/org.azahar_emu.Azahar) | [GitHub](https://github.com/azahar-emu/azahar) | [136 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/azahar.AppImage) | ✅ |
-| **AzaharPlus**<br><small>Azahar fork (Nintendo 3DS) with extra features.</small> | Nintendo 3DS | AppImage | `—` | — | [GitHub](https://github.com/AzaharPlus/AzaharPlus) | — | ✅ |
+| **AzaharPlus**<br><small>Azahar fork (Nintendo 3DS) with extra features.</small> | Nintendo 3DS | AppImage | `AZAHAR_PLUS_2127_1_A` | — | [GitHub](https://github.com/AzaharPlus/AzaharPlus) | [192 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/azaharplus-2127.1-A-linux.AppImage) | ✅ |
 | **Hades**<br><small>Game Boy Advance emulator.</small> | Game Boy Advance | AppImage | `v1.2.1` | — | [GitHub](https://github.com/hades-emu/Hades) | [34 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/hades-1.2.1-linux-x64.appimage) | ✅ |
 | **Eden (stable)**<br><small>Nintendo Switch emulator (Yuzu fork), stable build.</small> | Nintendo Switch | AppImage | `v0.2.1` | [Flathub](https://flathub.org/apps/dev.eden_emu.eden) | [GitHub](https://github.com/eden-emu/eden) | [69 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Eden-Linux-v0.2.1-amd64-clang-pgo.AppImage) | ✅ |
 | **Eden (nightly)**<br><small>Nintendo Switch emulator, nightly builds (bleeding edge).</small> | Nintendo Switch | AppImage | `v1796709313.…2026-12-08` | — | [GitHub](https://github.com/eden-ci/nightly) | [68 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Eden-Linux-34de325f73-amd64-clang-pgo.AppImage) | ✅ |
-| **nxemu (stable)**<br><small>Nintendo Switch emulator, stable build from the official site.</small> | Nintendo Switch | AppImage | `—` | — | [Site](https://www.nxemu.com/) | — | ✅ |
-| **nxemu (dev)**<br><small>Nintendo Switch emulator, development build (bleeding edge).</small> | Nintendo Switch | AppImage | `—` | — | [Site](https://www.nxemu.com/downloads.html) | — | ✅ |
+| **nxemu (stable)**<br><small>Nintendo Switch emulator, stable build from the official site.</small> | Nintendo Switch | AppImage | `0.8.0-1152` | — | [Site](https://www.nxemu.com/) | [22 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/nxemu-0-8-0-1152-0ea97fb8-appimage) | ✅ |
+| **nxemu (dev)**<br><small>Nintendo Switch emulator, development build (bleeding edge).</small> | Nintendo Switch | AppImage | `0.9.0-dev-1185` | — | [Site](https://www.nxemu.com/downloads.html) | [22 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/nxemu-dev-0-9-0-1185-b30a678b-appimage) | ✅ |
 | **Ryubing (Ryujinx)**<br><small>Nintendo Switch emulator, community continuation of Ryujinx.</small> | Nintendo Switch | AppImage | `1.4.0` | [Flathub](https://flathub.org/apps/io.github.ryubing.Ryujinx) | [GitHub](https://github.com/projects/Ryubing) | [34 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/ryujinx-1.4.0-x64.AppImage) | ✅ |
 | **Ryujinx-Nextendo**<br><small>Nintendo Switch emulator (Ryujinx fork) connected to the Nextendo network.</small> | Nintendo Switch | Archive (archive) | `v1.10.8` | — | [GitHub](https://github.com/NextendoNetwork/Ryujinx-Nextendo) | [40 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Nextendo-1.10.8-linux-x64.tar.gz) | ✅ |
 | **Citron Nextendo**<br><small>Nintendo Switch emulator (Citron fork) connected to the Nextendo network, optimized build (PGO).</small> | Nintendo Switch | AppImage | `nightly-linux-2026-11-02` | — | [GitHub](https://github.com/NextendoNetwork/citron-nextendo) | [80 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/citron_nightly-d3df71e55-linux-x86_64_v3.AppImage) | ✅ |
@@ -124,7 +124,7 @@ A `—` means the source does not exist for this entry. The version comes from `
 | **EmulationStation Desktop Edition**<br><small>Graphical front-end for your whole game library.</small> | Multi-systèmes | AppImage | `3.5.0` | — | [Site](https://es-de.org/) | [125 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/ES-DE_x64.AppImage) | ✅ |
 | **NeoStation**<br><small>Modern front-end for your emulated game library.</small> | Multi-systèmes | AppImage | `v1.0.0-rc.2+3002` | — | [GitHub](https://github.com/misobadev/neostation-frontend) | [43 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/neostation-linux-x86_64-1.0.0-rc.2%2B3002.AppImage) | ✅ |
 | **ReEmu**<br><small>Front-end to organise and launch your emulated game library.</small> | Multi-systèmes | AppImage | `v0.1.21` | — | [GitHub](https://github.com/Kluis6/reemu) | [113 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/ReEmu_0.1.21_amd64.AppImage) | ✅ |
-| **OpenEmuX**<br><small>GTK4 front-end for RetroArch, inspired by OpenEmu.</small> | Multi-systèmes | AppImage | `—` | — | [GitHub](https://github.com/guilhermefeitosa66/OpenEmux) | — | ✅ |
+| **OpenEmuX**<br><small>GTK4 front-end for RetroArch, inspired by OpenEmu.</small> | Multi-systèmes | AppImage | `v1.28.0` | — | [GitHub](https://github.com/guilhermefeitosa66/OpenEmux) | [134 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/OpenEmux-1.28.0-x86_64.AppImage) | ✅ |
 | **Pegasus**<br><small>Customisable Qt-based front-end.</small> | Multi-systèmes | AppImage | `—` | [Flathub](https://flathub.org/apps/org.pegasus_frontend.Pegasus) | [GitHub](https://github.com/mmatyas/pegasus-frontend) | — | ✅ |
 | **RetroDECK**<br><small>All-in-one retro gaming platform (EmulationStation + emulators).</small> | Multi-systèmes | Flatpak | `—` | [Flathub](https://flathub.org/apps/net.retrodeck.retrodeck) | [Site](https://retrodeck.net/) | — | ✅ |
 | **Mednaffe**<br><small>Graphical front-end for Mednafen.</small> | Multi-systèmes | Flatpak | `—` | [Flathub](https://flathub.org/apps/com.github.AmatCoder.mednaffe) | [Site](https://github.com/AmatCoder/mednaffe) | — | ✅ |
@@ -188,17 +188,13 @@ A `—` means the source does not exist for this entry. The version comes from `
 
 ## What is missing
 
-- **56 entries** have no mirrored file. Most of them install from Flathub only, or use a direct link.
+- **52 entries** have no mirrored file. Most of them install from Flathub only, or use a direct link.
 - **6 entries** have no icon.
 
 ### Entries without a mirrored file
 
 | Entry | Format | Reason |
 | --- | --- | --- |
-| AzaharPlus | AppImage | No asset found |
-| nxemu (stable) | AppImage | Direct link, no mirror |
-| nxemu (dev) | AppImage | Direct link, no mirror |
-| OpenEmuX | AppImage | No asset found |
 | Pegasus | AppImage | No asset found |
 | BIOS PlayStation | BIOS page | No asset found |
 | BIOS PlayStation 2 | BIOS page | No asset found |

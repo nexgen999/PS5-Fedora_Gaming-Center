@@ -47,13 +47,25 @@ NO = "—"
 
 
 def load_catalog() -> dict:
-    """Catalogue distant (à jour), sinon catalogue local."""
+    """Catalogue local (écrit par la synchro), sinon catalogue distant.
+
+    L'ordre compte : le workflow « Sync assets » régénère cette page juste
+    après avoir mis à jour catalog/index.json, donc avant le commit. Lire le
+    fichier local évite de repartir de la version encore en ligne.
+    """
+    local = ROOT / "catalog/index.json"
+    if local.is_file():
+        try:
+            entries = json.loads(local.read_text()).get("entries", {})
+            if entries:
+                return entries
+        except Exception:  # noqa: BLE001 - catalogue local illisible
+            pass
     try:
         with urllib.request.urlopen(CATALOG_URL, timeout=30) as resp:
             return json.load(resp).get("entries", {})
-    except Exception:
-        local = ROOT / "catalog/index.json"
-        return json.loads(local.read_text()).get("entries", {})
+    except Exception:  # noqa: BLE001 - pas de réseau : page sans versions
+        return {}
 
 
 def load_sources() -> list[dict]:
