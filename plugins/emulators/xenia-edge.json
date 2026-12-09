@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "xenia-edge",
+  "kind": "emulator",
+  "name": "Xenia Edge",
+  "publisher": "has207",
+  "description": "Émulateur Xbox 360 (branche Edge, builds datés).",
+  "description_en": "Xbox 360 emulator (Edge branch, dated builds).",
+  "category": "microsoft",
+  "systems": [
+    "Xbox 360"
+  ],
+  "homepage": "https://github.com/has207/xenia-edge",
+  "repo": "has207/xenia-edge",
+  "license": "BSD-3-Clause",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "xenia_edge_.*_linux\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "xenia_edge.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/xenia-edge",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "links": [
+    {
+      "label": "Releases GitHub",
+      "label_en": "GitHub releases",
+      "url": "https://github.com/has207/xenia-edge/releases"
+    }
+  ],
+  "plugin_version": "452ed39ac178"
+}

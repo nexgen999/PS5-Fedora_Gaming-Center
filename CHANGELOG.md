@@ -3,6 +3,22 @@
 Toutes les versions notables de **PS5 Fedora - Gaming Center**.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.3.2] - 2026-12-09
+
+### Ajouté
+
+- ReEmu, front-end pour la bibliothèque de jeux émulés (AppImage).
+- Xenia Edge, émulateur Xbox 360 (AppImage, builds datés).
+- ScarletNX, émulateur Nintendo Switch (AppImage, builds de CI).
+- Icônes : reemu, xenia-edge, scarletnx.
+
+### Modifié
+
+- Lutris : installation depuis l'AppImage officielle GitHub (v0.5.23) au lieu
+  du Flatpak seul.
+- Heroic : installation depuis l'AppImage officielle GitHub (v3.0.0-beta.2).
+  Un lien mène aux paquets RPM et DEB.
+
 ## [0.3.1] - 2026-12-09
 
 ### Ajouté

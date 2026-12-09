@@ -9,7 +9,7 @@
   "category": "pcapp",
   "systems": [],
   "homepage": "https://heroicgameslauncher.com/",
-  "repo": null,
+  "repo": "Heroic-Games-Launcher/HeroicGamesLauncher",
   "license": "GPL-3.0",
   "icon": null,
   "mirror": true,
@@ -19,12 +19,12 @@
     "version": null
   },
   "release": {
-    "asset_pattern": null,
-    "include_prerelease": false
+    "asset_pattern": "linux-x86_64\\.AppImage$",
+    "include_prerelease": true
   },
   "install": {
-    "mode": "flatpak",
-    "binary_name": null,
+    "mode": "appimage",
+    "binary_name": "Heroic.AppImage",
     "desktop_entry": true,
     "desktop_categories": "Game;",
     "launch_args": [],
@@ -35,7 +35,7 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.var/app/com.heroicgameslauncher.hgl",
+    "config": "~/.config/heroic",
     "data": null,
     "bios": null
   },
@@ -51,5 +51,17 @@
       "x86_64"
     ]
   },
-  "plugin_version": "3b3988b6e58d"
+  "links": [
+    {
+      "label": "Site officiel",
+      "label_en": "Official site",
+      "url": "https://heroicgameslauncher.com/"
+    },
+    {
+      "label": "Releases GitHub (AppImage, RPM, DEB)",
+      "label_en": "GitHub releases (AppImage, RPM, DEB)",
+      "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases"
+    }
+  ],
+  "plugin_version": "a58bf2b26025"
 }

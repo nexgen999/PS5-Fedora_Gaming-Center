@@ -236,8 +236,8 @@
       "id": "heroic",
       "kind": "pcapp",
       "path": "plugins/pcapps/heroic.json",
-      "plugin_version": "3b3988b6e58d",
-      "sha256": "440aa78649c060cdc0fd4bc28e02d0e470ddcc256d8a21d7d328820555a22c76"
+      "plugin_version": "a58bf2b26025",
+      "sha256": "5811658d5b624cca7b6a6538c74fc9d56606cfd3c52cc523a590eb9050ac2c68"
     },
     {
       "id": "itch",
@@ -271,8 +271,8 @@
       "id": "lutris",
       "kind": "pcapp",
       "path": "plugins/pcapps/lutris.json",
-      "plugin_version": "151ef3d16265",
-      "sha256": "17105bc8b660671394ad16f84cd7e728b4cd7537217242356b8122bcb01fd03a"
+      "plugin_version": "ef5e1bece434",
+      "sha256": "ea6a05c9cbd895f14e27452d8edef06b0b53cee8a7e43c5b17ba26bb6ee1da56"
     },
     {
       "id": "m64py",
@@ -429,6 +429,13 @@
       "sha256": "d849078a2d1b4b5fe7a4797d927dd3a5242e05f56729d2b043310d6e4d2ff9f6"
     },
     {
+      "id": "reemu",
+      "kind": "frontend",
+      "path": "plugins/frontends/reemu.json",
+      "plugin_version": "6d32be2aa1ac",
+      "sha256": "1c8508c62a9c70e1537fbd9fafb495d1a6ca73eeeb1ce695ca99473e78727a62"
+    },
+    {
       "id": "retroarch",
       "kind": "emulator",
       "path": "plugins/emulators/retroarch.json",
@@ -469,6 +476,13 @@
       "path": "plugins/emulators/sameboy.json",
       "plugin_version": "1efd1b2f3238",
       "sha256": "2fdeaa04bfd3f36cdd9acbc148cfa7498a23949cc546b1677c66351c0b624eed"
+    },
+    {
+      "id": "scarletnx",
+      "kind": "emulator",
+      "path": "plugins/emulators/scarletnx.json",
+      "plugin_version": "1fed86b96ff3",
+      "sha256": "ecc688396a7f99e3b2c709bb68c07481dfa2935436453ec668367eb64e3434c1"
     },
     {
       "id": "shadps4",
@@ -581,6 +595,13 @@
       "path": "plugins/emulators/xenia-canary.json",
       "plugin_version": "032065638bed",
       "sha256": "61a6f0f2ef12d5df0bf7f08b5d5ac6848c3aa9671a9e820c82883bbce3567183"
+    },
+    {
+      "id": "xenia-edge",
+      "kind": "emulator",
+      "path": "plugins/emulators/xenia-edge.json",
+      "plugin_version": "452ed39ac178",
+      "sha256": "dc8f2bf0161bdca9403bca11893ed78b43ded2ecb2327dc0cc4cc20590763751"
     }
   ]
 }

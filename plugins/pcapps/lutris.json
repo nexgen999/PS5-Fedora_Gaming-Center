@@ -9,7 +9,7 @@
   "category": "pcapp",
   "systems": [],
   "homepage": "https://lutris.net/",
-  "repo": null,
+  "repo": "lutris/lutris",
   "license": "GPL-3.0",
   "icon": null,
   "mirror": true,
@@ -19,12 +19,12 @@
     "version": null
   },
   "release": {
-    "asset_pattern": null,
+    "asset_pattern": "Lutris-.*x86_64\\.AppImage$",
     "include_prerelease": false
   },
   "install": {
-    "mode": "flatpak",
-    "binary_name": null,
+    "mode": "appimage",
+    "binary_name": "Lutris.AppImage",
     "desktop_entry": true,
     "desktop_categories": "Game;",
     "launch_args": [],
@@ -35,7 +35,7 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.var/app/net.lutris.Lutris",
+    "config": "~/.config/lutris",
     "data": null,
     "bios": null
   },
@@ -51,5 +51,17 @@
       "x86_64"
     ]
   },
-  "plugin_version": "151ef3d16265"
+  "links": [
+    {
+      "label": "Site officiel",
+      "label_en": "Official site",
+      "url": "https://lutris.net/"
+    },
+    {
+      "label": "Releases GitHub",
+      "label_en": "GitHub releases",
+      "url": "https://github.com/lutris/lutris/releases"
+    }
+  ],
+  "plugin_version": "ef5e1bece434"
 }

@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "id": "reemu",
+  "kind": "frontend",
+  "name": "ReEmu",
+  "publisher": "Kluis6",
+  "description": "Front-end pour organiser et lancer votre bibliothèque de jeux émulés.",
+  "description_en": "Front-end to organise and launch your emulated game library.",
+  "category": "frontend",
+  "systems": [
+    "Multi-systèmes"
+  ],
+  "homepage": "https://kluis6.github.io/reemu/",
+  "repo": "Kluis6/reemu",
+  "license": "MIT",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "ReEmu_.*_amd64\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "ReEmu.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/reemu",
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "links": [
+    {
+      "label": "Site officiel",
+      "label_en": "Official site",
+      "url": "https://kluis6.github.io/reemu/"
+    },
+    {
+      "label": "Releases GitHub",
+      "label_en": "GitHub releases",
+      "url": "https://github.com/Kluis6/reemu/releases"
+    }
+  ],
+  "plugin_version": "6d32be2aa1ac"
+}

@@ -726,6 +726,43 @@ apps:
       notes_en: "Lichii is experimental: it needs keys dumped from your own console."
     hooks: {post_install: null, pre_uninstall: null}
 
+  - id: scarletnx
+    name: ScarletNX
+    kind: emulator
+    category: nintendo
+    systems: [Nintendo Switch]
+    description: "Émulateur Nintendo Switch (builds de CI)."
+    description_en: "Nintendo Switch emulator (CI builds)."
+    publisher: ScarletNX
+    homepage: https://github.com/scarletnx/ScarletNX
+    repo: scarletnx/ScarletNX
+    license: GPL-3.0
+    # Les releases sont des builds de CI, marquées préliminaires.
+    asset_pattern: 'ScarletNX-linux-x86_64\.AppImage$'
+    include_prerelease: true
+    rolling: true
+    mode: appimage
+    binary_name: ScarletNX.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    links:
+      - label: "Releases GitHub"
+        label_en: "GitHub releases"
+        url: https://github.com/scarletnx/ScarletNX/releases
+    dirs:
+      config: "~/.config/scarletnx"
+      data: null
+      bios: null
+    bios:
+      required: true
+      files:
+        - path: "prod.keys"
+          sha256: null
+          note: "Clés Switch extraites de votre console."
+      notes_fr: "Placez vos clés Switch dans le dossier keys. Aucune clé n'est distribuée."
+      notes_en: "Place your Switch keys in the keys folder. No key is distributed."
+    hooks: {post_install: null, pre_uninstall: null}
+
   - id: flycast-dojo
     name: Flycast Dojo
     kind: emulator
@@ -786,6 +823,35 @@ apps:
         url: https://github.com/crazyriddler/xbased/releases
     dirs:
       config: "~/.config/xbased"
+      data: null
+      bios: null
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: xenia-edge
+    name: Xenia Edge
+    kind: emulator
+    category: microsoft
+    systems: [Xbox 360]
+    description: "Émulateur Xbox 360 (branche Edge, builds datés)."
+    description_en: "Xbox 360 emulator (Edge branch, dated builds)."
+    publisher: has207
+    homepage: https://github.com/has207/xenia-edge
+    repo: has207/xenia-edge
+    license: BSD-3-Clause
+    # Les tags sont des dates : la release la plus récente est prise.
+    asset_pattern: 'xenia_edge_.*_linux\.AppImage$'
+    rolling: true
+    mode: appimage
+    binary_name: xenia_edge.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    links:
+      - label: "Releases GitHub"
+        label_en: "GitHub releases"
+        url: https://github.com/has207/xenia-edge/releases
+    dirs:
+      config: "~/.config/xenia-edge"
       data: null
       bios: null
     bios: null
@@ -862,6 +928,37 @@ apps:
     mirror: true
     dirs:
       config: "~/.config/neostation"
+      data: null
+      bios: null
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: reemu
+    name: ReEmu
+    kind: frontend
+    category: frontend
+    systems: [Multi-systèmes]
+    description: "Front-end pour organiser et lancer votre bibliothèque de jeux émulés."
+    description_en: "Front-end to organise and launch your emulated game library."
+    publisher: Kluis6
+    homepage: https://kluis6.github.io/reemu/
+    repo: Kluis6/reemu
+    license: MIT
+    # L'asset Linux est une AppImage x86_64.
+    asset_pattern: 'ReEmu_.*_amd64\.AppImage$'
+    mode: appimage
+    binary_name: ReEmu.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    links:
+      - label: "Site officiel"
+        label_en: "Official site"
+        url: https://kluis6.github.io/reemu/
+      - label: "Releases GitHub"
+        label_en: "GitHub releases"
+        url: https://github.com/Kluis6/reemu/releases
+    dirs:
+      config: "~/.config/reemu"
       data: null
       bios: null
     bios: null
@@ -1142,11 +1239,24 @@ apps:
     description_en: "Launcher for Epic, GOG and Amazon games."
     publisher: Heroic Games Launcher
     homepage: https://heroicgameslauncher.com/
+    repo: Heroic-Games-Launcher/HeroicGamesLauncher
     license: GPL-3.0
     flatpak_id: com.heroicgameslauncher.hgl
-    mode: flatpak
+    # AppImage Linux x86_64. Les releases actuelles sont des bêtas.
+    asset_pattern: 'linux-x86_64\.AppImage$'
+    include_prerelease: true
+    mode: appimage
+    binary_name: Heroic.AppImage
     desktop_categories: "Game;"
-    dirs: {config: "~/.var/app/com.heroicgameslauncher.hgl", data: null, bios: null}
+    mirror: true
+    links:
+      - label: "Site officiel"
+        label_en: "Official site"
+        url: https://heroicgameslauncher.com/
+      - label: "Releases GitHub (AppImage, RPM, DEB)"
+        label_en: "GitHub releases (AppImage, RPM, DEB)"
+        url: https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases
+    dirs: {config: "~/.config/heroic", data: null, bios: null}
 
   - id: lutris
     name: Lutris
@@ -1156,11 +1266,23 @@ apps:
     description_en: "Video game preservation platform for Linux."
     publisher: Lutris Team
     homepage: https://lutris.net/
+    repo: lutris/lutris
     license: GPL-3.0
     flatpak_id: net.lutris.Lutris
-    mode: flatpak
+    # AppImage officielle publiée sur GitHub (x86_64).
+    asset_pattern: 'Lutris-.*x86_64\.AppImage$'
+    mode: appimage
+    binary_name: Lutris.AppImage
     desktop_categories: "Game;"
-    dirs: {config: "~/.var/app/net.lutris.Lutris", data: null, bios: null}
+    mirror: true
+    links:
+      - label: "Site officiel"
+        label_en: "Official site"
+        url: https://lutris.net/
+      - label: "Releases GitHub"
+        label_en: "GitHub releases"
+        url: https://github.com/lutris/lutris/releases
+    dirs: {config: "~/.config/lutris", data: null, bios: null}
 
   - id: universe
     name: Universe
