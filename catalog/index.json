@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T22:19:14Z",
+  "generated_at": "2026-12-10T00:30:24Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -1247,6 +1247,30 @@
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/RecompLauncher_0.95.0-beta.1_amd64.AppImage",
           "upstream_url": "https://github.com/elripalda/RecompLauncher/releases/download/v0.95.0-beta.1/RecompLauncher_0.95.0-beta.1_amd64.AppImage",
           "mirrored_at": "2026-12-09T22:19:13Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "nsw-home": {
+      "version": "v0.3.11",
+      "naming": 2,
+      "tag": "v0.3.11",
+      "published_at": "2026-12-03T18:35:48Z",
+      "notes_url": "https://github.com/daniel-madrid-07/NSW-Home/releases/tag/v0.3.11",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "NSW-Home-x86_64.AppImage",
+          "mirror_file": "NSW-Home-x86_64.AppImage",
+          "size": 5425656,
+          "sha256": "bc5eee6e26078be25bd4510c66afe362cf4ff6dc239048d3c21b1c49f6802d34",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/NSW-Home-x86_64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/NSW-Home-x86_64.AppImage",
+          "upstream_url": "https://github.com/daniel-madrid-07/NSW-Home/releases/download/v0.3.11/NSW-Home-x86_64.AppImage",
+          "mirrored_at": "2026-12-10T00:30:20Z",
           "mirror_ok": true
         }
       ]

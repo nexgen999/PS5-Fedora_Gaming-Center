@@ -28,12 +28,12 @@ A `—` means the source does not exist for this entry. The version comes from `
 | Microsoft | 4 | 4 | 1 | 0 |
 | Arcade | 4 | 3 | 2 | 0 |
 | Multi-system | 3 | 1 | 3 | 0 |
-| Front-ends | 10 | 6 | 4 | 0 |
+| Front-ends | 11 | 7 | 4 | 0 |
 | PC / Gaming | 19 | 5 | 16 | 0 |
 | Utilities | 10 | 5 | 5 | 3 |
 | BIOS | 3 | 0 | 0 | 3 |
 | Other | 8 | 0 | 8 | 0 |
-| **Total** | **104** | **52** | **65** | **6** |
+| **Total** | **105** | **53** | **65** | **6** |
 
 ## Sony
 
@@ -130,6 +130,7 @@ A `—` means the source does not exist for this entry. The version comes from `
 | **CosmoU**<br><small>Cemu front-end for Wii U, with automatic setup and a home menu.</small> | Wii U | AppImage | `v0.15.1` | — | [GitHub](https://github.com/Eryski/CosmoU) | [126 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/CosmoU-Linux-0.15.1.AppImage) | ✅ |
 | **Boxshelf**<br><small>TV-style 3D box-art front-end for emulators, Steam games and media apps.</small> | Multi-systèmes | AppImage | `v1.82.0-beta.14` | — | [GitHub](https://github.com/sassiestrhihno/boxshelf-beta) | [119 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Boxshelf-1.82.0-beta.14-linux.AppImage) | ✅ |
 | **Pegasus**<br><small>Customisable Qt-based front-end.</small> | Multi-systèmes | AppImage | `—` | [Flathub](https://flathub.org/apps/org.pegasus_frontend.Pegasus) | [GitHub](https://github.com/mmatyas/pegasus-frontend) | — | ✅ |
+| **NSW-Home**<br><small>Nintendo Switch style home menu to launch your emulated Switch games (Ryujinx, Eden, Citron…).</small> | Nintendo Switch | AppImage | `v0.3.11` | — | [GitHub](https://github.com/daniel-madrid-07/NSW-Home) | [5 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/NSW-Home-x86_64.AppImage) | ✅ |
 | **RetroDECK**<br><small>All-in-one retro gaming platform (EmulationStation + emulators).</small> | Multi-systèmes | Flatpak | `—` | [Flathub](https://flathub.org/apps/net.retrodeck.retrodeck) | [Site](https://retrodeck.net/) | — | ✅ |
 | **Mednaffe**<br><small>Graphical front-end for Mednafen.</small> | Multi-systèmes | Flatpak | `—` | [Flathub](https://flathub.org/apps/com.github.AmatCoder.mednaffe) | [Site](https://github.com/AmatCoder/mednaffe) | — | ✅ |
 | **M64Py**<br><small>Graphical front-end for Mupen64Plus.</small> | N64 | Flatpak | `—` | [Flathub](https://flathub.org/apps/net.sourceforge.m64py.M64Py) | [Site](https://github.com/mupen64plus/mupen64plus-ui-python) | — | ✅ |
