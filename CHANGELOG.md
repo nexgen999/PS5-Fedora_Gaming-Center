@@ -3,6 +3,14 @@
 Toutes les versions notables de **PS5 Fedora - Gaming Center**.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.3.12] - 2026-12-10
+
+### Ajouté
+
+- Wiki : nouvelle page « Dossiers d'application », qui liste pour chaque
+  application le dossier d'installation et les dossiers de configuration, de
+  données et de BIOS, avec son icône. Les dossiers non confirmés sont marqués.
+
 ## [0.3.11] - 2026-12-10
 
 ### Corrigé
