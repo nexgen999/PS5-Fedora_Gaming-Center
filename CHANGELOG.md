@@ -3,6 +3,15 @@
 Toutes les versions notables de **PS5 Fedora - Gaming Center**.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.3.10] - 2026-12-10
+
+### Corrigé
+
+- DuckStation : les dossiers sont maintenant `~/.local/share/duckstation` et
+  `~/.local/share/duckstation/bios`, là où l'AppImage écrit ses données.
+- Les dossiers déclarés suivent le compte qui lance l'application et son
+  `XDG_DATA_HOME` : ils restent justes avec un autre nom d'utilisateur.
+
 ## [0.3.9] - 2026-12-09
 
 ### Modifié

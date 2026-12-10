@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 from typing import Any
 
@@ -97,11 +98,27 @@ def ensure_dirs() -> None:
         path.mkdir(parents=True, exist_ok=True)
 
 
+USER_VARS = (
+    ("XDG_DATA_HOME", lambda: _xdg("XDG_DATA_HOME", "~/.local/share")),
+    ("XDG_CONFIG_HOME", lambda: _xdg("XDG_CONFIG_HOME", "~/.config")),
+    ("XDG_STATE_HOME", lambda: _xdg("XDG_STATE_HOME", "~/.local/state")),
+    ("HOME", Path.home),
+)
+
+
 def expand(value: str | None) -> Path | None:
-    """Développe ``~`` et les variables d'environnement d'un chemin de plugin."""
+    """Développe ``~`` et les variables du compte courant d'un chemin de plugin.
+
+    ``$HOME`` et ``$XDG_DATA_HOME`` sont résolus ici, même quand la variable
+    n'est pas exportée : les chemins restent justes pour tout utilisateur.
+    """
     if not value:
         return None
-    return Path(os.path.expandvars(value)).expanduser()
+    text = str(value)
+    for name, resolver in USER_VARS:
+        pattern = re.compile(r"\$\{?" + name + r"\}?(?![A-Za-z0-9_])")
+        text = pattern.sub(str(resolver()), text)
+    return Path(os.path.expandvars(text)).expanduser()
 
 
 def load_config() -> dict[str, Any]:

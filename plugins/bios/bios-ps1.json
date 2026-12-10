@@ -39,7 +39,7 @@
   "dirs": {
     "config": null,
     "data": null,
-    "bios": "~/.config/duckstation/bios"
+    "bios": "$XDG_DATA_HOME/duckstation/bios"
   },
   "bios": {
     "required": true,
@@ -69,5 +69,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "c6319650608f"
+  "plugin_version": "d2bdd043546a"
 }

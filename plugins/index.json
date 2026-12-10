@@ -47,8 +47,8 @@
       "id": "bios-ps1",
       "kind": "bios",
       "path": "plugins/bios/bios-ps1.json",
-      "plugin_version": "c6319650608f",
-      "sha256": "049a298856e83d5e8d4bd8ee54499d9aeb1a3742d842542f486eacf7bc717568"
+      "plugin_version": "d2bdd043546a",
+      "sha256": "507f6989b4eb04fea9600a6918585f3e99880cc580d9cbab713033fbfda35741"
     },
     {
       "id": "bios-ps2",
@@ -180,8 +180,8 @@
       "id": "duckstation",
       "kind": "emulator",
       "path": "plugins/emulators/duckstation.json",
-      "plugin_version": "40ef0f95b28d",
-      "sha256": "5dad200d03d07d7f7b5438cc8a1a52f3abc8e2a96a91ba65c49f897367bc1707"
+      "plugin_version": "0246629d972e",
+      "sha256": "ef5c69393355f8bb6af2ce2c84f76382d7eb96d68418dba368071eeae591bf64"
     },
     {
       "id": "eden",

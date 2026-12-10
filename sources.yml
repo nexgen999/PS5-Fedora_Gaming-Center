@@ -160,9 +160,9 @@ apps:
     desktop_categories: "Game;Emulator;"
     mirror: true
     dirs:
-      config: "~/.config/duckstation"
-      data: null
-      bios: "~/.config/duckstation/bios"
+      config: null
+      data: "$XDG_DATA_HOME/duckstation"
+      bios: "$XDG_DATA_HOME/duckstation/bios"
     bios:
       required: true
       files:
@@ -1686,7 +1686,7 @@ apps:
     dirs:
       config: null
       data: null
-      bios: "~/.config/duckstation/bios"
+      bios: "$XDG_DATA_HOME/duckstation/bios"
     bios:
       required: true
       files:
