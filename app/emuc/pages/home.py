@@ -42,11 +42,22 @@ def build(window) -> Adw.NavigationPage:
     bar.set_margin_bottom(10)
     bar.append(switcher)
 
+    # Bandeau et onglets dans une colonne étroite, comme les fiches.
+    top = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    top.append(_hero(window))
+    top.append(bar)
+
     outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-    outer.append(_hero(window))
-    outer.append(bar)
+    outer.append(_clamp(top))
     outer.append(stack)
     return common.page(T("section.home"), outer)
+
+
+def _clamp(content: Gtk.Widget) -> Adw.Clamp:
+    """Colonne centrée : même largeur de lecture que les pages d'application."""
+    clamp = Adw.Clamp(maximum_size=820, tightening_threshold=600)
+    clamp.set_child(content)
+    return clamp
 
 
 # ---------------------------------------------------------------------- bandeau
@@ -102,7 +113,7 @@ def _hero(window) -> Gtk.Widget:
 
 def _scroll(content: Gtk.Widget) -> Gtk.Widget:
     scroller = Gtk.ScrolledWindow(vexpand=True, hexpand=True)
-    scroller.set_child(content)
+    scroller.set_child(_clamp(content))
     return scroller
 
 
@@ -179,7 +190,7 @@ def _information(window) -> Gtk.Widget:
             T("journal.subtitle"),
             "utilities-terminal-symbolic",
             activatable=True,
-            callback=lambda: window.select_section("journal"),
+            callback=lambda: window.open_journal(),
         )
     )
     _add(box, links)

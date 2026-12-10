@@ -208,6 +208,10 @@ class MainWindow(Adw.ApplicationWindow):
     def open_changelog(self) -> None:
         self.nav.push(changelog.build(self))
 
+    def open_journal(self) -> None:
+        """Page journal, empilée : elle garde la flèche de retour."""
+        self.nav.push(journalpage.build(self))
+
     # ------------------------------------------------------------------ actions
 
     def toast(self, message: str) -> None:

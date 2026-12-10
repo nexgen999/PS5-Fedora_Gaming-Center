@@ -21,7 +21,6 @@ SECTIONS: list[Section] = [
     Section("bios", "drive-harddisk-symbolic", "section.bios", 2),
     Section("tools", "applications-utilities-symbolic", "section.tools", 2),
     Section("addons", "application-x-addon-symbolic", "section.addons", 3),
-    Section("journal", "utilities-terminal-symbolic", "section.journal", 3),
 ]
 
 KIND_SECTIONS = {

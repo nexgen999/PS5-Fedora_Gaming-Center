@@ -3,6 +3,15 @@
 All notable versions of **PS5 Fedora - Gaming Center**.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.15] - 2026-12-10
+
+### Changed
+
+- Home page: the banner and the settings sit in a narrow column, like the app
+  pages. The release notes keep the full width.
+- The journal opens from the home page with a back arrow.
+- The journal is no longer in the sidebar: one entry point only.
+
 ## [0.3.14] - 2026-12-10
 
 ### Changed
