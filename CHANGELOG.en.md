@@ -3,6 +3,13 @@
 All notable versions of **PS5 Fedora - Gaming Center**.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.14] - 2026-12-10
+
+### Changed
+
+- Home page: the logo banner has no grey background. The logo, the name and the
+  version stay in the same place, without a frame.
+
 ## [0.3.13] - 2026-12-10
 
 ### Added

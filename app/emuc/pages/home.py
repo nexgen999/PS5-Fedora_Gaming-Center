@@ -55,10 +55,9 @@ def build(window) -> Adw.NavigationPage:
 def _hero(window) -> Gtk.Widget:
     """Logo, nom et version sur une seule ligne, avec l'état des installations."""
     box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=14)
-    box.add_css_class("emu-hero")
     box.set_margin_start(18)
     box.set_margin_end(18)
-    box.set_margin_top(4)
+    box.set_margin_top(12)
 
     icon_file = paths.APP_DIR / "icons" / "128" / "emu-center.png"
     if icon_file.is_file():

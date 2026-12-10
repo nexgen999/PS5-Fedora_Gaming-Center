@@ -3,6 +3,13 @@
 Toutes les versions notables de **PS5 Fedora - Gaming Center**.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.3.14] - 2026-12-10
+
+### Modifié
+
+- Accueil : le bandeau du logo n'a plus de fond gris. Le logo, le nom et la
+  version restent à la même place, sans cadre.
+
 ## [0.3.13] - 2026-12-10
 
 ### Ajouté

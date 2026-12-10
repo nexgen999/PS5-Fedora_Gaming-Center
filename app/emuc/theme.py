@@ -33,12 +33,6 @@ ACCENT_ORDER = ("blue", "teal", "green", "yellow", "orange", "red", "pink", "pur
 
 # Styles propres à l'application : bandeau d'accueil, pastilles d'état et de format.
 APP_CSS = """
-.emu-hero {
-    border-radius: 14px;
-    padding: 14px 16px;
-    background-color: alpha(@window_fg_color, 0.05);
-    border: 1px solid alpha(@window_fg_color, 0.08);
-}
 .emu-hero-title {
     font-size: 1.35em;
     font-weight: 800;
