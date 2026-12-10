@@ -38,8 +38,8 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.config/dolphin-emu",
-    "data": null,
+    "config": "$XDG_CONFIG_HOME/dolphin-emu",
+    "data": "$XDG_DATA_HOME/dolphin-emu",
     "bios": null
   },
   "bios": null,
@@ -86,5 +86,5 @@
       "url": "https://flathub.org/apps/org.DolphinEmu.dolphin-emu"
     }
   ],
-  "plugin_version": "6c2aeeab8ec9"
+  "plugin_version": "e3608cc915bb"
 }

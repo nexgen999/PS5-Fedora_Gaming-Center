@@ -37,9 +37,9 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.config/ymir-sdl3",
-    "data": "~/.local/share/ymir-sdl3",
-    "bios": "~/.local/share/ymir-sdl3"
+    "config": "$XDG_DATA_HOME/Ymir",
+    "data": "$XDG_DATA_HOME/Ymir",
+    "bios": "$XDG_DATA_HOME/Ymir/roms/ipl"
   },
   "bios": {
     "required": true,
@@ -76,5 +76,5 @@
       "url": "https://github.com/ymir-emu/Ymir/releases"
     }
   ],
-  "plugin_version": "1988cce494e7"
+  "plugin_version": "228435dac745"
 }

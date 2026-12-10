@@ -37,8 +37,8 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.local/share/supermodel-dojo",
-    "data": null,
+    "config": "$XDG_CONFIG_HOME/supermodel-dojo",
+    "data": "$XDG_DATA_HOME/supermodel-dojo",
     "bios": null
   },
   "bios": {
@@ -65,5 +65,5 @@
       "url": "https://github.com/blueminder/supermodel-dojo/releases"
     }
   ],
-  "plugin_version": "a7389ffd87a9"
+  "plugin_version": "c5f017bc68f5"
 }

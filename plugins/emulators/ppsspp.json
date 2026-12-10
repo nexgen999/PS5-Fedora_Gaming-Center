@@ -37,8 +37,8 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.config/ppsspp",
-    "data": null,
+    "config": "$XDG_CONFIG_HOME/ppsspp",
+    "data": "$XDG_CONFIG_HOME/ppsspp/PSP",
     "bios": null
   },
   "bios": null,
@@ -70,5 +70,5 @@
       "url": "https://github.com/hrydgard/ppsspp/releases"
     }
   ],
-  "plugin_version": "192eadf806b6"
+  "plugin_version": "b489b587db95"
 }

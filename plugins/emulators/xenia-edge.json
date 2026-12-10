@@ -37,7 +37,7 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.config/xenia-edge",
+    "config": "$XDG_DATA_HOME/Xenia",
     "data": null,
     "bios": null
   },
@@ -60,5 +60,5 @@
       "url": "https://github.com/has207/xenia-edge/releases"
     }
   ],
-  "plugin_version": "452ed39ac178"
+  "plugin_version": "54c955f40225"
 }

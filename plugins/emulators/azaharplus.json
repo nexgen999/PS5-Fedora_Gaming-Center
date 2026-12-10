@@ -37,21 +37,21 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.config/azahar",
-    "data": null,
-    "bios": "~/.local/share/azahar/sysdata"
+    "config": "$XDG_CONFIG_HOME/azaharplus-emu",
+    "data": "$XDG_DATA_HOME/azaharplus-emu",
+    "bios": "$XDG_DATA_HOME/azaharplus-emu/sysdata"
   },
   "bios": {
     "required": true,
     "files": [
       {
-        "path": "sysdata/…",
+        "path": "keys.txt",
         "sha256": null,
-        "note": "Fichiers système 3DS extraits de votre console."
+        "note": "Clés 3DS (keys.txt) extraites de votre console."
       }
     ],
-    "notes_fr": "AzaharPlus utilise les dossiers d'Azahar : mêmes fichiers système 3DS, fournis par vous.",
-    "notes_en": "AzaharPlus uses Azahar's folders: same 3DS system files, provided by you."
+    "notes_fr": "AzaharPlus a ses propres dossiers : mêmes fichiers système 3DS, fournis par vous.",
+    "notes_en": "AzaharPlus has its own folders: same 3DS system files, provided by you."
   },
   "hooks": {
     "post_install": null,
@@ -71,5 +71,5 @@
       "url": "https://github.com/AzaharPlus/AzaharPlus/releases"
     }
   ],
-  "plugin_version": "580a18c6a991"
+  "plugin_version": "d23482850355"
 }

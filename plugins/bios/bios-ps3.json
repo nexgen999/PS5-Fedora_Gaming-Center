@@ -39,13 +39,13 @@
   "dirs": {
     "config": null,
     "data": null,
-    "bios": "~/.config/rpcs3/dev_hdd0"
+    "bios": "$XDG_CONFIG_HOME/rpcs3/dev_flash"
   },
   "bios": {
     "required": true,
     "files": [
       {
-        "path": "dev_flash/sys/external/*",
+        "path": "sys/external/*",
         "sha256": null,
         "note": "Firmware PS3 installé depuis un fichier PUP fourni par l'utilisateur."
       }
@@ -64,5 +64,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "3d52ce28dd32"
+  "plugin_version": "ce70c28d3b02"
 }

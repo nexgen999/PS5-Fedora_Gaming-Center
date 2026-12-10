@@ -37,9 +37,9 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.config/Vita3K",
-    "data": null,
-    "bios": "~/.local/share/Vita3K"
+    "config": "$XDG_CONFIG_HOME/Vita3K",
+    "data": "$XDG_DATA_HOME/Vita3K",
+    "bios": "$XDG_DATA_HOME/Vita3K/Vita3K"
   },
   "bios": {
     "required": true,
@@ -64,5 +64,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "18fe3917f203"
+  "plugin_version": "40f1db83fb45"
 }

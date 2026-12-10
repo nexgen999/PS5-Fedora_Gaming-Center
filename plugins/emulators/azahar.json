@@ -37,17 +37,17 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.config/azahar",
-    "data": null,
-    "bios": "~/.local/share/azahar/sysdata"
+    "config": "$XDG_CONFIG_HOME/azahar-emu",
+    "data": "$XDG_DATA_HOME/azahar-emu",
+    "bios": "$XDG_DATA_HOME/azahar-emu/sysdata"
   },
   "bios": {
     "required": true,
     "files": [
       {
-        "path": "sysdata/…",
+        "path": "keys.txt",
         "sha256": null,
-        "note": "Fichiers système 3DS extraits de votre console."
+        "note": "Clés 3DS (keys.txt) extraites de votre console."
       }
     ],
     "notes_fr": "Azahar a besoin des fichiers système de votre 3DS (fournis par l'utilisateur).",
@@ -64,5 +64,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "b3a0af7ee525"
+  "plugin_version": "367b7cabd07d"
 }

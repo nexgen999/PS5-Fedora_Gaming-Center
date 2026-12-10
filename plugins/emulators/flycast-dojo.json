@@ -38,9 +38,9 @@
     "command": null
   },
   "dirs": {
-    "config": null,
-    "data": null,
-    "bios": "~/.local/share/flycast"
+    "config": "$XDG_CONFIG_HOME/flycast-dojo",
+    "data": "$XDG_DATA_HOME/flycast-dojo",
+    "bios": "$XDG_DATA_HOME/flycast-dojo"
   },
   "bios": {
     "required": true,
@@ -70,5 +70,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "51c335101474"
+  "plugin_version": "7245d4d2f77c"
 }

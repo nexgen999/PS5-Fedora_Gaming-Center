@@ -37,9 +37,9 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.config/erings",
-    "data": null,
-    "bios": "~/.local/share/erings"
+    "config": null,
+    "data": "$XDG_DATA_HOME/erings",
+    "bios": "$XDG_DATA_HOME/erings"
   },
   "bios": {
     "required": true,
@@ -55,8 +55,8 @@
         "note": "BIOS Sega Saturn (Europe/États-Unis, v1.01)."
       }
     ],
-    "notes_fr": "Extrayez le BIOS de votre Saturn. Aucun BIOS n'est distribué.",
-    "notes_en": "Dump the BIOS from your Saturn. No BIOS is distributed."
+    "notes_fr": "Extrayez le BIOS de votre Saturn, déposez-le dans ce dossier puis choisissez-le dans erings. Aucun BIOS n'est distribué.",
+    "notes_en": "Dump the BIOS from your Saturn, drop it in this folder, then pick it in erings. No BIOS is distributed."
   },
   "hooks": {
     "post_install": null,
@@ -76,5 +76,5 @@
       "url": "https://github.com/user-none/erings/releases"
     }
   ],
-  "plugin_version": "af090cbb4d7e"
+  "plugin_version": "2ee11ace7622"
 }

@@ -37,9 +37,9 @@
     "command": null
   },
   "dirs": {
-    "config": null,
-    "data": null,
-    "bios": null
+    "config": "$XDG_CONFIG_HOME/lichii",
+    "data": "$XDG_DATA_HOME/lichii",
+    "bios": "$XDG_DATA_HOME/lichii/keys"
   },
   "bios": {
     "required": true,
@@ -64,5 +64,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "468e2ca54803"
+  "plugin_version": "2a1a3d98787c"
 }

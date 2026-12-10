@@ -38,9 +38,9 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.config/flycast",
+    "config": "$XDG_CONFIG_HOME/flycast",
     "data": null,
-    "bios": "~/.local/share/flycast"
+    "bios": "$XDG_DATA_HOME/flycast"
   },
   "bios": {
     "required": true,
@@ -70,5 +70,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "ae303d827d84"
+  "plugin_version": "5d435ca91d18"
 }

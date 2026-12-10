@@ -37,7 +37,7 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.config/eglantine",
+    "config": "$XDG_CONFIG_HOME/eglantine",
     "data": null,
     "bios": null
   },
@@ -71,5 +71,5 @@
       "url": "https://github.com/Eglantine-Community/Eglantine/releases"
     }
   ],
-  "plugin_version": "4fa3e7a64b27"
+  "plugin_version": "92856f003e57"
 }

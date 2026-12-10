@@ -37,9 +37,9 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.config/citron",
-    "data": null,
-    "bios": "~/.local/share/citron/keys"
+    "config": "$XDG_CONFIG_HOME/citron",
+    "data": "$XDG_DATA_HOME/citron",
+    "bios": "$XDG_DATA_HOME/citron/keys"
   },
   "bios": {
     "required": true,
@@ -76,5 +76,5 @@
       "url": "https://git.nextendo.network/NextendoNetwork/citron-nextendo/releases"
     }
   ],
-  "plugin_version": "31a206f71920"
+  "plugin_version": "32997905ea88"
 }

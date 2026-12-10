@@ -37,9 +37,9 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.config/Ryujinx",
+    "config": "$XDG_CONFIG_HOME/Ryujinx",
     "data": null,
-    "bios": "~/.config/Ryujinx/system"
+    "bios": "$XDG_CONFIG_HOME/Ryujinx/system"
   },
   "bios": {
     "required": true,
@@ -81,5 +81,5 @@
       "url": "https://git.nextendo.network/NextendoNetwork/Ryujinx-Nextendo/releases/"
     }
   ],
-  "plugin_version": "bc724cb3fed4"
+  "plugin_version": "2599083ecdb3"
 }

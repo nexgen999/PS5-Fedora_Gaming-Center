@@ -37,8 +37,8 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.config/Cemu",
-    "data": null,
+    "config": "$XDG_CONFIG_HOME/Cemu",
+    "data": "$XDG_DATA_HOME/Cemu",
     "bios": null
   },
   "bios": null,
@@ -53,5 +53,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "311a26199d54"
+  "plugin_version": "3f6a1ed6a6df"
 }

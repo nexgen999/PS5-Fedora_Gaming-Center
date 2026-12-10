@@ -37,7 +37,7 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.config/xbased",
+    "config": "$XDG_DATA_HOME/xbased",
     "data": null,
     "bios": null
   },
@@ -65,5 +65,5 @@
       "url": "https://github.com/crazyriddler/xbased/releases"
     }
   ],
-  "plugin_version": "fdf0120d5c05"
+  "plugin_version": "e82fd33a1e1d"
 }

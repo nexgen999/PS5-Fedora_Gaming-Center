@@ -37,7 +37,7 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.config/xenia-canary",
+    "config": "$XDG_DATA_HOME/Xenia",
     "data": null,
     "bios": null
   },
@@ -53,5 +53,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "032065638bed"
+  "plugin_version": "13d8ac2fd146"
 }

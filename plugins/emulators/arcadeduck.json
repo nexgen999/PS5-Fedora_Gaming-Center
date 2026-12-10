@@ -38,9 +38,9 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.config/arcadeduck",
-    "data": "~/.local/share/arcadeduck",
-    "bios": null
+    "config": null,
+    "data": "$XDG_DATA_HOME/arcadeduck",
+    "bios": "$XDG_DATA_HOME/arcadeduck/bios"
   },
   "bios": null,
   "hooks": {
@@ -66,5 +66,5 @@
       "url": "https://github.com/StillJC/ArcadeDuck/releases"
     }
   ],
-  "plugin_version": "a52b0da385a4"
+  "plugin_version": "5c3fcbe817d5"
 }

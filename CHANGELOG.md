@@ -3,6 +3,22 @@
 Toutes les versions notables de **PS5 Fedora - Gaming Center**.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.3.11] - 2026-12-10
+
+### Corrigé
+
+- Dossiers de configuration, de données et de BIOS vérifiés pour chaque
+  application : le bouton « Ouvrir le dossier » tombe maintenant sur le
+  dossier que le logiciel crée lui-même.
+- Chemins corrigés, entre autres : ArcadeDuck, Azahar et AzaharPlus
+  (`azahar-emu`, `azaharplus-emu`), Cemu, Dolphin, erings, ES-DE (`~/ES-DE`),
+  Flycast Dojo, Lichii, ReEmu, ScarletNX, Supermodel Dojo, Vita3K, xbased,
+  Xenia (`~/.local/share/Xenia`), xemu et Ymir (`~/.local/share/Ymir`).
+- Les chemins suivent `$XDG_CONFIG_HOME`, `$XDG_DATA_HOME` et `$HOME` du
+  compte qui lance l'application.
+- Azahar et AzaharPlus : le fichier attendu est `keys.txt`.
+- Un même dossier n'apparaît plus deux fois sur la fiche d'une application.
+
 ## [0.3.10] - 2026-12-10
 
 ### Corrigé

@@ -37,9 +37,9 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.config/xemu",
-    "data": null,
-    "bios": "~/.local/share/xemu/xemu"
+    "config": null,
+    "data": "$XDG_DATA_HOME/xemu/xemu",
+    "bios": "$XDG_DATA_HOME/xemu/xemu"
   },
   "bios": {
     "required": true,
@@ -69,5 +69,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "a3401d0749e0"
+  "plugin_version": "bcdcc93f38ce"
 }

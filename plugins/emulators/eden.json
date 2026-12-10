@@ -37,9 +37,9 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.config/eden",
-    "data": null,
-    "bios": "~/.local/share/eden/keys"
+    "config": "$XDG_CONFIG_HOME/eden",
+    "data": "$XDG_DATA_HOME/eden",
+    "bios": "$XDG_DATA_HOME/eden/keys"
   },
   "bios": {
     "required": true,
@@ -64,5 +64,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "37942a731559"
+  "plugin_version": "2b1079023161"
 }

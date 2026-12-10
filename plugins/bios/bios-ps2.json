@@ -39,7 +39,7 @@
   "dirs": {
     "config": null,
     "data": null,
-    "bios": "~/.config/PCSX2/bios"
+    "bios": "$XDG_CONFIG_HOME/PCSX2/bios"
   },
   "bios": {
     "required": true,
@@ -69,5 +69,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "20cacb17d4fc"
+  "plugin_version": "e4a6a392c036"
 }

@@ -37,7 +37,7 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.emulationstation",
+    "config": "~/ES-DE",
     "data": null,
     "bios": null
   },
@@ -53,5 +53,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "380829c01e28"
+  "plugin_version": "2efa9bbda2a0"
 }

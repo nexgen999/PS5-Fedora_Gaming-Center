@@ -103,8 +103,12 @@ def available_folders(plugin: Plugin) -> list[tuple[str, str, Path]]:
         "data": _L("Données", "Data"),
         "bios": _L("BIOS / firmware", "BIOS / firmware"),
     }
+    seen = {path for _, _, path in found}
     for key, label in labels.items():
         path = plugin.dir_path(key)
-        if path is not None:
+        # Plusieurs clés peuvent pointer le même dossier (Ryujinx, Ymir…) :
+        # une seule ligne, sinon l'utilisateur voit deux fois le même dossier.
+        if path is not None and path not in seen:
+            seen.add(path)
             found.append((key, label, path))
     return found

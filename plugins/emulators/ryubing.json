@@ -37,9 +37,9 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.config/Ryujinx",
+    "config": "$XDG_CONFIG_HOME/Ryujinx",
     "data": null,
-    "bios": "~/.config/Ryujinx/system"
+    "bios": "$XDG_CONFIG_HOME/Ryujinx/system"
   },
   "bios": {
     "required": true,
@@ -69,5 +69,5 @@
       "x86_64"
     ]
   },
-  "plugin_version": "71c12bdf11c8"
+  "plugin_version": "968d988f25e4"
 }

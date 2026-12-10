@@ -95,13 +95,13 @@ apps:
     desktop_categories: "Game;Emulator;"
     mirror: true
     dirs:
-      config: "~/.config/rpcs3"
+      config: "$XDG_CONFIG_HOME/rpcs3"
       data: null
-      bios: "~/.config/rpcs3/dev_hdd0"
+      bios: "$XDG_CONFIG_HOME/rpcs3/dev_flash"
     bios:
       required: true
       files:
-        - path: "dev_flash/sys/external/*"
+        - path: "sys/external/*"
           sha256: null
           note: "Firmware PS3 officiel (fichier PUP), fourni par l'utilisateur."
       notes_fr: "RPCS3 a besoin du firmware officiel PS3. Installez-le depuis le menu de RPCS3 avec votre propre fichier PUP."
@@ -126,9 +126,9 @@ apps:
     desktop_categories: "Game;Emulator;"
     mirror: true
     dirs:
-      config: "~/.config/PCSX2"
+      config: "$XDG_CONFIG_HOME/PCSX2"
       data: null
-      bios: "~/.config/PCSX2/bios"
+      bios: "$XDG_CONFIG_HOME/PCSX2/bios"
     bios:
       required: true
       files:
@@ -205,8 +205,8 @@ apps:
         label_en: "GitHub releases"
         url: https://github.com/hrydgard/ppsspp/releases
     dirs:
-      config: "~/.config/ppsspp"
-      data: null
+      config: "$XDG_CONFIG_HOME/ppsspp"
+      data: "$XDG_CONFIG_HOME/ppsspp/PSP"
       bios: null
     bios: null
     hooks: {post_install: null, pre_uninstall: null}
@@ -252,8 +252,8 @@ apps:
     desktop_categories: "Game;Emulator;"
     mirror: true
     dirs:
-      config: "~/.config/dolphin-emu"
-      data: null
+      config: "$XDG_CONFIG_HOME/dolphin-emu"
+      data: "$XDG_DATA_HOME/dolphin-emu"
       bios: null
     bios: null
     hooks: {post_install: null, pre_uninstall: null}
@@ -276,8 +276,8 @@ apps:
     desktop_categories: "Game;Emulator;"
     mirror: true
     dirs:
-      config: "~/.config/Cemu"
-      data: null
+      config: "$XDG_CONFIG_HOME/Cemu"
+      data: "$XDG_DATA_HOME/Cemu"
       bios: null
     bios: null
     hooks: {post_install: null, pre_uninstall: null}
@@ -300,9 +300,9 @@ apps:
     desktop_categories: "Game;Emulator;"
     mirror: true
     dirs:
-      config: "~/.config/xemu"
-      data: null
-      bios: "~/.local/share/xemu/xemu"
+      config: null
+      data: "$XDG_DATA_HOME/xemu/xemu"
+      bios: "$XDG_DATA_HOME/xemu/xemu"
     bios:
       required: true
       files:
@@ -370,9 +370,9 @@ apps:
     desktop_categories: "Game;Emulator;"
     mirror: true
     dirs:
-      config: "~/.config/flycast"
+      config: "$XDG_CONFIG_HOME/flycast"
       data: null
-      bios: "~/.local/share/flycast"
+      bios: "$XDG_DATA_HOME/flycast"
     bios:
       required: true
       files:
@@ -408,9 +408,9 @@ apps:
         label_en: "GitHub releases"
         url: https://github.com/user-none/erings/releases
     dirs:
-      config: "~/.config/erings"
-      data: null
-      bios: "~/.local/share/erings"
+      config: null
+      data: "$XDG_DATA_HOME/erings"
+      bios: "$XDG_DATA_HOME/erings"
     bios:
       required: true
       files:
@@ -420,8 +420,8 @@ apps:
         - path: "mpr-17933.bin"
           sha256: null
           note: "BIOS Sega Saturn (Europe/États-Unis, v1.01)."
-      notes_fr: "Extrayez le BIOS de votre Saturn. Aucun BIOS n'est distribué."
-      notes_en: "Dump the BIOS from your Saturn. No BIOS is distributed."
+      notes_fr: "Extrayez le BIOS de votre Saturn, déposez-le dans ce dossier puis choisissez-le dans erings. Aucun BIOS n'est distribué."
+      notes_en: "Dump the BIOS from your Saturn, drop it in this folder, then pick it in erings. No BIOS is distributed."
     hooks: {post_install: null, pre_uninstall: null}
 
   - id: ymir
@@ -449,9 +449,9 @@ apps:
         label_en: "GitHub releases (AVX2, SSE2)"
         url: https://github.com/ymir-emu/Ymir/releases
     dirs:
-      config: "~/.config/ymir-sdl3"
-      data: "~/.local/share/ymir-sdl3"
-      bios: "~/.local/share/ymir-sdl3"
+      config: "$XDG_DATA_HOME/Ymir"
+      data: "$XDG_DATA_HOME/Ymir"
+      bios: "$XDG_DATA_HOME/Ymir/roms/ipl"
     bios:
       required: true
       files:
@@ -546,9 +546,9 @@ apps:
         label_en: "GitHub releases"
         url: https://github.com/StillJC/ArcadeDuck/releases
     dirs:
-      config: "~/.config/arcadeduck"
-      data: "~/.local/share/arcadeduck"
-      bios: null
+      config: null
+      data: "$XDG_DATA_HOME/arcadeduck"
+      bios: "$XDG_DATA_HOME/arcadeduck/bios"
     bios: null
     hooks: {post_install: null, pre_uninstall: null}
 
@@ -569,9 +569,9 @@ apps:
     desktop_categories: "Game;Emulator;"
     mirror: true
     dirs:
-      config: "~/.config/Vita3K"
-      data: null
-      bios: "~/.local/share/Vita3K"
+      config: "$XDG_CONFIG_HOME/Vita3K"
+      data: "$XDG_DATA_HOME/Vita3K"
+      bios: "$XDG_DATA_HOME/Vita3K/Vita3K"
     bios:
       required: true
       files:
@@ -600,15 +600,15 @@ apps:
     desktop_categories: "Game;Emulator;"
     mirror: true
     dirs:
-      config: "~/.config/azahar"
-      data: null
-      bios: "~/.local/share/azahar/sysdata"
+      config: "$XDG_CONFIG_HOME/azahar-emu"
+      data: "$XDG_DATA_HOME/azahar-emu"
+      bios: "$XDG_DATA_HOME/azahar-emu/sysdata"
     bios:
       required: true
       files:
-        - path: "sysdata/…"
+        - path: "keys.txt"
           sha256: null
-          note: "Fichiers système 3DS extraits de votre console."
+          note: "Clés 3DS (keys.txt) extraites de votre console."
       notes_fr: "Azahar a besoin des fichiers système de votre 3DS (fournis par l'utilisateur)."
       notes_en: "Azahar needs system files dumped from your own 3DS (user-provided)."
     hooks: {post_install: null, pre_uninstall: null}
@@ -634,19 +634,19 @@ apps:
       - label: "Releases GitHub"
         label_en: "GitHub releases"
         url: https://github.com/AzaharPlus/AzaharPlus/releases
-    # Même identifiant d'application qu'Azahar : dossiers partagés.
+    # AzaharPlus a ses propres dossiers (azaharplus-emu), séparés d'Azahar.
     dirs:
-      config: "~/.config/azahar"
-      data: null
-      bios: "~/.local/share/azahar/sysdata"
+      config: "$XDG_CONFIG_HOME/azaharplus-emu"
+      data: "$XDG_DATA_HOME/azaharplus-emu"
+      bios: "$XDG_DATA_HOME/azaharplus-emu/sysdata"
     bios:
       required: true
       files:
-        - path: "sysdata/…"
+        - path: "keys.txt"
           sha256: null
-          note: "Fichiers système 3DS extraits de votre console."
-      notes_fr: "AzaharPlus utilise les dossiers d'Azahar : mêmes fichiers système 3DS, fournis par vous."
-      notes_en: "AzaharPlus uses Azahar's folders: same 3DS system files, provided by you."
+          note: "Clés 3DS (keys.txt) extraites de votre console."
+      notes_fr: "AzaharPlus a ses propres dossiers : mêmes fichiers système 3DS, fournis par vous."
+      notes_en: "AzaharPlus has its own folders: same 3DS system files, provided by you."
     hooks: {post_install: null, pre_uninstall: null}
 
   - id: hades
@@ -698,9 +698,9 @@ apps:
     desktop_categories: "Game;Emulator;"
     mirror: true
     dirs:
-      config: "~/.config/eden"
-      data: null
-      bios: "~/.local/share/eden/keys"
+      config: "$XDG_CONFIG_HOME/eden"
+      data: "$XDG_DATA_HOME/eden"
+      bios: "$XDG_DATA_HOME/eden/keys"
     bios:
       required: true
       files:
@@ -733,9 +733,9 @@ apps:
     desktop_categories: "Game;Emulator;"
     mirror: true
     dirs:
-      config: "~/.config/eden"
-      data: null
-      bios: "~/.local/share/eden/keys"
+      config: "$XDG_CONFIG_HOME/eden"
+      data: "$XDG_DATA_HOME/eden"
+      bios: "$XDG_DATA_HOME/eden/keys"
     bios:
       required: true
       files:
@@ -851,9 +851,9 @@ apps:
     desktop_categories: "Game;Emulator;"
     mirror: true
     dirs:
-      config: "~/.config/Ryujinx"
+      config: "$XDG_CONFIG_HOME/Ryujinx"
       data: null
-      bios: "~/.config/Ryujinx/system"
+      bios: "$XDG_CONFIG_HOME/Ryujinx/system"
     bios:
       required: true
       files:
@@ -895,9 +895,9 @@ apps:
         label_en: "Ryujinx-Nextendo releases"
         url: https://git.nextendo.network/NextendoNetwork/Ryujinx-Nextendo/releases/
     dirs:
-      config: "~/.config/Ryujinx"
+      config: "$XDG_CONFIG_HOME/Ryujinx"
       data: null
-      bios: "~/.config/Ryujinx/system"
+      bios: "$XDG_CONFIG_HOME/Ryujinx/system"
     bios:
       required: true
       files:
@@ -940,9 +940,9 @@ apps:
         label_en: "Citron Nextendo releases"
         url: https://git.nextendo.network/NextendoNetwork/citron-nextendo/releases
     dirs:
-      config: "~/.config/citron"
-      data: null
-      bios: "~/.local/share/citron/keys"
+      config: "$XDG_CONFIG_HOME/citron"
+      data: "$XDG_DATA_HOME/citron"
+      bios: "$XDG_DATA_HOME/citron/keys"
     bios:
       required: true
       files:
@@ -979,9 +979,9 @@ apps:
         label_en: "Citron Nextendo releases"
         url: https://git.nextendo.network/NextendoNetwork/citron-nextendo/releases
     dirs:
-      config: "~/.config/citron"
-      data: null
-      bios: "~/.local/share/citron/keys"
+      config: "$XDG_CONFIG_HOME/citron"
+      data: "$XDG_DATA_HOME/citron"
+      bios: "$XDG_DATA_HOME/citron/keys"
     bios:
       required: true
       files:
@@ -1010,9 +1010,9 @@ apps:
     desktop_categories: "Game;Emulator;"
     mirror: true
     dirs:
-      config: null
-      data: null
-      bios: null
+      config: "$XDG_CONFIG_HOME/lichii"
+      data: "$XDG_DATA_HOME/lichii"
+      bios: "$XDG_DATA_HOME/lichii/keys"
     bios:
       required: true
       files:
@@ -1047,17 +1047,17 @@ apps:
         label_en: "GitHub releases"
         url: https://github.com/scarletnx/ScarletNX/releases
     dirs:
-      config: "~/.config/scarletnx"
-      data: null
-      bios: null
+      config: "$XDG_CONFIG_HOME/scarletnx"
+      data: "$XDG_DATA_HOME/scarletnx"
+      bios: "$XDG_DATA_HOME/scarletnx"
     bios:
       required: true
       files:
         - path: "prod.keys"
           sha256: null
           note: "Clés Switch extraites de votre console."
-      notes_fr: "Placez vos clés Switch dans le dossier keys. Aucune clé n'est distribuée."
-      notes_en: "Place your Switch keys in the keys folder. No key is distributed."
+      notes_fr: "Placez vos clés Switch dans le dossier de données de ScarletNX ou dans ~/.switch. Aucune clé n'est distribuée."
+      notes_en: "Place your Switch keys in ScarletNX's data folder or in ~/.switch. No key is distributed."
     hooks: {post_install: null, pre_uninstall: null}
 
   - id: eglantine
@@ -1084,7 +1084,7 @@ apps:
         label_en: "GitHub releases"
         url: https://github.com/Eglantine-Community/Eglantine/releases
     dirs:
-      config: "~/.config/eglantine"
+      config: "$XDG_CONFIG_HOME/eglantine"
       data: null
       bios: null
     bios:
@@ -1150,9 +1150,9 @@ apps:
     desktop_categories: "Game;Emulator;"
     mirror: true
     dirs:
-      config: null
-      data: null
-      bios: "~/.local/share/flycast"
+      config: "$XDG_CONFIG_HOME/flycast-dojo"
+      data: "$XDG_DATA_HOME/flycast-dojo"
+      bios: "$XDG_DATA_HOME/flycast-dojo"
     bios:
       required: true
       files:
@@ -1191,7 +1191,7 @@ apps:
         label_en: "xbased releases"
         url: https://github.com/crazyriddler/xbased/releases
     dirs:
-      config: "~/.config/xbased"
+      config: "$XDG_DATA_HOME/xbased"
       data: null
       bios: null
     bios: null
@@ -1220,7 +1220,7 @@ apps:
         label_en: "GitHub releases"
         url: https://github.com/has207/xenia-edge/releases
     dirs:
-      config: "~/.config/xenia-edge"
+      config: "$XDG_DATA_HOME/Xenia"
       data: null
       bios: null
     bios: null
@@ -1244,7 +1244,7 @@ apps:
     desktop_categories: "Game;Emulator;"
     mirror: true
     dirs:
-      config: "~/.config/xenia-canary"
+      config: "$XDG_DATA_HOME/Xenia"
       data: null
       bios: null
     bios: null
@@ -1273,7 +1273,7 @@ apps:
     desktop_categories: "Game;Emulator;"
     mirror: true
     dirs:
-      config: "~/.emulationstation"
+      config: "~/ES-DE"
       data: null
       bios: null
     bios: null
@@ -1327,7 +1327,7 @@ apps:
         label_en: "GitHub releases"
         url: https://github.com/Kluis6/reemu/releases
     dirs:
-      config: "~/.config/reemu"
+      config: "$XDG_DATA_HOME/com.reemu.desktop"
       data: null
       bios: null
     bios: null
@@ -1716,7 +1716,7 @@ apps:
     dirs:
       config: null
       data: null
-      bios: "~/.config/PCSX2/bios"
+      bios: "$XDG_CONFIG_HOME/PCSX2/bios"
     bios:
       required: true
       files:
@@ -1746,11 +1746,11 @@ apps:
     dirs:
       config: null
       data: null
-      bios: "~/.config/rpcs3/dev_hdd0"
+      bios: "$XDG_CONFIG_HOME/rpcs3/dev_flash"
     bios:
       required: true
       files:
-        - path: "dev_flash/sys/external/*"
+        - path: "sys/external/*"
           sha256: null
           note: "Firmware PS3 installé depuis un fichier PUP fourni par l'utilisateur."
       notes_fr: "Aucun firmware n'est distribué. Utilisez votre propre fichier PUP PS3 via le menu de RPCS3."
@@ -2443,8 +2443,8 @@ apps:
         label_en: "GitHub releases"
         url: https://github.com/blueminder/supermodel-dojo/releases
     dirs:
-      config: "~/.local/share/supermodel-dojo"
-      data: null
+      config: "$XDG_CONFIG_HOME/supermodel-dojo"
+      data: "$XDG_DATA_HOME/supermodel-dojo"
       bios: null
     bios:
       required: false

@@ -37,7 +37,7 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.config/reemu",
+    "config": "$XDG_DATA_HOME/com.reemu.desktop",
     "data": null,
     "bios": null
   },
@@ -65,5 +65,5 @@
       "url": "https://github.com/Kluis6/reemu/releases"
     }
   ],
-  "plugin_version": "6d32be2aa1ac"
+  "plugin_version": "da1bab28256e"
 }

@@ -37,9 +37,9 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.config/scarletnx",
-    "data": null,
-    "bios": null
+    "config": "$XDG_CONFIG_HOME/scarletnx",
+    "data": "$XDG_DATA_HOME/scarletnx",
+    "bios": "$XDG_DATA_HOME/scarletnx"
   },
   "bios": {
     "required": true,
@@ -50,8 +50,8 @@
         "note": "Clés Switch extraites de votre console."
       }
     ],
-    "notes_fr": "Placez vos clés Switch dans le dossier keys. Aucune clé n'est distribuée.",
-    "notes_en": "Place your Switch keys in the keys folder. No key is distributed."
+    "notes_fr": "Placez vos clés Switch dans le dossier de données de ScarletNX ou dans ~/.switch. Aucune clé n'est distribuée.",
+    "notes_en": "Place your Switch keys in ScarletNX's data folder or in ~/.switch. No key is distributed."
   },
   "hooks": {
     "post_install": null,
@@ -71,5 +71,5 @@
       "url": "https://github.com/scarletnx/ScarletNX/releases"
     }
   ],
-  "plugin_version": "1fed86b96ff3"
+  "plugin_version": "9a633335a74e"
 }
