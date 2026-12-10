@@ -3,6 +3,13 @@
 All notable versions of **PS5 Fedora - Gaming Center**.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.16] - 2026-12-10
+
+### Changed
+
+- Home page: the logo, the name and the version are centered. The installed
+  app count badge is removed.
+
 ## [0.3.15] - 2026-12-10
 
 ### Changed

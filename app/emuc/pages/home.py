@@ -13,7 +13,7 @@ gi.require_version("Adw", "1")
 
 from gi.repository import Adw, Gtk  # noqa: E402
 
-from .. import i18n, installer, paths  # noqa: E402
+from .. import i18n, paths  # noqa: E402
 from ..i18n import T  # noqa: E402
 from ..theme import ACCENT_ORDER  # noqa: E402
 from . import common  # noqa: E402
@@ -64,47 +64,34 @@ def _clamp(content: Gtk.Widget) -> Adw.Clamp:
 
 
 def _hero(window) -> Gtk.Widget:
-    """Logo, nom et version sur une seule ligne, avec l'état des installations."""
-    box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=14)
-    box.set_margin_start(18)
-    box.set_margin_end(18)
-    box.set_margin_top(12)
+    """Logo, nom et version centrés, sans pastille latérale."""
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+    box.set_halign(Gtk.Align.CENTER)
+    box.set_margin_top(18)
+    box.set_margin_bottom(10)
 
     icon_file = paths.APP_DIR / "icons" / "128" / "emu-center.png"
     if icon_file.is_file():
         image = Gtk.Image.new_from_file(str(icon_file))
-        image.set_pixel_size(56)
-        image.set_valign(Gtk.Align.CENTER)
+        image.set_pixel_size(72)
+        image.set_halign(Gtk.Align.CENTER)
         box.append(image)
 
-    text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
-    text.set_valign(Gtk.Align.CENTER)
-    title = Gtk.Label(label=paths.APP_NAME, xalign=0)
+    title = Gtk.Label(
+        label=paths.APP_NAME, halign=Gtk.Align.CENTER, justify=Gtk.Justification.CENTER
+    )
     title.add_css_class("emu-hero-title")
-    text.append(title)
+    box.append(title)
+
     subtitle = Gtk.Label(
-        label=T("home.hero_sub", version=paths.APP_VERSION), xalign=0, wrap=True
+        label=T("home.hero_sub", version=paths.APP_VERSION),
+        halign=Gtk.Align.CENTER,
+        justify=Gtk.Justification.CENTER,
+        wrap=True,
     )
     subtitle.add_css_class("caption")
     subtitle.add_css_class("dim-label")
-    text.append(subtitle)
-    box.append(text)
-
-    installed = sum(
-        1 for plugin in window.plugins.values() if installer.is_present(plugin)
-    )
-    pills = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
-    pills.set_valign(Gtk.Align.CENTER)
-    pills.append(
-        common.pill(
-            T("home.hero_installed", count=installed),
-            "installed" if installed else "muted",
-        )
-    )
-    update = window.app_update
-    if update and update.available:
-        pills.append(common.pill(T("state.update"), "update"))
-    box.append(pills)
+    box.append(subtitle)
     return box
 
 
