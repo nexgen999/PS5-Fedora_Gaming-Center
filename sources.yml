@@ -1454,6 +1454,37 @@ apps:
     bios: null
     hooks: {post_install: null, pre_uninstall: null}
 
+  - id: nsw-home
+    name: NSW-Home
+    kind: frontend
+    category: frontend
+    systems: [Nintendo Switch]
+    description: "Menu d'accueil à la Nintendo Switch pour lancer vos jeux Switch émulés (Ryujinx, Eden, Citron…)."
+    description_en: "Nintendo Switch style home menu to launch your emulated Switch games (Ryujinx, Eden, Citron…)."
+    publisher: daniel-madrid-07
+    homepage: https://github.com/daniel-madrid-07/NSW-Home
+    repo: daniel-madrid-07/NSW-Home
+    license: GPL-3.0
+    # Une seule AppImage Linux x86_64 par release, avec les autres plateformes.
+    asset_pattern: 'NSW-Home-x86_64\.AppImage$'
+    mode: appimage
+    binary_name: NSW-Home.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    links:
+      - label: "Releases GitHub"
+        label_en: "GitHub releases"
+        url: https://github.com/daniel-madrid-07/NSW-Home/releases
+      - label: "Documentation"
+        label_en: "Documentation"
+        url: https://github.com/daniel-madrid-07/NSW-Home#readme
+    dirs:
+      config: null
+      data: null
+      bios: null
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
+
   - id: retroarch
     name: RetroArch
     kind: emulator

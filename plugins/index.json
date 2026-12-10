@@ -408,6 +408,13 @@
       "sha256": "b4b19667b6e7d7097d424dde9a9c65fce2f8426edc698b3d46fef36a337b51b6"
     },
     {
+      "id": "nsw-home",
+      "kind": "frontend",
+      "path": "plugins/frontends/nsw-home.json",
+      "plugin_version": "5ae6dd753c15",
+      "sha256": "1d5ec59190cc66f5eca5b902a716751f9ff73792f2dc08a6b87edb0226982801"
+    },
+    {
       "id": "nxemu",
       "kind": "emulator",
       "path": "plugins/emulators/nxemu.json",
