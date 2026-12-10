@@ -280,6 +280,9 @@ class MainWindow(Adw.ApplicationWindow):
     def set_config(self, key: str, value) -> None:
         self.config[key] = value
         paths.save_config(self.config)
+        # Apparence : appliqué tout de suite, sans redémarrer.
+        if key in {"theme", "accent", "animations"}:
+            self.theme.apply(self.config)
 
     def set_language(self, code: str) -> None:
         i18n.set_language(code)
@@ -372,15 +375,15 @@ class MainWindow(Adw.ApplicationWindow):
 
         self.run_task(T("manager.check"), task, lambda *_: self.refresh_section())
 
-    def update_app(self) -> None:
-        def task(journal):
-            return updater.apply(journal)
+    def update_app(self, progress=None) -> None:
+        def task(journal, report=None):
+            return updater.apply(journal, progress=report)
 
         def after(ok: bool, _message: str) -> None:
             if ok:
                 GLib.timeout_add(1500, self.restart_application)
 
-        self.run_task(T("manager.update_app"), task, after)
+        self.run_task(T("manager.update_app"), task, after, progress=progress)
 
     def confirm_uninstall_self(self) -> None:
         dialog = Adw.AlertDialog(

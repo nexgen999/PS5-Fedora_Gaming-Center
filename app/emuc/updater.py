@@ -110,7 +110,7 @@ def _privileged(command: list[str]) -> list[str]:
     return ["pkexec", *command]
 
 
-def _apply_git(journal) -> tuple[bool, str]:
+def _apply_git(journal, progress=None) -> tuple[bool, str]:
     journal.emit(_L("Mise à jour depuis le dépôt git…", "Updating from the git repository…"))
     steps = [
         _privileged(["git", "fetch", "--all", "--prune"]),
@@ -127,7 +127,7 @@ def _apply_git(journal) -> tuple[bool, str]:
     )
 
 
-def _apply_archive(journal) -> tuple[bool, str]:
+def _apply_archive(journal, progress=None) -> tuple[bool, str]:
     journal.emit(_L("Recherche de la dernière version…", "Looking for the latest version…"))
     release = None
     url = ""
@@ -157,7 +157,7 @@ def _apply_archive(journal) -> tuple[bool, str]:
     with tempfile.TemporaryDirectory(prefix="emu-center-update-") as temporary:
         archive = Path(temporary) / name
         try:
-            net.download(url, archive, sha256=sha256)
+            net.download(url, archive, sha256=sha256, progress=progress)
         except net.NetError as exc:
             return False, str(exc)
         journal.emit(_L("Extraction de l'archive…", "Extracting archive…"))
@@ -194,8 +194,11 @@ def _apply_archive(journal) -> tuple[bool, str]:
     )
 
 
-def apply(journal) -> tuple[bool, str]:
-    """Applique la dernière version disponible (git en priorité, sinon archive)."""
+def apply(journal, progress=None) -> tuple[bool, str]:
+    """Applique la dernière version disponible (git en priorité, sinon archive).
+
+    ``progress`` reçoit l'avancement du téléchargement : (octets, total).
+    """
     removed = clean_cache()
     if journal and removed:
         journal.emit(
@@ -205,8 +208,8 @@ def apply(journal) -> tuple[bool, str]:
             )
         )
     if _is_git_checkout():
-        return _apply_git(journal)
-    return _apply_archive(journal)
+        return _apply_git(journal, progress)
+    return _apply_archive(journal, progress)
 
 
 def uninstall_self() -> tuple[bool, str]:

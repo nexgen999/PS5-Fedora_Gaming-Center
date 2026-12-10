@@ -24,7 +24,7 @@ Chaque application installe son AppImage dans son propre dossier. Ensuite, elle 
 
 ## Comment ouvrir un dossier
 
-Dans Gaming Center, ouvrez la fiche de l'application : chaque dossier a un bouton qui l'ouvre directement.
+Dans Gaming Center, ouvrez la fiche de l'application : chaque dossier a un bouton qui l'ouvre directement. Pour retrouver les dossiers vous-même, suivez la page [Trouver les dossiers](trouver-dossiers.md).
 
 ## Émulateurs Sony
 

@@ -3,6 +3,23 @@
 All notable versions of **PS5 Fedora - Gaming Center**.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.13] - 2026-12-10
+
+### Added
+
+- Wiki: new "Find the folders" page with the `find` command to run after the
+  first start of an application, to see the folders it creates.
+- Home page in three tabs: Information, Updates and Settings. The logo, the name
+  and the version stay at the top.
+- Appearance settings: theme (system, light, dark), accent colour (nine colours)
+  and animations. Changes apply at once and are remembered.
+- Progress bar while a Gaming Center update downloads.
+
+### Changed
+
+- Home page: compact banner with the logo, the name, the version and the number
+  of installed applications. The options are no longer all on one page.
+
 ## [0.3.12] - 2026-12-10
 
 ### Added

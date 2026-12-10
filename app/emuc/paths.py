@@ -80,6 +80,10 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "source": "mirror",
     "check_updates": True,
     "auto_update": True,
+    # Apparence : "system" suit GNOME, puis light/dark et une couleur d'accent.
+    "theme": "system",
+    "accent": "system",
+    "animations": True,
 }
 
 

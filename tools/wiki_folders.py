@@ -142,7 +142,9 @@ HEADER = {
         "how_title": "Comment ouvrir un dossier",
         "how": (
             "Dans Gaming Center, ouvrez la fiche de l'application : chaque "
-            "dossier a un bouton qui l'ouvre directement."
+            "dossier a un bouton qui l'ouvre directement. Pour retrouver les "
+            "dossiers vous-même, suivez la page "
+            "[Trouver les dossiers](trouver-dossiers.md)."
         ),
         "columns": ["Icône", "Application", "Installation", "Configuration", "Données", "BIOS / firmware"],
         "empty": "—",
@@ -199,7 +201,8 @@ HEADER = {
         "how_title": "How to open a folder",
         "how": (
             "In Gaming Center, open the application page: each folder has a "
-            "button that opens it directly."
+            "button that opens it directly. To find the folders yourself, "
+            "follow the [Find the folders](trouver-dossiers.md) page."
         ),
         "columns": ["Icon", "Application", "Install", "Configuration", "Data", "BIOS / firmware"],
         "empty": "—",

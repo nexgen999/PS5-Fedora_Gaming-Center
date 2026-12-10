@@ -30,7 +30,7 @@ class EmuCenterApplication(Adw.Application):
         config = paths.load_config()
         i18n.set_language(str(config.get("language") or "fr"))
         theme = ThemeSync()
-        theme.apply()
+        theme.apply(config)
         try:
             Gtk.Window.set_default_icon_name("emu-center")
         except AttributeError:  # GTK sans icône par défaut

@@ -1,4 +1,8 @@
-"""Synchronisation de l'accentuation et du mode clair/sombre avec GNOME."""
+"""Thème de l'application : clair/sombre, couleur d'accentuation, animations.
+
+Par défaut, l'application suit les réglages GNOME. Les réglages choisis dans
+l'application (onglet « Réglages » de l'accueil) prennent le dessus.
+"""
 
 from __future__ import annotations
 
@@ -24,8 +28,21 @@ ACCENTS: dict[str, tuple[str, str]] = {
     "slate": ("#6f8396", "#5f7284"),
 }
 
-# Styles propres à l'application : pastilles d'état et de format.
+# Ordre d'affichage dans les réglages.
+ACCENT_ORDER = ("blue", "teal", "green", "yellow", "orange", "red", "pink", "purple", "slate")
+
+# Styles propres à l'application : bandeau d'accueil, pastilles d'état et de format.
 APP_CSS = """
+.emu-hero {
+    border-radius: 14px;
+    padding: 14px 16px;
+    background-color: alpha(@window_fg_color, 0.05);
+    border: 1px solid alpha(@window_fg_color, 0.08);
+}
+.emu-hero-title {
+    font-size: 1.35em;
+    font-weight: 800;
+}
 .emu-pill {
     border-radius: 999px;
     padding: 1px 9px;
@@ -81,14 +98,36 @@ def _gsettings(schema: str, key: str) -> str:
 
 
 class ThemeSync:
-    """Aligne l'application sur les réglages GNOME, même lancée via pkexec."""
+    """Applique le thème : réglages GNOME, puis choix faits dans l'application."""
 
     def __init__(self) -> None:
         self.style_manager = Adw.StyleManager.get_default()
         self._provider: Gtk.CssProvider | None = None
         self._app_provider: Gtk.CssProvider | None = None
+        self.accent = "blue"
 
-    def apply(self) -> None:
+    def apply(self, config: dict | None = None) -> None:
+        """Applique ``theme``, ``accent`` et ``animations`` du fichier de config."""
+        settings = config or {}
+        mode = str(settings.get("theme") or "system")
+        self.set_mode(mode)
+        accent = str(settings.get("accent") or "system")
+        if accent not in ACCENTS:
+            # « system » ou valeur inconnue : on suit GNOME.
+            accent = _gsettings("org.gnome.desktop.interface", "accent-color") or "blue"
+        self.set_accent(accent if accent in ACCENTS else "blue")
+        self.set_animations(bool(settings.get("animations", True)))
+
+    # ---------------------------------------------------------------- couleurs
+
+    def set_mode(self, mode: str) -> None:
+        """``system`` suit GNOME, ``light`` et ``dark`` forcent le mode."""
+        if mode == "light":
+            self.style_manager.set_color_scheme(Adw.ColorScheme.PREFER_LIGHT)
+            return
+        if mode == "dark":
+            self.style_manager.set_color_scheme(Adw.ColorScheme.PREFER_DARK)
+            return
         scheme = _gsettings("org.gnome.desktop.interface", "color-scheme")
         if scheme == "prefer-dark":
             self.style_manager.set_color_scheme(Adw.ColorScheme.PREFER_DARK)
@@ -97,8 +136,9 @@ class ThemeSync:
         else:
             self.style_manager.set_color_scheme(Adw.ColorScheme.DEFAULT)
 
-        accent = _gsettings("org.gnome.desktop.interface", "accent-color") or "blue"
-        base, hover = ACCENTS.get(accent, ACCENTS["blue"])
+    def set_accent(self, name: str) -> None:
+        base, hover = ACCENTS.get(name, ACCENTS["blue"])
+        self.accent = name if name in ACCENTS else "blue"
         css = f"""
         @define-color accent_bg_color {base};
         @define-color accent_color {base};
@@ -110,6 +150,15 @@ class ThemeSync:
             return
         self._provider = self._load(display, self._provider, css)
         self._app_provider = self._load(display, self._app_provider, APP_CSS)
+
+    def set_animations(self, enabled: bool) -> None:
+        settings = Gtk.Settings.get_default()
+        if settings is None:
+            return
+        try:
+            settings.set_property("gtk-enable-animations", enabled)
+        except (AttributeError, TypeError):
+            pass
 
     @staticmethod
     def _load(

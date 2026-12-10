@@ -24,7 +24,7 @@ Each application installs its AppImage in its own folder. Then it creates its co
 
 ## How to open a folder
 
-In Gaming Center, open the application page: each folder has a button that opens it directly.
+In Gaming Center, open the application page: each folder has a button that opens it directly. To find the folders yourself, follow the [Find the folders](trouver-dossiers.md) page.
 
 ## Sony emulators
 
