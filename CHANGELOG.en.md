@@ -3,6 +3,14 @@
 All notable versions of **PS5 Fedora - Gaming Center**.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.9] - 2026-12-09
+
+### Changed
+
+- Sidebar: the application logo now comes before the name, which becomes
+  "Gaming Center".
+- Narrower sidebar, fitted to the width of the labels.
+
 ## [0.3.8] - 2026-12-09
 
 ### Added

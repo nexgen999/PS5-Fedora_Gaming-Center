@@ -76,8 +76,9 @@ class MainWindow(Adw.ApplicationWindow):
         self.spinner = Gtk.Spinner(valign=Gtk.Align.CENTER)
         self.overlay = Adw.ToastOverlay()
         self.split = Adw.NavigationSplitView()
-        self.split.set_min_sidebar_width(260)
-        self.split.set_max_sidebar_width(330)
+        # Largeur juste ce qu'il faut pour les libellés, sans espace perdu.
+        self.split.set_min_sidebar_width(205)
+        self.split.set_max_sidebar_width(260)
 
         breakpoint = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 720sp"))
         breakpoint.add_setter(self.split, "collapsed", True)
@@ -102,8 +103,17 @@ class MainWindow(Adw.ApplicationWindow):
         # barre de titre de la page de contenu, qui reçoit aussi le retour.
         header.set_show_end_title_buttons(False)
         header.set_show_start_title_buttons(False)
-        self.header_title = Gtk.Label(label=paths.APP_NAME, css_classes=["title"])
-        header.set_title_widget(self.header_title)
+
+        # Logo de l'application puis nom court, pour gagner de la place.
+        brand = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8, valign=Gtk.Align.CENTER)
+        logo_file = paths.APP_DIR / "icons" / "128" / "emu-center.png"
+        if logo_file.is_file():
+            logo = Gtk.Image.new_from_file(str(logo_file))
+            logo.set_pixel_size(24)
+            brand.append(logo)
+        self.header_title = Gtk.Label(label=paths.APP_SHORT, css_classes=["title"])
+        brand.append(self.header_title)
+        header.set_title_widget(brand)
         header.pack_start(self.spinner)
         box.append(header)
 
@@ -277,7 +287,7 @@ class MainWindow(Adw.ApplicationWindow):
         self._apply_language()
 
     def _apply_language(self) -> None:
-        self.header_title.set_label(paths.APP_NAME)
+        self.header_title.set_label(paths.APP_SHORT)
         for section in SECTIONS:
             row = self.sidebar_rows.get(section.id)
             if row is not None:
