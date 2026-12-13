@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "id": "openrom",
+  "kind": "tool",
+  "name": "OpenROM",
+  "publisher": "M5Devs",
+  "description": "Convertit, compresse et gère les ROMs (PS1, PS2, GameCube, Wii, Saturn).",
+  "description_en": "Converts, compresses and manages ROMs (PS1, PS2, GameCube, Wii, Saturn).",
+  "category": "outil",
+  "systems": [],
+  "homepage": "https://openroms.github.io",
+  "repo": "M5Devs/OpenROM",
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "Linux_x86_64\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "OpenROM.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Utility;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": null,
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "links": [
+    {
+      "label": "Site officiel",
+      "label_en": "Official site",
+      "url": "https://openroms.github.io"
+    },
+    {
+      "label": "Releases GitHub",
+      "label_en": "GitHub releases",
+      "url": "https://github.com/M5Devs/OpenROM/releases"
+    }
+  ],
+  "plugin_version": "09fe0a90e627"
+}

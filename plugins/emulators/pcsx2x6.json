@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "id": "pcsx2x6",
+  "kind": "emulator",
+  "name": "pcsx2x6",
+  "publisher": "PS2Homebrew Arcade",
+  "description": "Fourche de PCSX2 pour le matériel d'arcade Namco System 246 et System 256.",
+  "description_en": "PCSX2 fork for Namco System 246 and System 256 arcade hardware.",
+  "category": "sony",
+  "systems": [
+    "Arcade",
+    "PS2"
+  ],
+  "homepage": "https://ps2homebrew-arcade.github.io/pcsx2x6/",
+  "repo": "PS2Homebrew-arcade/pcsx2x6",
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "linux-appimage-x64-Qt\\.AppImage$",
+    "include_prerelease": true
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "pcsx2x6.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": null,
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "links": [
+    {
+      "label": "Site officiel",
+      "label_en": "Official site",
+      "url": "https://ps2homebrew-arcade.github.io/pcsx2x6/"
+    },
+    {
+      "label": "Releases GitHub",
+      "label_en": "GitHub releases",
+      "url": "https://github.com/PS2Homebrew-arcade/pcsx2x6/releases"
+    }
+  ],
+  "plugin_version": "76143be43c0e"
+}
