@@ -19,6 +19,7 @@ Chaque fiche donne la console, les formats disponibles et le dépôt du projet.
 | --- | --- | --- | --- | --- |
 | <img src="../../assets/icons/duckstation.png" width="40" alt=""> | **DuckStation**<br><small>Émulateur PlayStation 1 moderne et précis.</small> | PS1 | AppImage · [Flatpak](https://flathub.org/apps/org.duckstation.DuckStation) | [Dépôt](https://github.com/stenzek/duckstation) |
 | <img src="../../assets/icons/pcsx2.png" width="40" alt=""> | **PCSX2**<br><small>Émulateur PlayStation 2.</small> | PS2 | AppImage · [Flatpak](https://flathub.org/apps/net.pcsx2.PCSX2) | [Dépôt](https://github.com/PCSX2/pcsx2) |
+| — | **pcsx2x6**<br><small>Fourche de PCSX2 pour le matériel d'arcade Namco System 246 et System 256.</small> | Arcade, PS2 | AppImage | [Dépôt](https://github.com/PS2Homebrew-arcade/pcsx2x6) |
 | <img src="../../assets/icons/play-emu.png" width="40" alt=""> | **Play!**<br><small>Émulateur PlayStation 2 alternatif.</small> | PS2 | [Flatpak](https://flathub.org/apps/org.purei.Play) | [Site](https://purei.org/) |
 | <img src="../../assets/icons/ppsspp.png" width="40" alt=""> | **PPSSPP**<br><small>Émulateur PlayStation Portable.</small> | PSP | AppImage · [Flatpak](https://flathub.org/apps/org.ppsspp.PPSSPP) | [Dépôt](https://github.com/hrydgard/ppsspp) |
 | <img src="../../assets/icons/rpcs3.png" width="40" alt=""> | **RPCS3**<br><small>Émulateur open source de PlayStation 3.</small> | PS3 | AppImage · [Flatpak](https://flathub.org/apps/net.rpcs3.RPCS3) | [Dépôt](https://github.com/RPCS3/rpcs3-binaries-linux) |

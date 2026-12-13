@@ -450,6 +450,13 @@
       "sha256": "ceeb891017cfff65e79c3b862dae0c2c3f1bc35c2afbe3829dbb7187eb4d46b4"
     },
     {
+      "id": "openrom",
+      "kind": "tool",
+      "path": "plugins/tools/openrom.json",
+      "plugin_version": "09fe0a90e627",
+      "sha256": "c4c3f351c2a4f31ffcbf8105d10b22477545f6c25cc196b8f9f96667557bd45d"
+    },
+    {
       "id": "parallel-launcher",
       "kind": "emulator",
       "path": "plugins/emulators/parallel-launcher.json",
@@ -462,6 +469,13 @@
       "path": "plugins/emulators/pcsx2.json",
       "plugin_version": "7b8dc7acd883",
       "sha256": "d64ae96204fc2886d7ba48cff04fd3d304c125b9566190f36a7df13fd6d5dcc4"
+    },
+    {
+      "id": "pcsx2x6",
+      "kind": "emulator",
+      "path": "plugins/emulators/pcsx2x6.json",
+      "plugin_version": "76143be43c0e",
+      "sha256": "d213bef5cd317f063a348269064cc72f279e15af46870b3df4486e4f26c90588"
     },
     {
       "id": "pegasus",

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-12T19:17:11Z",
+  "generated_at": "2026-12-13T01:24:05Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -220,10 +220,10 @@
       ]
     },
     "vita3k": {
-      "version": "continuous-2026-12-12",
+      "version": "continuous-2026-12-13",
       "naming": 2,
       "tag": "continuous",
-      "published_at": "2026-12-12T16:00:00Z",
+      "published_at": "2026-12-13T01:00:32Z",
       "notes_url": "https://github.com/Vita3K/Vita3K/releases/tag/continuous",
       "mirror_tag": "latest",
       "backup_tag": "backup",
@@ -233,12 +233,12 @@
           "platform": "linux-x86_64",
           "file": "Vita3K-x86_64.AppImage",
           "mirror_file": "Vita3K-x86_64.AppImage",
-          "size": 90987303,
-          "sha256": "705f3862c8c74cadcd4b7506f2576664202793be703a1d56b1c513886b1a6aa6",
+          "size": 91003986,
+          "sha256": "b6146e88ca2f6138b8f7de1abd57ece4b11a744b0f756d765ac667ae4a1f79e7",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Vita3K-x86_64.AppImage",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Vita3K-x86_64.AppImage",
           "upstream_url": "https://github.com/Vita3K/Vita3K/releases/download/continuous/Vita3K-x86_64.AppImage",
-          "mirrored_at": "2026-12-12T19:15:47Z",
+          "mirrored_at": "2026-12-13T01:23:39Z",
           "mirror_ok": true
         }
       ]
@@ -1228,25 +1228,25 @@
       ]
     },
     "recomplauncher": {
-      "version": "v0.95.0-beta.1",
+      "version": "v0.95.0-beta.2",
       "naming": 2,
-      "tag": "v0.95.0-beta.1",
-      "published_at": "2026-12-03T22:59:07Z",
-      "notes_url": "https://github.com/elripalda/RecompLauncher/releases/tag/v0.95.0-beta.1",
+      "tag": "v0.95.0-beta.2",
+      "published_at": "2026-12-12T19:36:48Z",
+      "notes_url": "https://github.com/elripalda/RecompLauncher/releases/tag/v0.95.0-beta.2",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "RecompLauncher_0.95.0-beta.1_amd64.AppImage",
-          "mirror_file": "RecompLauncher_0.95.0-beta.1_amd64.AppImage",
-          "size": 94202360,
-          "sha256": "cbeb4a4c85f0b6d1b0a86597783bdaea22d3c8cd16859c74f9069642e47051eb",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RecompLauncher_0.95.0-beta.1_amd64.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/RecompLauncher_0.95.0-beta.1_amd64.AppImage",
-          "upstream_url": "https://github.com/elripalda/RecompLauncher/releases/download/v0.95.0-beta.1/RecompLauncher_0.95.0-beta.1_amd64.AppImage",
-          "mirrored_at": "2026-12-09T22:19:13Z",
+          "file": "RecompLauncher_0.95.0-beta.2_amd64.AppImage",
+          "mirror_file": "RecompLauncher_0.95.0-beta.2_amd64.AppImage",
+          "size": 104049144,
+          "sha256": "d3a2832cf75132ac261bbf1475aa666fb6fd0cff6ead5b6fd4601e43d33de4b6",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RecompLauncher_0.95.0-beta.2_amd64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/RecompLauncher_0.95.0-beta.2_amd64.AppImage",
+          "upstream_url": "https://github.com/elripalda/RecompLauncher/releases/download/v0.95.0-beta.2/RecompLauncher_0.95.0-beta.2_amd64.AppImage",
+          "mirrored_at": "2026-12-13T01:24:05Z",
           "mirror_ok": true
         }
       ]
@@ -1271,6 +1271,54 @@
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/NSW-Home-x86_64.AppImage",
           "upstream_url": "https://github.com/daniel-madrid-07/NSW-Home/releases/download/v0.3.11/NSW-Home-x86_64.AppImage",
           "mirrored_at": "2026-12-10T00:30:20Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "pcsx2x6": {
+      "version": "v0.3.0",
+      "naming": 2,
+      "tag": "v0.3.0",
+      "published_at": "2026-12-12T02:58:14Z",
+      "notes_url": "https://github.com/PS2Homebrew-arcade/pcsx2x6/releases/tag/v0.3.0",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "pcsx2x6-v0.3.0-linux-appimage-x64-Qt.AppImage",
+          "mirror_file": "pcsx2x6-v0.3.0-linux-appimage-x64-Qt.AppImage",
+          "size": 62618104,
+          "sha256": "31bc754d61091f5dbe6071f767d1c78184a7241b6e325c8e8089ee0d180fd8d0",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/pcsx2x6-v0.3.0-linux-appimage-x64-Qt.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/pcsx2x6-v0.3.0-linux-appimage-x64-Qt.AppImage",
+          "upstream_url": "https://github.com/PS2Homebrew-arcade/pcsx2x6/releases/download/v0.3.0/pcsx2x6-v0.3.0-linux-appimage-x64-Qt.AppImage",
+          "mirrored_at": "2026-12-13T01:23:24Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "openrom": {
+      "version": "v4.4.0",
+      "naming": 2,
+      "tag": "v4.4.0",
+      "published_at": "2026-12-12T16:58:42Z",
+      "notes_url": "https://github.com/M5Devs/OpenROM/releases/tag/v4.4.0",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "OpenROM-v4.4.0_Linux_x86_64.AppImage",
+          "mirror_file": "OpenROM-v4.4.0_Linux_x86_64.AppImage",
+          "size": 21722304,
+          "sha256": "26b2bd0a168e865505fed0810df639bbc7d8462f469a90266d572dd39ba2782f",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/OpenROM-v4.4.0_Linux_x86_64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/OpenROM-v4.4.0_Linux_x86_64.AppImage",
+          "upstream_url": "https://github.com/M5Devs/OpenROM/releases/download/v4.4.0/OpenROM-v4.4.0_Linux_x86_64.AppImage",
+          "mirrored_at": "2026-12-13T01:23:52Z",
           "mirror_ok": true
         }
       ]
