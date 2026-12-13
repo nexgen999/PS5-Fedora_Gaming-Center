@@ -22,7 +22,7 @@ Un `—` signifie que la source n'existe pas pour cette entrée. La version vien
 
 | Catégorie | Entrées | Miroir | Flatpak | Sans icône |
 | --- | :---: | :---: | :---: | :---: |
-| Sony | 7 | 5 | 6 | 0 |
+| Sony | 8 | 6 | 6 | 1 |
 | Nintendo | 29 | 18 | 17 | 0 |
 | Sega | 7 | 5 | 3 | 0 |
 | Microsoft | 4 | 4 | 1 | 0 |
@@ -30,10 +30,10 @@ Un `—` signifie que la source n'existe pas pour cette entrée. La version vien
 | Multi-systèmes | 3 | 1 | 3 | 0 |
 | Front-ends | 11 | 7 | 4 | 0 |
 | PC / Gaming | 19 | 5 | 16 | 0 |
-| Utilitaires | 10 | 5 | 5 | 3 |
+| Utilitaires | 11 | 6 | 5 | 4 |
 | BIOS | 3 | 0 | 0 | 3 |
 | Autres | 8 | 0 | 8 | 0 |
-| **Total** | **105** | **53** | **65** | **6** |
+| **Total** | **107** | **55** | **65** | **8** |
 
 ## Sony
 
@@ -41,9 +41,10 @@ Un `—` signifie que la source n'existe pas pour cette entrée. La version vien
 | --- | --- | --- | --- | :---: | :---: | :---: | :---: |
 | **RPCS3**<br><small>Émulateur open source de PlayStation 3.</small> | PS3 | AppImage | `build-33afa2…2026-12-10` | [Flathub](https://flathub.org/apps/net.rpcs3.RPCS3) | [GitHub](https://github.com/RPCS3/rpcs3-binaries-linux) | [84 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/rpcs3-v0.0.44-20769-33afa21f_linux64.AppImage) | ✅ |
 | **PCSX2**<br><small>Émulateur PlayStation 2.</small> | PS2 | AppImage | `v2.8.2` | [Flathub](https://flathub.org/apps/net.pcsx2.PCSX2) | [GitHub](https://github.com/PCSX2/pcsx2) | [60 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/pcsx2-v2.8.2-linux-appimage-x64-Qt.AppImage) | ✅ |
+| **pcsx2x6**<br><small>Fourche de PCSX2 pour le matériel d'arcade Namco System 246 et System 256.</small> | Arcade, PS2 | AppImage | `v0.3.0` | — | [GitHub](https://github.com/PS2Homebrew-arcade/pcsx2x6) | [63 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/pcsx2x6-v0.3.0-linux-appimage-x64-Qt.AppImage) | — |
 | **DuckStation**<br><small>Émulateur PlayStation 1 moderne et précis.</small> | PS1 | AppImage | `latest-2026-12-12` | [Flathub](https://flathub.org/apps/org.duckstation.DuckStation) | [GitHub](https://github.com/stenzek/duckstation) | [97 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/DuckStation-x64.AppImage) | ✅ |
 | **PPSSPP**<br><small>Émulateur PlayStation Portable.</small> | PSP | AppImage | `v2.0` | [Flathub](https://flathub.org/apps/org.ppsspp.PPSSPP) | [GitHub](https://github.com/hrydgard/ppsspp) | [61 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/PPSSPP-v2.0-anylinux-x86_64.AppImage) | ✅ |
-| **Vita3K**<br><small>Émulateur PlayStation Vita.</small> | PS Vita | AppImage | `continuous-2026-12-12` | — | [GitHub](https://github.com/Vita3K/Vita3K) | [91 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Vita3K-x86_64.AppImage) | ✅ |
+| **Vita3K**<br><small>Émulateur PlayStation Vita.</small> | PS Vita | AppImage | `continuous-2026-12-13` | — | [GitHub](https://github.com/Vita3K/Vita3K) | [91 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Vita3K-x86_64.AppImage) | ✅ |
 | **shadPS4**<br><small>Émulateur PlayStation 4 (en développement actif).</small> | PS4 | Flatpak | `—` | [Flathub](https://flathub.org/apps/net.shadps4.shadPS4) | [Site](https://shadps4.net/) | — | ✅ |
 | **Play!**<br><small>Émulateur PlayStation 2 alternatif.</small> | PS2 | Flatpak | `—` | [Flathub](https://flathub.org/apps/org.purei.Play) | [Site](https://purei.org/) | — | ✅ |
 
@@ -145,7 +146,7 @@ Un `—` signifie que la source n'existe pas pour cette entrée. La version vien
 | **Lutris**<br><small>Plateforme de préservation du jeu vidéo sur Linux.</small> | — | AppImage | `v0.5.23` | [Flathub](https://flathub.org/apps/net.lutris.Lutris) | [GitHub](https://github.com/lutris/lutris) | [138 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Lutris-0.5.23-x86_64.AppImage) | ✅ |
 | **Universe**<br><small>Lanceur de jeux Linux piloté à la manette : Steam, GOG, Epic, itch.io et émulateurs.</small> | — | Archive (archive) | `v0.0.19` | — | [GitHub](https://github.com/ilyasturki/universe) | [52 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/universe-x86_64-linux.tar.gz) | ✅ |
 | **Quiver Launcher**<br><small>Lanceur de portages PC, recomps et recréations de jeux consoles, avec un catalogue communautaire.</small> | — | AppImage | `v4.3.0` | — | [GitHub](https://github.com/QuiverLauncher/quiver-launcher) | [208 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/QuiverLauncher_4.3.0_amd64.AppImage) | ✅ |
-| **RecompLauncher**<br><small>Lanceur de recomps PC : trouve, installe, met à jour et lance les portages natifs de jeux consoles.</small> | — | AppImage | `v0.95.0-beta.1` | — | [GitHub](https://github.com/elripalda/RecompLauncher) | [94 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RecompLauncher_0.95.0-beta.1_amd64.AppImage) | ✅ |
+| **RecompLauncher**<br><small>Lanceur de recomps PC : trouve, installe, met à jour et lance les portages natifs de jeux consoles.</small> | — | AppImage | `v0.95.0-beta.2` | — | [GitHub](https://github.com/elripalda/RecompLauncher) | [104 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RecompLauncher_0.95.0-beta.2_amd64.AppImage) | ✅ |
 | **Bottles**<br><small>Exécuter des applications Windows avec Wine.</small> | — | Flatpak | `—` | [Flathub](https://flathub.org/apps/com.usebottles.bottles) | [Site](https://usebottles.com/) | — | ✅ |
 | **Minigalaxy**<br><small>Client GOG simple et léger.</small> | — | Flatpak | `—` | [Flathub](https://flathub.org/apps/io.github.sharkwouter.Minigalaxy) | [Site](https://sharkwouter.github.io/minigalaxy/) | — | ✅ |
 | **itch**<br><small>Installer, mettre à jour et jouer aux jeux indépendants.</small> | — | Flatpak | `—` | [Flathub](https://flathub.org/apps/io.itch.itch) | [Site](https://itch.io/app) | — | ✅ |
@@ -168,6 +169,7 @@ Un `—` signifie que la source n'existe pas pour cette entrée. La version vien
 | **Skyscraper**<br><small>Scraper de jaquettes et métadonnées pour votre bibliothèque.</small> | — | AppImage | `3.21.2` | — | [GitHub](https://github.com/Gemba/skyscraper) | [27 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Skyscraper-3.21.2-x86_64.AppImage) | — |
 | **DSMaster**<br><small>Gestion de la manette DualSense et manette virtuelle (Xbox 360, DualShock 4, DualSense).</small> | — | Archive (archive) | `v0.5.1` | — | [GitHub](https://github.com/tassak-dozu/DSMaster) | [13 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/DSMaster-v0.5.1-linux-x86_64.tar.gz) | ✅ |
 | **RomSieve**<br><small>Gestion de romset 1G1R pour TOSEC, No-Intro, Redump et MAME (audit, .m3u).</small> | — | Archive (archive) | `v1.6.0` | — | [GitHub](https://github.com/madvintager/RomSieve) | [88 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RomSieve-1.6.0-linux-x64.tar.gz) | ✅ |
+| **OpenROM**<br><small>Convertit, compresse et gère les ROMs (PS1, PS2, GameCube, Wii, Saturn).</small> | — | AppImage | `v4.4.0` | — | [GitHub](https://github.com/M5Devs/OpenROM) | [22 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/OpenROM-v4.4.0_Linux_x86_64.AppImage) | — |
 | **Flatseal**<br><small>Gérer les permissions des applications Flatpak.</small> | — | Flatpak | `—` | [Flathub](https://flathub.org/apps/com.github.tchx84.Flatseal) | [Site](https://github.com/tchx84/Flatseal) | — | ✅ |
 | **Protontricks**<br><small>Correctifs et composants Windows pour les jeux Proton.</small> | — | Flatpak | `—` | [Flathub](https://flathub.org/apps/com.github.Matoking.protontricks) | [Site](https://github.com/Matoking/protontricks) | — | ✅ |
 | **Warehouse**<br><small>Inspecter et gérer les applications Flatpak installées.</small> | — | Flatpak | `—` | [Flathub](https://flathub.org/apps/io.github.flattool.Warehouse) | [Site](https://github.com/flattool/warehouse) | — | ✅ |
@@ -198,7 +200,7 @@ Un `—` signifie que la source n'existe pas pour cette entrée. La version vien
 ## Ce qui manque
 
 - **52 entrées** n'ont pas de fichier miroir. La plupart s'installent seulement par Flathub, ou utilisent un lien direct.
-- **6 entrées** n'ont pas d'icône.
+- **8 entrées** n'ont pas d'icône.
 
 ### Entrées sans fichier miroir
 
@@ -261,4 +263,4 @@ Pour remettre cette page à jour après un changement dans `sources.yml`, lancez
 
 ### Entrées sans icône
 
-Steam ROM Manager, Ludusavi, Skyscraper, BIOS PlayStation, BIOS PlayStation 2, Firmware PlayStation 3
+pcsx2x6, Steam ROM Manager, Ludusavi, Skyscraper, OpenROM, BIOS PlayStation, BIOS PlayStation 2, Firmware PlayStation 3
