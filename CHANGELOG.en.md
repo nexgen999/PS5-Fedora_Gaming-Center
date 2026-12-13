@@ -3,6 +3,14 @@
 All notable versions of **PS5 Fedora - Gaming Center**.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.17] - 2026-12-13
+
+### Added
+
+- pcsx2x6, a PCSX2 fork for Namco System 246 and 256 arcade hardware (Sony
+  emulators).
+- OpenROM, a tool to convert, compress and manage ROMs (utilities).
+
 ## [0.3.16] - 2026-12-10
 
 ### Changed

@@ -142,6 +142,38 @@ apps:
       notes_en: "The PS2 BIOS must be dumped from your own console. PCSX2 detects it in its bios folder."
     hooks: {post_install: null, pre_uninstall: null}
 
+  - id: pcsx2x6
+    name: pcsx2x6
+    kind: emulator
+    category: sony
+    systems: [Arcade, PS2]
+    description: "Fourche de PCSX2 pour le matériel d'arcade Namco System 246 et System 256."
+    description_en: "PCSX2 fork for Namco System 246 and System 256 arcade hardware."
+    publisher: PS2Homebrew Arcade
+    homepage: https://ps2homebrew-arcade.github.io/pcsx2x6/
+    repo: PS2Homebrew-arcade/pcsx2x6
+    license: GPL-3.0
+    # Toutes les releases sont marquées « pre-release » par l'équipe.
+    asset_pattern: 'linux-appimage-x64-Qt\.AppImage$'
+    include_prerelease: true
+    mode: appimage
+    binary_name: pcsx2x6.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    links:
+      - label: "Site officiel"
+        label_en: "Official site"
+        url: https://ps2homebrew-arcade.github.io/pcsx2x6/
+      - label: "Releases GitHub"
+        label_en: "GitHub releases"
+        url: https://github.com/PS2Homebrew-arcade/pcsx2x6/releases
+    dirs:
+      config: null
+      data: null
+      bios: null
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
+
   - id: duckstation
     name: DuckStation
     kind: emulator
@@ -1660,6 +1692,37 @@ apps:
       - label: "Guide utilisateur"
         label_en: "User guide"
         url: https://github.com/madvintager/RomSieve/blob/main/docs/index.html
+    dirs:
+      config: null
+      data: null
+      bios: null
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: openrom
+    name: OpenROM
+    kind: tool
+    category: outil
+    systems: []
+    description: "Convertit, compresse et gère les ROMs (PS1, PS2, GameCube, Wii, Saturn)."
+    description_en: "Converts, compresses and manages ROMs (PS1, PS2, GameCube, Wii, Saturn)."
+    publisher: M5Devs
+    homepage: https://openroms.github.io
+    repo: M5Devs/OpenROM
+    license: GPL-3.0
+    # L'archive est aussi publiée en version arm64 : on garde x86_64.
+    asset_pattern: 'Linux_x86_64\.AppImage$'
+    mode: appimage
+    binary_name: OpenROM.AppImage
+    desktop_categories: "Utility;"
+    mirror: true
+    links:
+      - label: "Site officiel"
+        label_en: "Official site"
+        url: https://openroms.github.io
+      - label: "Releases GitHub"
+        label_en: "GitHub releases"
+        url: https://github.com/M5Devs/OpenROM/releases
     dirs:
       config: null
       data: null
