@@ -29,11 +29,11 @@ A `—` means the source does not exist for this entry. The version comes from `
 | Arcade | 4 | 3 | 2 | 0 |
 | Multi-system | 3 | 1 | 3 | 0 |
 | Front-ends | 11 | 7 | 4 | 0 |
-| PC / Gaming | 22 | 5 | 16 | 0 |
+| PC / Gaming | 22 | 9 | 16 | 0 |
 | Utilities | 11 | 6 | 5 | 3 |
 | BIOS | 3 | 0 | 0 | 3 |
 | Other | 8 | 0 | 8 | 0 |
-| **Total** | **110** | **55** | **65** | **6** |
+| **Total** | **110** | **59** | **65** | **6** |
 
 ## Sony
 
@@ -44,7 +44,7 @@ A `—` means the source does not exist for this entry. The version comes from `
 | **pcsx2x6**<br><small>PCSX2 fork for Namco System 246 and System 256 arcade hardware.</small> | Arcade, PS2 | AppImage | `v0.3.0` | — | [GitHub](https://github.com/PS2Homebrew-arcade/pcsx2x6) | [63 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/pcsx2x6-v0.3.0-linux-appimage-x64-Qt.AppImage) | ✅ |
 | **DuckStation**<br><small>Modern, accurate PlayStation 1 emulator.</small> | PS1 | AppImage | `latest-2026-12-12` | [Flathub](https://flathub.org/apps/org.duckstation.DuckStation) | [GitHub](https://github.com/stenzek/duckstation) | [97 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/DuckStation-x64.AppImage) | ✅ |
 | **PPSSPP**<br><small>PlayStation Portable emulator.</small> | PSP | AppImage | `v2.0` | [Flathub](https://flathub.org/apps/org.ppsspp.PPSSPP) | [GitHub](https://github.com/hrydgard/ppsspp) | [61 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/PPSSPP-v2.0-anylinux-x86_64.AppImage) | ✅ |
-| **Vita3K**<br><small>PlayStation Vita emulator.</small> | PS Vita | AppImage | `continuous-2026-12-13` | — | [GitHub](https://github.com/Vita3K/Vita3K) | [91 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Vita3K-x86_64.AppImage) | ✅ |
+| **Vita3K**<br><small>PlayStation Vita emulator.</small> | PS Vita | AppImage | `continuous-2026-12-14` | — | [GitHub](https://github.com/Vita3K/Vita3K) | [91 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Vita3K-x86_64.AppImage) | ✅ |
 | **shadPS4**<br><small>PlayStation 4 emulator (actively developed).</small> | PS4 | Flatpak | `—` | [Flathub](https://flathub.org/apps/net.shadps4.shadPS4) | [Site](https://shadps4.net/) | — | ✅ |
 | **Play!**<br><small>Alternative PlayStation 2 emulator.</small> | PS2 | Flatpak | `—` | [Flathub](https://flathub.org/apps/org.purei.Play) | [Site](https://purei.org/) | — | ✅ |
 
@@ -55,7 +55,7 @@ A `—` means the source does not exist for this entry. The version comes from `
 | **Dolphin**<br><small>GameCube and Wii emulator.</small> | GameCube, Wii | AppImage | `2609b` | [Flathub](https://flathub.org/apps/org.DolphinEmu.dolphin-emu) | [GitHub](https://github.com/dolphin-emu/dolphin) | [100 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/dolphin-2609b-x64.AppImage) | ✅ |
 | **Cemu**<br><small>Wii U emulator.</small> | Wii U | AppImage | `v2.6` | [Flathub](https://flathub.org/apps/info.cemu.Cemu) | [GitHub](https://github.com/cemu-project/Cemu) | [61 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Cemu-2.6-x86_64.AppImage) | ✅ |
 | **melonDS**<br><small>Nintendo DS emulator.</small> | Nintendo DS | Archive (zip) | `1.1` | [Flathub](https://flathub.org/apps/net.kuribo64.melonDS) | [GitHub](https://github.com/melonDS-emu/melonDS) | [34 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/melonDS-1.1-appimage-x86_64.zip) | ✅ |
-| **Azahar**<br><small>Nintendo 3DS emulator (Citra successor).</small> | Nintendo 3DS | AppImage | `2127.1` | [Flathub](https://flathub.org/apps/org.azahar_emu.Azahar) | [GitHub](https://github.com/azahar-emu/azahar) | [136 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/azahar.AppImage) | ✅ |
+| **Azahar**<br><small>Nintendo 3DS emulator (Citra successor).</small> | Nintendo 3DS | AppImage | `2127.1.1` | [Flathub](https://flathub.org/apps/org.azahar_emu.Azahar) | [GitHub](https://github.com/azahar-emu/azahar) | [136 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/azahar.AppImage) | ✅ |
 | **AzaharPlus**<br><small>Azahar fork (Nintendo 3DS) with extra features.</small> | Nintendo 3DS | AppImage | `AZAHAR_PLUS_2127_1_A` | — | [GitHub](https://github.com/AzaharPlus/AzaharPlus) | [192 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/azaharplus-2127.1-A-linux.AppImage) | ✅ |
 | **Hades**<br><small>Game Boy Advance emulator.</small> | Game Boy Advance | AppImage | `v1.2.1` | — | [GitHub](https://github.com/hades-emu/Hades) | [34 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/hades-1.2.1-linux-x64.appimage) | ✅ |
 | **Eden (stable)**<br><small>Nintendo Switch emulator (Yuzu fork), stable build.</small> | Nintendo Switch | AppImage | `v0.2.1` | [Flathub](https://flathub.org/apps/dev.eden_emu.eden) | [GitHub](https://github.com/eden-emu/eden) | [69 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Eden-Linux-v0.2.1-amd64-clang-pgo.AppImage) | ✅ |
@@ -99,9 +99,9 @@ A `—` means the source does not exist for this entry. The version comes from `
 | Application | System | Format | Version | Flathub | Upstream | Our mirror | Icon |
 | --- | --- | --- | --- | :---: | :---: | :---: | :---: |
 | **xemu**<br><small>Original Xbox emulator.</small> | Xbox | AppImage | `v0.8.140` | [Flathub](https://flathub.org/apps/app.xemu.xemu) | [GitHub](https://github.com/xemu-project/xemu) | [18 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xemu-0.8.140-x86_64.AppImage) | ✅ |
-| **xbased**<br><small>Original Xbox emulator written in C++, with a modern interface.</small> | Xbox | AppImage | `v1.3.5` | — | [GitHub](https://github.com/crazyriddler/xbased) | [11 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xbased-1.3.5-x86_64.AppImage) | ✅ |
+| **xbased**<br><small>Original Xbox emulator written in C++, with a modern interface.</small> | Xbox | AppImage | `v1.3.6` | — | [GitHub](https://github.com/crazyriddler/xbased) | [11 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xbased-1.3.6-x86_64.AppImage) | ✅ |
 | **Xenia Edge**<br><small>Xbox 360 emulator (Edge branch, dated builds).</small> | Xbox 360 | AppImage | `20261213.2-2026-12-13` | — | [GitHub](https://github.com/has207/xenia-edge) | [33 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_edge_20261213.2_linux.AppImage) | ✅ |
-| **Xenia Canary**<br><small>Xbox 360 emulator (Canary branch, per-commit builds).</small> | Xbox 360 | AppImage | `6907ad5-2026-12-13` | — | [GitHub](https://github.com/xenia-canary/xenia-canary) | [17 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_canary_linux.AppImage) | ✅ |
+| **Xenia Canary**<br><small>Xbox 360 emulator (Canary branch, per-commit builds).</small> | Xbox 360 | AppImage | `ff7fc3b-2026-12-13` | — | [GitHub](https://github.com/xenia-canary/xenia-canary) | [17 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_canary_linux.AppImage) | ✅ |
 
 ## Arcade
 
@@ -116,7 +116,7 @@ A `—` means the source does not exist for this entry. The version comes from `
 
 | Application | System | Format | Version | Flathub | Upstream | Our mirror | Icon |
 | --- | --- | --- | --- | :---: | :---: | :---: | :---: |
-| **RetroArch**<br><small>Multi-system libretro emulator and front-end (cores separate).</small> | Multi-systèmes | Archive (7z) | `nightly-2026-12-13` | [Flathub](https://flathub.org/apps/org.libretro.RetroArch) | [GitHub](https://github.com/libretro/RetroArch) | [195 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RetroArch.7z) | ✅ |
+| **RetroArch**<br><small>Multi-system libretro emulator and front-end (cores separate).</small> | Multi-systèmes | Archive (7z) | `nightly-2026-12-14` | [Flathub](https://flathub.org/apps/org.libretro.RetroArch) | [GitHub](https://github.com/libretro/RetroArch) | [195 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RetroArch.7z) | ✅ |
 | **ares**<br><small>Multi-system console emulation suite.</small> | Multi-systèmes | Flatpak | `—` | [Flathub](https://flathub.org/apps/dev.ares.ares) | [Site](https://ares-emu.net/) | — | ✅ |
 | **Missingno**<br><small>Multi-system emulator and debugger.</small> | Multi-systèmes | Flatpak | `—` | [Flathub](https://flathub.org/apps/net.andyofniall.missingno) | [Site](https://github.com/leadweedy/missingno) | — | ✅ |
 
@@ -152,10 +152,10 @@ A `—` means the source does not exist for this entry. The version comes from `
 | **itch**<br><small>Install, update and play indie games.</small> | — | Flatpak | `—` | [Flathub](https://flathub.org/apps/io.itch.itch) | [Site](https://itch.io/app) | — | ✅ |
 | **ProtonUp-Qt**<br><small>Install Wine and Proton compatibility tools.</small> | — | Flatpak | `—` | [Flathub](https://flathub.org/apps/net.davidotek.pupgui2) | [Site](https://github.com/DavidoTek/ProtonUp-Qt) | — | ✅ |
 | **ProtonPlus**<br><small>Manage Proton and compatibility tools.</small> | — | Flatpak | `—` | [Flathub](https://flathub.org/apps/com.vysp3r.ProtonPlus) | [Site](https://github.com/Vysp3r/ProtonPlus) | — | ✅ |
-| **Goverlay**<br><small>Configure MangoHud, vkBasalt and gaming overlays.</small> | — | AppImage | `—` | [Flathub](https://flathub.org/apps/io.github.benjamimgois.goverlay) | [GitHub](https://github.com/benjamimgois/goverlay) | — | ✅ |
-| **Goverlay (RPM)**<br><small>Configure MangoHud, vkBasalt and gaming overlays (RPM package).</small> | — | RPM | `—` | — | [GitHub](https://github.com/benjamimgois/goverlay) | — | ✅ |
-| **Goverlay (nightly)**<br><small>Configure MangoHud, vkBasalt and gaming overlays, nightly build (AppImage).</small> | — | AppImage | `—` | — | [GitHub](https://github.com/benjamimgois/goverlay) | — | ✅ |
-| **Goverlay (nightly, RPM)**<br><small>Configure MangoHud, vkBasalt and gaming overlays, nightly build (RPM package).</small> | — | RPM | `—` | — | [GitHub](https://github.com/benjamimgois/goverlay) | — | ✅ |
+| **Goverlay**<br><small>Configure MangoHud, vkBasalt and gaming overlays.</small> | — | AppImage | `2.0` | [Flathub](https://flathub.org/apps/io.github.benjamimgois.goverlay) | [GitHub](https://github.com/benjamimgois/goverlay) | [70 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/goverlay-2.0-x86_64.AppImage) | ✅ |
+| **Goverlay (RPM)**<br><small>Configure MangoHud, vkBasalt and gaming overlays (RPM package).</small> | — | RPM | `2.0` | — | [GitHub](https://github.com/benjamimgois/goverlay) | [14 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/goverlay-2.0-x86_64.rpm) | ✅ |
+| **Goverlay (nightly)**<br><small>Configure MangoHud, vkBasalt and gaming overlays, nightly build (AppImage).</small> | — | AppImage | `nightly-2026-12-11` | — | [GitHub](https://github.com/benjamimgois/goverlay) | [65 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/goverlay-975824442-x86_64.AppImage) | ✅ |
+| **Goverlay (nightly, RPM)**<br><small>Configure MangoHud, vkBasalt and gaming overlays, nightly build (RPM package).</small> | — | RPM | `nightly-2026-12-11` | — | [GitHub](https://github.com/benjamimgois/goverlay) | [14 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/goverlay-975824442-1.x86_64.rpm) | ✅ |
 | **chiaki-ng**<br><small>PlayStation 4 and 5 Remote Play on Linux.</small> | PS5, PS4 | Flatpak | `—` | [Flathub](https://flathub.org/apps/io.github.streetpea.Chiaki4deck) | [Site](https://streetpea.github.io/chiaki-ng/) | — | ✅ |
 | **Discord**<br><small>Voice chat and gaming communities.</small> | — | Flatpak | `—` | [Flathub](https://flathub.org/apps/com.discordapp.Discord) | [Site](https://discord.com/) | — | ✅ |
 | **OBS Studio**<br><small>Record and live stream your gameplay.</small> | — | Flatpak | `—` | [Flathub](https://flathub.org/apps/com.obsproject.Studio) | [Site](https://obsproject.com/) | — | ✅ |
@@ -172,7 +172,7 @@ A `—` means the source does not exist for this entry. The version comes from `
 | **Skyscraper**<br><small>Artwork and metadata scraper for your library.</small> | — | AppImage | `3.21.2` | — | [GitHub](https://github.com/Gemba/skyscraper) | [27 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Skyscraper-3.21.2-x86_64.AppImage) | — |
 | **DSMaster**<br><small>DualSense controller manager and virtual gamepad (Xbox 360, DualShock 4, DualSense).</small> | — | Archive (archive) | `v0.5.1` | — | [GitHub](https://github.com/tassak-dozu/DSMaster) | [13 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/DSMaster-v0.5.1-linux-x86_64.tar.gz) | ✅ |
 | **RomSieve**<br><small>1G1R ROM set manager for TOSEC, No-Intro, Redump and MAME (audit, .m3u).</small> | — | Archive (archive) | `v1.6.0` | — | [GitHub](https://github.com/madvintager/RomSieve) | [88 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RomSieve-1.6.0-linux-x64.tar.gz) | ✅ |
-| **OpenROM**<br><small>Converts, compresses and manages ROMs (PS1, PS2, GameCube, Wii, Saturn).</small> | — | AppImage | `v4.4.0` | — | [GitHub](https://github.com/M5Devs/OpenROM) | [22 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/OpenROM-v4.4.0_Linux_x86_64.AppImage) | ✅ |
+| **OpenROM**<br><small>Converts, compresses and manages ROMs (PS1, PS2, GameCube, Wii, Saturn).</small> | — | AppImage | `v4.5.0` | — | [GitHub](https://github.com/M5Devs/OpenROM) | [22 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/OpenROM-v4.5.0_Linux_x86_64.AppImage) | ✅ |
 | **Flatseal**<br><small>Manage Flatpak application permissions.</small> | — | Flatpak | `—` | [Flathub](https://flathub.org/apps/com.github.tchx84.Flatseal) | [Site](https://github.com/tchx84/Flatseal) | — | ✅ |
 | **Protontricks**<br><small>Fixes and Windows components for Proton games.</small> | — | Flatpak | `—` | [Flathub](https://flathub.org/apps/com.github.Matoking.protontricks) | [Site](https://github.com/Matoking/protontricks) | — | ✅ |
 | **Warehouse**<br><small>Inspect and manage installed Flatpak applications.</small> | — | Flatpak | `—` | [Flathub](https://flathub.org/apps/io.github.flattool.Warehouse) | [Site](https://github.com/flattool/warehouse) | — | ✅ |
@@ -202,7 +202,7 @@ A `—` means the source does not exist for this entry. The version comes from `
 
 ## What is missing
 
-- **55 entries** have no mirrored file. Most of them install from Flathub only, or use a direct link.
+- **51 entries** have no mirrored file. Most of them install from Flathub only, or use a direct link.
 - **6 entries** have no icon.
 
 ### Entries without a mirrored file
@@ -220,10 +220,6 @@ A `—` means the source does not exist for this entry. The version comes from `
 | itch | Flatpak | Flatpak only |
 | ProtonUp-Qt | Flatpak | Flatpak only |
 | ProtonPlus | Flatpak | Flatpak only |
-| Goverlay | AppImage | No asset found |
-| Goverlay (RPM) | RPM | No asset found |
-| Goverlay (nightly) | AppImage | No asset found |
-| Goverlay (nightly, RPM) | RPM | No asset found |
 | chiaki-ng | Flatpak | Flatpak only |
 | Discord | Flatpak | Flatpak only |
 | OBS Studio | Flatpak | Flatpak only |
