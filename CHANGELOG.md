@@ -3,14 +3,21 @@
 Toutes les versions notables de **PS5 Fedora - Gaming Center**.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
-## [0.3.17] - 2026-12-13
+## [0.3.18] - 2026-12-14
 
 ### Ajouté
 
-- pcsx2x6, fourche de PCSX2 pour l'arcade Namco System 246 et 256 (émulateurs
-  Sony).
-- OpenROM, outil pour convertir, compresser et gérer les ROMs
-  (utilitaires).
+- Goverlay en AppImage et en paquet RPM, en version stable et en build
+  nightly : quatre entrées dans « PC / Gaming ».
+- Icônes officielles de pcsx2x6 et d'OpenROM.
+
+### Modifié
+
+- Nouveau mode d'installation « rpm » : le paquet est téléchargé puis
+  installé avec dnf (ou rpm-ostree), après le mot de passe demandé par
+  pkexec.
+- Fiche d'un logiciel RPM : « RPM — dépôt d'origine » et « RPM — miroir
+  Gaming Center » remplacent les libellés AppImage.
 
 ## [0.3.17] - 2026-12-13
 

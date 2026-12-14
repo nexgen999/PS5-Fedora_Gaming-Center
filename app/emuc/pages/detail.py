@@ -25,6 +25,7 @@ FORMAT_ICONS = {
     "appimage": "application-x-executable-symbolic",
     "archive": "package-x-generic-symbolic",
     "flatpak": "system-software-install-symbolic",
+    "rpm": "package-x-generic-symbolic",
 }
 
 
@@ -377,4 +378,5 @@ def _method_label(method: str) -> str:
         "appimage": T("detail.method.appimage"),
         "archive": T("detail.method.archive"),
         "flatpak": T("detail.method.flatpak"),
+        "rpm": T("detail.method.rpm"),
     }.get(method, method or "—")

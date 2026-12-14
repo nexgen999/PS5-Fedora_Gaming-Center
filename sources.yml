@@ -2047,6 +2047,11 @@ apps:
     desktop_categories: "Utility;"
     dirs: {config: "~/.var/app/com.vysp3r.ProtonPlus", data: null, bios: null}
 
+  # Goverlay : quatre entrées pour couvrir les deux formats (AppImage, RPM) et
+  # les deux canaux (latest, nightly). La release « nightly » est marquée
+  # pre-release : il faut donc include_prerelease: true pour la voir.
+  # Asset AppImage : goverlay-<version>[-<build>]-x86_64.AppImage.
+  # Asset RPM : goverlay-<version>[-<build>]-x86_64.rpm (sans les debuginfo).
   - id: goverlay
     name: Goverlay
     kind: pcapp
@@ -2055,11 +2060,98 @@ apps:
     description_en: "Configure MangoHud, vkBasalt and gaming overlays."
     publisher: Benjamim Gois
     homepage: https://github.com/benjamimgois/goverlay
+    repo: benjamimgois/goverlay
     license: GPL-3.0
     flatpak_id: io.github.benjamimgois.goverlay
-    mode: flatpak
+    asset_pattern: '^goverlay-[0-9][0-9.]*(-[0-9]+)?-x86_64\.AppImage$'
+    mode: appimage
+    binary_name: Goverlay.AppImage
     desktop_categories: "Utility;"
-    dirs: {config: "~/.var/app/io.github.benjamimgois.goverlay", data: null, bios: null}
+    mirror: true
+    links:
+      - label: "Releases GitHub (latest)"
+        label_en: "GitHub releases (latest)"
+        url: https://github.com/benjamimgois/goverlay/releases
+      - label: "Build nightly"
+        label_en: "Nightly build"
+        url: https://github.com/benjamimgois/goverlay/releases/tag/nightly
+    dirs: {config: "~/.config/goverlay", data: "~/.config/MangoHud", bios: null}
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: goverlay-rpm
+    name: Goverlay (RPM)
+    kind: pcapp
+    category: pcapp
+    description: "Configurer MangoHud, vkBasalt et les overlays de jeu (paquet RPM)."
+    description_en: "Configure MangoHud, vkBasalt and gaming overlays (RPM package)."
+    publisher: Benjamim Gois
+    homepage: https://github.com/benjamimgois/goverlay
+    repo: benjamimgois/goverlay
+    license: GPL-3.0
+    asset_pattern: '^goverlay-[0-9][0-9.]*(-[0-9]+)?[-.]x86_64\.rpm$'
+    mode: rpm
+    command: goverlay
+    desktop_categories: "Utility;"
+    mirror: true
+    links:
+      - label: "Releases GitHub (latest)"
+        label_en: "GitHub releases (latest)"
+        url: https://github.com/benjamimgois/goverlay/releases
+    dirs: {config: "~/.config/goverlay", data: "~/.config/MangoHud", bios: null}
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: goverlay-nightly
+    name: Goverlay (nightly)
+    kind: pcapp
+    category: pcapp
+    description: "Configurer MangoHud, vkBasalt et les overlays de jeu, build nightly (AppImage)."
+    description_en: "Configure MangoHud, vkBasalt and gaming overlays, nightly build (AppImage)."
+    publisher: Benjamim Gois
+    homepage: https://github.com/benjamimgois/goverlay
+    repo: benjamimgois/goverlay
+    license: GPL-3.0
+    asset_pattern: '^goverlay-[0-9][0-9.]*(-[0-9]+)?-x86_64\.AppImage$'
+    include_prerelease: true
+    mode: appimage
+    binary_name: Goverlay-Nightly.AppImage
+    desktop_categories: "Utility;"
+    mirror: true
+    links:
+      - label: "Build nightly"
+        label_en: "Nightly build"
+        url: https://github.com/benjamimgois/goverlay/releases/tag/nightly
+      - label: "Releases GitHub (latest)"
+        label_en: "GitHub releases (latest)"
+        url: https://github.com/benjamimgois/goverlay/releases
+    dirs: {config: "~/.config/goverlay", data: "~/.config/MangoHud", bios: null}
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
+
+  - id: goverlay-nightly-rpm
+    name: Goverlay (nightly, RPM)
+    kind: pcapp
+    category: pcapp
+    description: "Configurer MangoHud, vkBasalt et les overlays de jeu, build nightly (paquet RPM)."
+    description_en: "Configure MangoHud, vkBasalt and gaming overlays, nightly build (RPM package)."
+    publisher: Benjamim Gois
+    homepage: https://github.com/benjamimgois/goverlay
+    repo: benjamimgois/goverlay
+    license: GPL-3.0
+    asset_pattern: '^goverlay-[0-9][0-9.]*(-[0-9]+)?[-.]x86_64\.rpm$'
+    include_prerelease: true
+    mode: rpm
+    command: goverlay
+    desktop_categories: "Utility;"
+    mirror: true
+    links:
+      - label: "Build nightly"
+        label_en: "Nightly build"
+        url: https://github.com/benjamimgois/goverlay/releases/tag/nightly
+    dirs: {config: "~/.config/goverlay", data: "~/.config/MangoHud", bios: null}
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
 
   - id: chiaki-ng
     name: chiaki-ng

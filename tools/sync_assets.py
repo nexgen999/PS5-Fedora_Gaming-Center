@@ -77,7 +77,7 @@ ADDONS_NOTES = (
     "Déposez simplement vos archives .zip / .tar.gz ici : l'application les liste "
     "dans la section « Addons » et les extrait dans ~/.local/share/emu-center/addons."
 )
-MODES = {"appimage", "archive", "flatpak", "script", "external"}
+MODES = {"appimage", "archive", "flatpak", "script", "rpm", "external"}
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 SKIP_SUFFIXES = (
     ".zsync", ".sha256", ".sha512", ".sha1", ".md5", ".sig", ".asc",

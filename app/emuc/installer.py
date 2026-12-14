@@ -73,7 +73,7 @@ def is_installed(plugin_id: str) -> bool:
     manifest = read_manifest(plugin_id)
     if not manifest:
         return False
-    if installed_method(plugin_id) == "flatpak":
+    if installed_method(plugin_id) in ("flatpak", "rpm"):
         return True
     return installed_binary(plugin_id) is not None
 
@@ -375,6 +375,40 @@ def _run_hook(plugin: Plugin, key: str, journal) -> None:
         journal.emit(_L(f"Hook {key} terminé avec le code {code}", f"{key} hook exited {code}"), "warning")
 
 
+def _root_command(command: list[str]) -> list[str]:
+    """Commande avec les droits root : pkexec ou session déjà root."""
+    if os.geteuid() == 0:
+        return command
+    if shutil.which("pkexec"):
+        return ["pkexec", *command]
+    raise InstallError(
+        _L(
+            "Paquet RPM : aucune fenêtre de mot de passe (pkexec) disponible. "
+            "Installe le paquet depuis un terminal avec « sudo dnf install ». ",
+            "RPM package: no password prompt (pkexec) available. "
+            "Install the package in a terminal with \"sudo dnf install\". ",
+        )
+    )
+
+
+def _rpm_command(action: str, package: str) -> list[str]:
+    """Commande dnf ou rpm-ostree pour installer ou retirer un paquet RPM."""
+    if shutil.which("dnf"):
+        if action == "install":
+            return ["dnf", "install", "-y", "--nogpgcheck", package]
+        return ["dnf", "remove", "-y", package]
+    if shutil.which("rpm-ostree"):
+        if action == "install":
+            return ["rpm-ostree", "install", "--apply-live", "-y", package]
+        return ["rpm-ostree", "uninstall", "-y", package]
+    raise InstallError(
+        _L(
+            "Ni « dnf » ni « rpm-ostree » n'est disponible pour installer le paquet RPM.",
+            "Neither \"dnf\" nor \"rpm-ostree\" is available to install the RPM package.",
+        )
+    )
+
+
 def _install_flatpak(plugin: Plugin, journal) -> InstallResult:
     """Installe depuis Flathub et enregistre un manifeste sans binaire local."""
     flatpak_id = plugin.flatpak_id
@@ -461,11 +495,31 @@ def install(
     target.mkdir(parents=True, exist_ok=True)
     update = bool(installed_version(plugin.id))
 
+    package_name = None
     if mode == "appimage":
         name = plugin.binary_name or str(asset.get("file") or "application.AppImage")
         binary = target / name
         shutil.copy2(archive, binary)
         os.chmod(binary, 0o755)
+    elif mode == "rpm":
+        package_name = plugin.command or plugin.binary_name or f"{plugin.id}.rpm"
+        package = target / f"{plugin.id}.rpm"
+        shutil.copy2(archive, package)
+        journal.emit(
+            _L(
+                f"Installation du paquet RPM {package_name}…",
+                f"Installing RPM package {package_name}…",
+            )
+        )
+        code = journal.run(_root_command(_rpm_command("install", str(package))))
+        if code:
+            raise InstallError(
+                _L(
+                    "L'installation du paquet RPM a échoué.",
+                    "RPM package installation failed.",
+                )
+            )
+        binary = None
     elif mode == "archive":
         files_dir = target / "files"
         if files_dir.exists():
@@ -497,14 +551,16 @@ def install(
         "file": archive.name,
         "sha256": str(asset.get("sha256") or ""),
         "size": asset.get("size"),
-        "binary": str(binary.relative_to(target)),
+        "binary": str(binary.relative_to(target)) if binary is not None else None,
+        "package": package_name,
         "installed_at": dt.datetime.now().isoformat(timespec="seconds"),
         "plugin_version": plugin.version,
     }
     paths.install_manifest(plugin.id).write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
-    _desktop_entry(plugin, binary)
+    if binary is not None:
+        _desktop_entry(plugin, binary)
     _run_hook(plugin, "post_install", journal)
 
     message = (
@@ -545,6 +601,19 @@ def uninstall(plugin: Plugin, *, remove_data: bool = False, journal=None) -> Ins
 
     if journal:
         _run_hook(plugin, "pre_uninstall", journal)
+    if str(manifest.get("method") or "") == "rpm":
+        package = str(manifest.get("package") or plugin.command or plugin.id)
+        command = _root_command(_rpm_command("remove", package))
+        if journal:
+            journal.emit(
+                _L(f"Désinstallation RPM : {package}", f"RPM removal: {package}")
+            )
+            journal.run(command)
+        else:
+            try:
+                subprocess.run(command, capture_output=True, check=False)
+            except OSError:
+                pass
     if flatpak_id:
         command = ["flatpak", "uninstall", "--user", "-y", flatpak_id]
         if journal:

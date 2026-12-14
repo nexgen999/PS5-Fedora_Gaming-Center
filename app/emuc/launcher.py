@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -16,7 +17,7 @@ def _flatpak_id(plugin: Plugin) -> str:
 
 
 def binary_path(plugin: Plugin) -> Path | None:
-    if plugin.mode == "flatpak":
+    if plugin.mode in ("flatpak", "rpm"):
         return None
     binary = installer.installed_binary(plugin.id)
     if binary is not None:
@@ -46,6 +47,8 @@ def launch(plugin: Plugin) -> tuple[bool, str]:
         return True, _L(f"{plugin.name} lancé.", f"{plugin.name} started.")
 
     binary = binary_path(plugin)
+    if binary is None and (plugin.mode == "rpm" or installer.method_of(plugin) == "rpm"):
+        return _launch_command(plugin)
     if binary is None:
         return False, _L(f"{plugin.name} n'est pas installé.", f"{plugin.name} is not installed.")
     args = [str(binary)]
@@ -56,6 +59,26 @@ def launch(plugin: Plugin) -> tuple[bool, str]:
         subprocess.Popen(
             args,
             cwd=str(binary.parent),
+            start_new_session=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+    except OSError as exc:
+        return False, str(exc)
+    return True, _L(f"{plugin.name} lancé.", f"{plugin.name} started.")
+
+
+def _launch_command(plugin: Plugin) -> tuple[bool, str]:
+    """Lance un paquet RPM installé : commande du système (goverlay…)."""
+    name = plugin.command or plugin.id
+    if not shutil.which(name):
+        return False, _L(
+            f"Commande introuvable : {name}. Réinstalle {plugin.name}.",
+            f"Command not found: {name}. Reinstall {plugin.name}.",
+        )
+    try:
+        subprocess.Popen(
+            [name],
             start_new_session=True,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,

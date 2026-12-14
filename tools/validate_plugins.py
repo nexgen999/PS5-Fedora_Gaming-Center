@@ -31,7 +31,7 @@ KIND_DIRS = {
     "tool": "tools",
     "bios": "bios",
 }
-MODES = {"appimage", "archive", "flatpak", "script", "external"}
+MODES = {"appimage", "archive", "flatpak", "script", "rpm", "external"}
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 HEX12_RE = re.compile(r"^[a-f0-9]{12}$")
 URL_RE = re.compile(r"^[a-z]+://", re.IGNORECASE)
@@ -89,7 +89,7 @@ def check_plugin(path: Path, data: object) -> None:
 
     release = data.get("release") or {}
     pattern = release.get("asset_pattern")
-    if mode in {"appimage", "archive"} and not pattern:
+    if mode in {"appimage", "archive", "rpm"} and not pattern:
         error(f"{label} : release.asset_pattern manquant pour mode={mode}")
     if isinstance(pattern, str):
         try:

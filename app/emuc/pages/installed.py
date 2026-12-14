@@ -17,6 +17,7 @@ METHOD_LABELS = {
     "appimage": "detail.method.appimage",
     "archive": "detail.method.archive",
     "flatpak": "detail.method.flatpak",
+    "rpm": "detail.method.rpm",
 }
 
 

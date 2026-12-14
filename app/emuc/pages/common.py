@@ -275,13 +275,20 @@ def install_choices(window, plugin) -> list[tuple[str, str, str, str]]:
     # Sans URL au catalogue, une source échouerait : on ne propose que ce qui
     # marche (Flatpak, ou le build upstream seul pour RetroArch).
     asset = window.catalog.asset(plugin.id) or {}
-    if plugin.mode in ("appimage", "archive"):
+    if plugin.mode in ("appimage", "archive", "rpm"):
         archive = plugin.mode == "archive"
+        rpm = plugin.mode == "rpm"
         if asset.get("upstream_url"):
-            label = T("download.archive_upstream") if archive else T("download.upstream")
+            if rpm:
+                label = T("download.rpm_upstream")
+            else:
+                label = T("download.archive_upstream") if archive else T("download.upstream")
             choices.append(("upstream", label, plugin.mode, "upstream"))
         if asset.get("mirror_url") or asset.get("backup_url"):
-            label = T("download.archive_mirror") if archive else T("download.mirror")
+            if rpm:
+                label = T("download.rpm_mirror")
+            else:
+                label = T("download.archive_mirror") if archive else T("download.mirror")
             choices.append(("mirror", label, plugin.mode, "mirror"))
     if plugin.flatpak_id:
         choices.append(("flatpak", T("download.flatpak"), "flatpak", "mirror"))

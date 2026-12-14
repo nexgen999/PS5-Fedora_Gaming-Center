@@ -285,8 +285,29 @@
       "id": "goverlay",
       "kind": "pcapp",
       "path": "plugins/pcapps/goverlay.json",
-      "plugin_version": "d55c9aa67578",
-      "sha256": "85eff3db8c912cc4b3992f0cd5057df8eea9849ebc04ea0939760234d49f1a51"
+      "plugin_version": "8ad88765c026",
+      "sha256": "9f380e597dca5fd820c80a1561c5aca29f5529c1ce5d18506c41bae7066b1390"
+    },
+    {
+      "id": "goverlay-nightly",
+      "kind": "pcapp",
+      "path": "plugins/pcapps/goverlay-nightly.json",
+      "plugin_version": "69a9f6f0e92a",
+      "sha256": "d12dd6fd4320e3b8e14e999b39251a3c93bc67c8da89a6c81fa4b04835234def"
+    },
+    {
+      "id": "goverlay-nightly-rpm",
+      "kind": "pcapp",
+      "path": "plugins/pcapps/goverlay-nightly-rpm.json",
+      "plugin_version": "e4d1cc6c5bab",
+      "sha256": "01b79a18fd2ce0cd9ab29c7f8b9c705d71123366dabeb5409a0830ef9f805060"
+    },
+    {
+      "id": "goverlay-rpm",
+      "kind": "pcapp",
+      "path": "plugins/pcapps/goverlay-rpm.json",
+      "plugin_version": "9508b4041e88",
+      "sha256": "3dbd741777acc6d9b191843f923fdb69301010208e07b3dcb876209cc37f40b2"
     },
     {
       "id": "hades",

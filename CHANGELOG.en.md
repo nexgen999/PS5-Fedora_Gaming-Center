@@ -3,6 +3,21 @@
 All notable versions of **PS5 Fedora - Gaming Center**.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.18] - 2026-12-14
+
+### Added
+
+- Goverlay as AppImage and as RPM package, for both the stable version and
+  the nightly build: four entries in "PC / Gaming".
+- Official icons for pcsx2x6 and OpenROM.
+
+### Changed
+
+- New "rpm" install mode: the package is downloaded, then installed with dnf
+  (or rpm-ostree), after the password asked by pkexec.
+- RPM app page: "RPM — upstream repository" and "RPM — Gaming Center mirror"
+  replace the AppImage labels.
+
 ## [0.3.17] - 2026-12-13
 
 ### Added

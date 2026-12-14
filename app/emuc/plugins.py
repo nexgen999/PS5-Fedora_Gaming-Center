@@ -108,6 +108,12 @@ class Plugin:
         return [item for item in value if isinstance(item, dict)] if isinstance(value, list) else []
 
     @property
+    def command(self) -> str:
+        """Commande système du logiciel (paquet RPM, binaire déjà présent)."""
+        block = self.data.get("exec")
+        return str(block.get("command") or "") if isinstance(block, dict) else ""
+
+    @property
     def flatpak_id(self) -> str:
         """Identifiant Flathub proposé en alternative à l'AppImage."""
         block = self.data.get("exec")

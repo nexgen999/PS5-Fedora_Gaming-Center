@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "id": "goverlay-nightly",
+  "kind": "pcapp",
+  "name": "Goverlay (nightly)",
+  "publisher": "Benjamim Gois",
+  "description": "Configurer MangoHud, vkBasalt et les overlays de jeu, build nightly (AppImage).",
+  "description_en": "Configure MangoHud, vkBasalt and gaming overlays, nightly build (AppImage).",
+  "category": "pcapp",
+  "systems": [],
+  "homepage": "https://github.com/benjamimgois/goverlay",
+  "repo": "benjamimgois/goverlay",
+  "license": "GPL-3.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "^goverlay-[0-9][0-9.]*(-[0-9]+)?-x86_64\\.AppImage$",
+    "include_prerelease": true
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "Goverlay-Nightly.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Utility;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": "~/.config/goverlay",
+    "data": "~/.config/MangoHud",
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "links": [
+    {
+      "label": "Build nightly",
+      "label_en": "Nightly build",
+      "url": "https://github.com/benjamimgois/goverlay/releases/tag/nightly"
+    },
+    {
+      "label": "Releases GitHub (latest)",
+      "label_en": "GitHub releases (latest)",
+      "url": "https://github.com/benjamimgois/goverlay/releases"
+    }
+  ],
+  "plugin_version": "69a9f6f0e92a"
+}

@@ -32,7 +32,7 @@ In Gaming Center, open the application page: each folder has a button that opens
 | --- | --- | --- | --- | --- | --- |
 | <img src="../../assets/icons/duckstation.png" width="28" alt=""> | **DuckStation** | <code>~/.local/share/emu-center/apps/duckstation/</code><br><small><code>DuckStation.AppImage</code></small> | — | <code>~/.local/share/duckstation</code> | <code>~/.local/share/duckstation/bios</code> |
 | <img src="../../assets/icons/pcsx2.png" width="28" alt=""> | **PCSX2** | <code>~/.local/share/emu-center/apps/pcsx2/</code><br><small><code>pcsx2.AppImage</code></small> | <code>~/.config/PCSX2</code> | — | <code>~/.config/PCSX2/bios</code> |
-|  | **pcsx2x6** | <code>~/.local/share/emu-center/apps/pcsx2x6/</code><br><small><code>pcsx2x6.AppImage</code></small> | — | — | — |
+| <img src="../../assets/icons/pcsx2x6.png" width="28" alt=""> | **pcsx2x6** | <code>~/.local/share/emu-center/apps/pcsx2x6/</code><br><small><code>pcsx2x6.AppImage</code></small> | — | — | — |
 | <img src="../../assets/icons/play-emu.png" width="28" alt=""> | **Play!** | Flatpak<br><small><code>org.purei.Play</code></small> | <code>~/.var/app/org.purei.Play</code> | — | — |
 | <img src="../../assets/icons/ppsspp.png" width="28" alt=""> | **PPSSPP** | <code>~/.local/share/emu-center/apps/ppsspp/</code><br><small><code>PPSSPP.AppImage</code></small> | <code>~/.config/ppsspp</code> | <code>~/.config/ppsspp/PSP</code> | — |
 | <img src="../../assets/icons/rpcs3.png" width="28" alt=""> | **RPCS3** | <code>~/.local/share/emu-center/apps/rpcs3/</code><br><small><code>rpcs3.AppImage</code></small> | <code>~/.config/rpcs3</code> | — | <code>~/.config/rpcs3/dev_flash</code><br><small>Install the firmware from the RPCS3 menu with your own PUP file.</small> |
@@ -142,7 +142,7 @@ In Gaming Center, open the application page: each folder has a button that opens
 | <img src="../../assets/icons/flatseal.png" width="28" alt=""> | **Flatseal** | Flatpak<br><small><code>com.github.tchx84.Flatseal</code></small> | — | — | — |
 | <img src="../../assets/icons/ludusavi.png" width="28" alt=""> | **Ludusavi** | <code>~/.local/share/emu-center/apps/ludusavi/</code><br><small><code>ludusavi</code></small><br><small>Archive</small> | <code>~/.config/ludusavi</code> | — | — |
 | <img src="../../assets/icons/modloader64.png" width="28" alt=""> | **ModLoader64** | Flatpak<br><small><code>com.hylianmodding.modloader64</code></small> | <code>~/.var/app/com.hylianmodding.modloader64</code> | — | — |
-|  | **OpenROM** | <code>~/.local/share/emu-center/apps/openrom/</code><br><small><code>OpenROM.AppImage</code></small> | — | — | — |
+| <img src="../../assets/icons/openrom.png" width="28" alt=""> | **OpenROM** | <code>~/.local/share/emu-center/apps/openrom/</code><br><small><code>OpenROM.AppImage</code></small> | — | — | — |
 | <img src="../../assets/icons/protontricks.png" width="28" alt=""> | **Protontricks** | Flatpak<br><small><code>com.github.Matoking.protontricks</code></small> | — | — | — |
 | <img src="../../assets/icons/romsieve.png" width="28" alt=""> | **RomSieve** | <code>~/.local/share/emu-center/apps/romsieve/</code><br><small><code>RomSieve</code></small><br><small>Archive</small> | — | — | — |
 | <img src="../../assets/icons/skyscraper.png" width="28" alt=""> | **Skyscraper** | <code>~/.local/share/emu-center/apps/skyscraper/</code><br><small><code>Skyscraper.AppImage</code></small> | <code>~/.skyscraper</code> | — | — |
@@ -158,7 +158,10 @@ In Gaming Center, open the application page: each folder has a button that opens
 | <img src="../../assets/icons/discord.png" width="28" alt=""> | **Discord** | Flatpak<br><small><code>com.discordapp.Discord</code></small> | <code>~/.var/app/com.discordapp.Discord</code> | — | — |
 | <img src="../../assets/icons/epic-games.png" width="28" alt=""> | **Epic Games Store** | Flatpak<br><small><code>com.epicgames.EpicGamesLauncher</code></small> | <code>~/.var/app/com.epicgames.EpicGamesLauncher</code> | — | — |
 | <img src="../../assets/icons/fightcade.png" width="28" alt=""> | **Fightcade** | Flatpak<br><small><code>com.fightcade.Fightcade</code></small> | <code>~/.var/app/com.fightcade.Fightcade</code> | — | — |
-| <img src="../../assets/icons/goverlay.png" width="28" alt=""> | **Goverlay** | Flatpak<br><small><code>io.github.benjamimgois.goverlay</code></small> | <code>~/.var/app/io.github.benjamimgois.goverlay</code> | — | — |
+| <img src="../../assets/icons/goverlay.png" width="28" alt=""> | **Goverlay** | <code>~/.local/share/emu-center/apps/goverlay/</code><br><small><code>Goverlay.AppImage</code></small> | <code>~/.config/goverlay</code> | <code>~/.config/MangoHud</code> | — |
+| <img src="../../assets/icons/goverlay-nightly.png" width="28" alt=""> | **Goverlay (nightly)** | <code>~/.local/share/emu-center/apps/goverlay-nightly/</code><br><small><code>Goverlay-Nightly.AppImage</code></small> | <code>~/.config/goverlay</code> | <code>~/.config/MangoHud</code> | — |
+| <img src="../../assets/icons/goverlay-nightly-rpm.png" width="28" alt=""> | **Goverlay (nightly, RPM)** | <code>~/.local/share/emu-center/apps/goverlay-nightly-rpm/</code> | <code>~/.config/goverlay</code> | <code>~/.config/MangoHud</code> | — |
+| <img src="../../assets/icons/goverlay-rpm.png" width="28" alt=""> | **Goverlay (RPM)** | <code>~/.local/share/emu-center/apps/goverlay-rpm/</code> | <code>~/.config/goverlay</code> | <code>~/.config/MangoHud</code> | — |
 | <img src="../../assets/icons/heroic.png" width="28" alt=""> | **Heroic** | <code>~/.local/share/emu-center/apps/heroic/</code><br><small><code>Heroic.AppImage</code></small> | <code>~/.config/heroic</code> | — | — |
 | <img src="../../assets/icons/itch.png" width="28" alt=""> | **itch** | Flatpak<br><small><code>io.itch.itch</code></small> | <code>~/.var/app/io.itch.itch</code> | — | — |
 | <img src="../../assets/icons/lutris.png" width="28" alt=""> | **Lutris** | <code>~/.local/share/emu-center/apps/lutris/</code><br><small><code>Lutris.AppImage</code></small> | <code>~/.config/lutris</code> | — | — |
@@ -198,8 +201,8 @@ For these applications no folder is registered: the "Open folder" button does no
 - <img src="../../assets/icons/gearsystem.png" width="28" alt=""> **Gearsystem**
 - <img src="../../assets/icons/nsw-home.png" width="28" alt=""> **NSW-Home**
 - <img src="../../assets/icons/openemux.png" width="28" alt=""> **OpenEmuX**
--  **OpenROM**
--  **pcsx2x6**
+- <img src="../../assets/icons/openrom.png" width="28" alt=""> **OpenROM**
+- <img src="../../assets/icons/pcsx2x6.png" width="28" alt=""> **pcsx2x6**
 - <img src="../../assets/icons/protontricks.png" width="28" alt=""> **Protontricks**
 - <img src="../../assets/icons/quiver.png" width="28" alt=""> **Quiver Launcher**
 - <img src="../../assets/icons/recomplauncher.png" width="28" alt=""> **RecompLauncher**

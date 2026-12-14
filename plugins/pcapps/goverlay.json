@@ -9,7 +9,7 @@
   "category": "pcapp",
   "systems": [],
   "homepage": "https://github.com/benjamimgois/goverlay",
-  "repo": null,
+  "repo": "benjamimgois/goverlay",
   "license": "GPL-3.0",
   "icon": null,
   "mirror": true,
@@ -19,12 +19,12 @@
     "version": null
   },
   "release": {
-    "asset_pattern": null,
+    "asset_pattern": "^goverlay-[0-9][0-9.]*(-[0-9]+)?-x86_64\\.AppImage$",
     "include_prerelease": false
   },
   "install": {
-    "mode": "flatpak",
-    "binary_name": null,
+    "mode": "appimage",
+    "binary_name": "Goverlay.AppImage",
     "desktop_entry": true,
     "desktop_categories": "Utility;",
     "launch_args": [],
@@ -35,8 +35,8 @@
     "command": null
   },
   "dirs": {
-    "config": "~/.var/app/io.github.benjamimgois.goverlay",
-    "data": null,
+    "config": "~/.config/goverlay",
+    "data": "~/.config/MangoHud",
     "bios": null
   },
   "bios": null,
@@ -51,5 +51,17 @@
       "x86_64"
     ]
   },
-  "plugin_version": "d55c9aa67578"
+  "links": [
+    {
+      "label": "Releases GitHub (latest)",
+      "label_en": "GitHub releases (latest)",
+      "url": "https://github.com/benjamimgois/goverlay/releases"
+    },
+    {
+      "label": "Build nightly",
+      "label_en": "Nightly build",
+      "url": "https://github.com/benjamimgois/goverlay/releases/tag/nightly"
+    }
+  ],
+  "plugin_version": "8ad88765c026"
 }
