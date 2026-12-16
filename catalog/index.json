@@ -1,28 +1,28 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T00:01:02Z",
+  "generated_at": "2026-12-16T15:04:57Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
-      "version": "build-33afa21ffc9df88724b54fe610661dff569353ef-2026-12-10",
+      "version": "build-5a56107830e2331ec1907661adea9be0ec016ac5-2026-12-16",
       "naming": 2,
-      "tag": "build-33afa21ffc9df88724b54fe610661dff569353ef",
-      "published_at": "2026-12-10T13:14:06Z",
-      "notes_url": "https://github.com/RPCS3/rpcs3-binaries-linux/releases/tag/build-33afa21ffc9df88724b54fe610661dff569353ef",
+      "tag": "build-5a56107830e2331ec1907661adea9be0ec016ac5",
+      "published_at": "2026-12-16T06:50:31Z",
+      "notes_url": "https://github.com/RPCS3/rpcs3-binaries-linux/releases/tag/build-5a56107830e2331ec1907661adea9be0ec016ac5",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "rpcs3-v0.0.44-20769-33afa21f_linux64.AppImage",
-          "mirror_file": "rpcs3-v0.0.44-20769-33afa21f_linux64.AppImage",
-          "size": 83977297,
-          "sha256": "cc909abb22212567910f169816b6cfbeee79f8c902da32ee04239f58af80e352",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/rpcs3-v0.0.44-20769-33afa21f_linux64.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/rpcs3-v0.0.44-20769-33afa21f_linux64.AppImage",
-          "upstream_url": "https://github.com/RPCS3/rpcs3-binaries-linux/releases/download/build-33afa21ffc9df88724b54fe610661dff569353ef/rpcs3-v0.0.44-20769-33afa21f_linux64.AppImage",
-          "mirrored_at": "2026-12-10T18:35:06Z",
+          "file": "rpcs3-v0.0.44-20772-5a561078_linux64.AppImage",
+          "mirror_file": "rpcs3-v0.0.44-20772-5a561078_linux64.AppImage",
+          "size": 84011117,
+          "sha256": "ac9b944fb2a3ee8100410792a3331752a4d046d5bae6979061e08dac0895c615",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/rpcs3-v0.0.44-20772-5a561078_linux64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/rpcs3-v0.0.44-20772-5a561078_linux64.AppImage",
+          "upstream_url": "https://github.com/RPCS3/rpcs3-binaries-linux/releases/download/build-5a56107830e2331ec1907661adea9be0ec016ac5/rpcs3-v0.0.44-20772-5a561078_linux64.AppImage",
+          "mirrored_at": "2026-12-16T15:02:23Z",
           "mirror_ok": true
         }
       ]
@@ -220,10 +220,10 @@
       ]
     },
     "vita3k": {
-      "version": "continuous-2026-12-15",
+      "version": "continuous-2026-12-16",
       "naming": 2,
       "tag": "continuous",
-      "published_at": "2026-12-15T14:52:11Z",
+      "published_at": "2026-12-16T11:39:23Z",
       "notes_url": "https://github.com/Vita3K/Vita3K/releases/tag/continuous",
       "mirror_tag": "latest",
       "backup_tag": "backup",
@@ -233,12 +233,12 @@
           "platform": "linux-x86_64",
           "file": "Vita3K-x86_64.AppImage",
           "mirror_file": "Vita3K-x86_64.AppImage",
-          "size": 91059934,
-          "sha256": "e899ed3b83bf3ef7537c38e6f1ff248d7a6998f0de2a78d30c35c8d583b4df7e",
+          "size": 91064445,
+          "sha256": "bb54c917b9db4663c498c532c9be130eaffce9d320a665085c7012f860518402",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Vita3K-x86_64.AppImage",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Vita3K-x86_64.AppImage",
           "upstream_url": "https://github.com/Vita3K/Vita3K/releases/download/continuous/Vita3K-x86_64.AppImage",
-          "mirrored_at": "2026-12-16T00:00:18Z",
+          "mirrored_at": "2026-12-16T15:02:47Z",
           "mirror_ok": true
         }
       ]
@@ -364,25 +364,25 @@
       ]
     },
     "eden-nightly": {
-      "version": "v1797065992.e6bedeeef9-2026-12-12",
+      "version": "v1797395179.3726c5790d-2026-12-16",
       "naming": 2,
-      "tag": "v1797065992.e6bedeeef9",
-      "published_at": "2026-12-12T11:07:25+01:00",
-      "notes_url": "https://git.eden-emu.dev/eden-ci/nightly/releases/tag/v1797065992.e6bedeeef9",
+      "tag": "v1797395179.3726c5790d",
+      "published_at": "2026-12-16T07:13:39+01:00",
+      "notes_url": "https://git.eden-emu.dev/eden-ci/nightly/releases/tag/v1797395179.3726c5790d",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "Eden-Linux-e6bedeeef9-amd64-clang-pgo.AppImage",
-          "mirror_file": "Eden-Linux-e6bedeeef9-amd64-clang-pgo.AppImage",
-          "size": 68337119,
-          "sha256": "0a2dbfd56edb97da1101e14efcc6e641ffc494ea5fc2b8fd15d4fb4b524397fa",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Eden-Linux-e6bedeeef9-amd64-clang-pgo.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Eden-Linux-e6bedeeef9-amd64-clang-pgo.AppImage",
-          "upstream_url": "https://nightly.eden-emu.dev/v1797065992.e6bedeeef9/Eden-Linux-e6bedeeef9-amd64-clang-pgo.AppImage",
-          "mirrored_at": "2026-12-12T19:15:58Z",
+          "file": "Eden-Linux-3726c5790d-amd64-clang-pgo.AppImage",
+          "mirror_file": "Eden-Linux-3726c5790d-amd64-clang-pgo.AppImage",
+          "size": 68120547,
+          "sha256": "a2d726665a637e2362162a498215750a1d3896b8e4079d82ef318e20f2623e15",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Eden-Linux-3726c5790d-amd64-clang-pgo.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Eden-Linux-3726c5790d-amd64-clang-pgo.AppImage",
+          "upstream_url": "https://nightly.eden-emu.dev/v1797395179.3726c5790d/Eden-Linux-3726c5790d-amd64-clang-pgo.AppImage",
+          "mirrored_at": "2026-12-16T15:02:59Z",
           "mirror_ok": true
         }
       ]
@@ -532,9 +532,9 @@
       ]
     },
     "retroarch": {
-      "version": "nightly-2026-12-15",
+      "version": "nightly-2026-12-16",
       "naming": 2,
-      "tag": "nightly-2026-12-15",
+      "tag": "nightly-2026-12-16",
       "published_at": null,
       "notes_url": "https://www.retroarch.com/",
       "mirror_tag": "latest",
@@ -545,12 +545,12 @@
           "platform": "linux-x86_64",
           "file": "RetroArch.7z",
           "mirror_file": "RetroArch.7z",
-          "size": 195187023,
-          "sha256": "9c75e2eddeb18d52278cae60624127570687353d52e796d11f7f3534c3f7e34e",
+          "size": 195234908,
+          "sha256": "87a304e7a450b971f00725291e9dbe322883e0fc9e6f3420d9bb8f7a319acb04",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RetroArch.7z",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/RetroArch.7z",
           "upstream_url": "https://buildbot.libretro.com/nightly/linux/x86_64/RetroArch.7z",
-          "mirrored_at": "2026-12-16T00:00:57Z",
+          "mirrored_at": "2026-12-16T15:04:04Z",
           "mirror_ok": true
         }
       ]
@@ -676,25 +676,25 @@
       ]
     },
     "xbased": {
-      "version": "v1.3.7",
+      "version": "v1.3.8",
       "naming": 2,
-      "tag": "v1.3.7",
-      "published_at": "2026-12-15T05:19:02Z",
-      "notes_url": "https://github.com/crazyriddler/xbased/releases/tag/v1.3.7",
+      "tag": "v1.3.8",
+      "published_at": "2026-12-16T06:27:59Z",
+      "notes_url": "https://github.com/crazyriddler/xbased/releases/tag/v1.3.8",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "xbased-1.3.7-x86_64.AppImage",
-          "mirror_file": "xbased-1.3.7-x86_64.AppImage",
-          "size": 10975736,
-          "sha256": "6d8ab942b5c3f90365c6ddad97b53bdcff5f16f73b51d1b22bcb44d1c30b754a",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xbased-1.3.7-x86_64.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xbased-1.3.7-x86_64.AppImage",
-          "upstream_url": "https://github.com/crazyriddler/xbased/releases/download/v1.3.7/xbased-1.3.7-x86_64.AppImage",
-          "mirrored_at": "2026-12-16T00:00:28Z",
+          "file": "xbased-1.3.8-x86_64.AppImage",
+          "mirror_file": "xbased-1.3.8-x86_64.AppImage",
+          "size": 10996216,
+          "sha256": "d0123a1db1f601b47c768809052bb74dcc0192c7d677ca95f4ee80f1767bf4de",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xbased-1.3.8-x86_64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xbased-1.3.8-x86_64.AppImage",
+          "upstream_url": "https://github.com/crazyriddler/xbased/releases/download/v1.3.8/xbased-1.3.8-x86_64.AppImage",
+          "mirrored_at": "2026-12-16T15:03:18Z",
           "mirror_ok": true
         }
       ]
@@ -724,25 +724,25 @@
       ]
     },
     "xenia-edge": {
-      "version": "20261215.7-2026-12-15",
+      "version": "20261216.4-2026-12-16",
       "naming": 2,
-      "tag": "20261215.7",
-      "published_at": "2026-12-15T23:29:37Z",
-      "notes_url": "https://github.com/has207/xenia-edge/releases/tag/20261215.7",
+      "tag": "20261216.4",
+      "published_at": "2026-12-16T13:34:10Z",
+      "notes_url": "https://github.com/has207/xenia-edge/releases/tag/20261216.4",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "xenia_edge_20261215.7_linux.AppImage",
-          "mirror_file": "xenia_edge_20261215.7_linux.AppImage",
-          "size": 32696824,
-          "sha256": "04bbb0fdd3eebcc87faf384824b8f7a8df130fbc1a63761d83829da5505e4cd1",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_edge_20261215.7_linux.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia_edge_20261215.7_linux.AppImage",
-          "upstream_url": "https://github.com/has207/xenia-edge/releases/download/20261215.7/xenia_edge_20261215.7_linux.AppImage",
-          "mirrored_at": "2026-12-16T00:00:36Z",
+          "file": "xenia_edge_20261216.4_linux.AppImage",
+          "mirror_file": "xenia_edge_20261216.4_linux.AppImage",
+          "size": 32655864,
+          "sha256": "881d3d9b6ff6f2cdc2706e045cba13d2a3d6804e4943e8eec67ce8008b4c29fa",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_edge_20261216.4_linux.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia_edge_20261216.4_linux.AppImage",
+          "upstream_url": "https://github.com/has207/xenia-edge/releases/download/20261216.4/xenia_edge_20261216.4_linux.AppImage",
+          "mirrored_at": "2026-12-16T15:03:31Z",
           "mirror_ok": true
         }
       ]
@@ -1324,97 +1324,97 @@
       ]
     },
     "goverlay": {
-      "version": "2.0",
+      "version": "2.1",
       "naming": 2,
-      "tag": "2.0",
-      "published_at": "2026-11-24T03:32:42Z",
-      "notes_url": "https://github.com/benjamimgois/goverlay/releases/tag/2.0",
+      "tag": "2.1",
+      "published_at": "2026-12-16T01:05:45Z",
+      "notes_url": "https://github.com/benjamimgois/goverlay/releases/tag/2.1",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "goverlay-2.0-x86_64.AppImage",
-          "mirror_file": "goverlay-2.0-x86_64.AppImage",
-          "size": 69548463,
-          "sha256": "3d4f57be0a28f07a71a4117ba80c83c51d5bccc48bdda42d1e80c48cc62e19d6",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/goverlay-2.0-x86_64.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/goverlay-2.0-x86_64.AppImage",
-          "upstream_url": "https://github.com/benjamimgois/goverlay/releases/download/2.0/goverlay-2.0-x86_64.AppImage",
-          "mirrored_at": "2026-12-14T02:46:11Z",
+          "file": "goverlay-2.1-x86_64.AppImage",
+          "mirror_file": "goverlay-2.1-x86_64.AppImage",
+          "size": 65126142,
+          "sha256": "9d99eca40e5320c7fba3b3bade2bae03e9b73cb44b20f561ed9f26195c52460f",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/goverlay-2.1-x86_64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/goverlay-2.1-x86_64.AppImage",
+          "upstream_url": "https://github.com/benjamimgois/goverlay/releases/download/2.1/goverlay-2.1-x86_64.AppImage",
+          "mirrored_at": "2026-12-16T15:04:24Z",
           "mirror_ok": true
         }
       ]
     },
     "goverlay-rpm": {
-      "version": "2.0",
+      "version": "2.1",
       "naming": 2,
-      "tag": "2.0",
-      "published_at": "2026-11-24T03:32:42Z",
-      "notes_url": "https://github.com/benjamimgois/goverlay/releases/tag/2.0",
+      "tag": "2.1",
+      "published_at": "2026-12-16T01:05:45Z",
+      "notes_url": "https://github.com/benjamimgois/goverlay/releases/tag/2.1",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "goverlay-2.0-x86_64.rpm",
-          "mirror_file": "goverlay-2.0-x86_64.rpm",
-          "size": 13673127,
-          "sha256": "ac77408648a3a4feb3d8e1c4104dffd9c1dbb1d98fb9b7e4c7d4d02c1f46f84e",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/goverlay-2.0-x86_64.rpm",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/goverlay-2.0-x86_64.rpm",
-          "upstream_url": "https://github.com/benjamimgois/goverlay/releases/download/2.0/goverlay-2.0-x86_64.rpm",
-          "mirrored_at": "2026-12-14T02:46:15Z",
+          "file": "goverlay-2.1-x86_64.rpm",
+          "mirror_file": "goverlay-2.1-x86_64.rpm",
+          "size": 13885898,
+          "sha256": "602be39a84a45234125130b6b6107fb8a1af73000976a277614d444cb6fa713b",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/goverlay-2.1-x86_64.rpm",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/goverlay-2.1-x86_64.rpm",
+          "upstream_url": "https://github.com/benjamimgois/goverlay/releases/download/2.1/goverlay-2.1-x86_64.rpm",
+          "mirrored_at": "2026-12-16T15:04:38Z",
           "mirror_ok": true
         }
       ]
     },
     "goverlay-nightly": {
-      "version": "nightly-2026-12-11",
+      "version": "2.1",
       "naming": 2,
-      "tag": "nightly",
-      "published_at": "2026-12-11T15:21:49Z",
-      "notes_url": "https://github.com/benjamimgois/goverlay/releases/tag/nightly",
+      "tag": "2.1",
+      "published_at": "2026-12-16T01:05:45Z",
+      "notes_url": "https://github.com/benjamimgois/goverlay/releases/tag/2.1",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "goverlay-975824442-x86_64.AppImage",
-          "mirror_file": "goverlay-975824442-x86_64.AppImage",
-          "size": 65099599,
-          "sha256": "6576eb2841693783059caaed90101896d0ee5abba7bfc67502d26d829e52bb0e",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/goverlay-975824442-x86_64.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/goverlay-975824442-x86_64.AppImage",
-          "upstream_url": "https://github.com/benjamimgois/goverlay/releases/download/nightly/goverlay-975824442-x86_64.AppImage",
-          "mirrored_at": "2026-12-14T02:46:24Z",
+          "file": "goverlay-2.1-x86_64.AppImage",
+          "mirror_file": "goverlay-nightly-goverlay-2.1-x86_64.AppImage",
+          "size": 65126142,
+          "sha256": "9d99eca40e5320c7fba3b3bade2bae03e9b73cb44b20f561ed9f26195c52460f",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/goverlay-nightly-goverlay-2.1-x86_64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/goverlay-nightly-goverlay-2.1-x86_64.AppImage",
+          "upstream_url": "https://github.com/benjamimgois/goverlay/releases/download/2.1/goverlay-2.1-x86_64.AppImage",
+          "mirrored_at": "2026-12-16T15:04:46Z",
           "mirror_ok": true
         }
       ]
     },
     "goverlay-nightly-rpm": {
-      "version": "nightly-2026-12-11",
+      "version": "2.1",
       "naming": 2,
-      "tag": "nightly",
-      "published_at": "2026-12-11T15:21:49Z",
-      "notes_url": "https://github.com/benjamimgois/goverlay/releases/tag/nightly",
+      "tag": "2.1",
+      "published_at": "2026-12-16T01:05:45Z",
+      "notes_url": "https://github.com/benjamimgois/goverlay/releases/tag/2.1",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "goverlay-975824442-1.x86_64.rpm",
-          "mirror_file": "goverlay-975824442-1.x86_64.rpm",
-          "size": 13856395,
-          "sha256": "ee6fa216d65070e516e92d2e00ee71c7f22fcd30486415c0acd1705003da385c",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/goverlay-975824442-1.x86_64.rpm",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/goverlay-975824442-1.x86_64.rpm",
-          "upstream_url": "https://github.com/benjamimgois/goverlay/releases/download/nightly/goverlay-975824442-1.x86_64.rpm",
-          "mirrored_at": "2026-12-14T02:46:29Z",
+          "file": "goverlay-2.1-x86_64.rpm",
+          "mirror_file": "goverlay-nightly-rpm-goverlay-2.1-x86_64.rpm",
+          "size": 13885898,
+          "sha256": "602be39a84a45234125130b6b6107fb8a1af73000976a277614d444cb6fa713b",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/goverlay-nightly-rpm-goverlay-2.1-x86_64.rpm",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/goverlay-nightly-rpm-goverlay-2.1-x86_64.rpm",
+          "upstream_url": "https://github.com/benjamimgois/goverlay/releases/download/2.1/goverlay-2.1-x86_64.rpm",
+          "mirrored_at": "2026-12-16T15:04:57Z",
           "mirror_ok": true
         }
       ]
