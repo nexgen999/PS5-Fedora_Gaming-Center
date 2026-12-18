@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "id": "hollycast",
+  "kind": "emulator",
+  "name": "Hollycast",
+  "publisher": "The Hollycast Authors",
+  "description": "Émulateur Sega Dreamcast, NAOMI et Atomiswave (dérivé de Flycast), avec bibliothèque de jeux et jaquettes.",
+  "description_en": "Sega Dreamcast, NAOMI and Atomiswave emulator (Flycast derivative), with a game library and cover art.",
+  "category": "sega",
+  "systems": [
+    "Dreamcast",
+    "NAOMI",
+    "Atomiswave"
+  ],
+  "homepage": "https://hollycast.org/",
+  "repo": "nexus382/Hollycast",
+  "license": "GPL-2.0",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": "https://github.com/nexus382/Hollycast/releases/download/latest-dev/Hollycast-linux-x64.zip",
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "Hollycast-linux-x64\\.zip$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "archive",
+    "binary_name": "Hollycast-x86_64.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;Emulator;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": null,
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "links": [
+    {
+      "label": "Site officiel",
+      "label_en": "Official site",
+      "url": "https://hollycast.org/"
+    },
+    {
+      "label": "Releases GitHub",
+      "label_en": "GitHub releases",
+      "url": "https://github.com/nexus382/Hollycast/releases"
+    },
+    {
+      "label": "Build de développement",
+      "label_en": "Development build",
+      "url": "https://github.com/nexus382/Hollycast/releases/tag/latest-dev"
+    }
+  ],
+  "plugin_version": "ed535c1f803b"
+}

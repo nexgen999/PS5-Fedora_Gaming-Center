@@ -76,6 +76,7 @@ In Gaming Center, open the application page: each folder has a button that opens
 | <img src="../../assets/icons/erings.png" width="28" alt=""> | **erings** | <code>~/.local/share/emu-center/apps/erings/</code><br><small><code>erings.AppImage</code></small> | — | <code>~/.local/share/erings</code> | <code>~/.local/share/erings</code><br><small>Drop the BIOS here, then pick it in erings settings.</small> |
 | <img src="../../assets/icons/flycast.png" width="28" alt=""> | **Flycast** | <code>~/.local/share/emu-center/apps/flycast/</code><br><small><code>flycast.AppImage</code></small> | <code>~/.config/flycast</code> | — | <code>~/.local/share/flycast</code> |
 | <img src="../../assets/icons/gearsystem.png" width="28" alt=""> | **Gearsystem** | <code>~/.local/share/emu-center/apps/gearsystem/</code><br><small><code>gearsystem</code></small><br><small>Archive</small> | — | — | — |
+| <img src="../../assets/icons/hollycast.png" width="28" alt=""> | **Hollycast** | <code>~/.local/share/emu-center/apps/hollycast/</code><br><small><code>Hollycast-x86_64.AppImage</code></small><br><small>Archive</small> | — | — | — |
 | <img src="../../assets/icons/kega-fusion.png" width="28" alt=""> | **Kega Fusion** | Flatpak<br><small><code>com.carpeludum.KegaFusion</code></small> | <code>~/.var/app/com.carpeludum.KegaFusion</code> | — | — |
 | <img src="../../assets/icons/ymir.png" width="28" alt=""> | **Ymir** | <code>~/.local/share/emu-center/apps/ymir/</code><br><small><code>ymir-sdl3</code></small><br><small>Archive</small> | <code>~/.local/share/Ymir</code> | <code>~/.local/share/Ymir</code> | <code>~/.local/share/Ymir/roms/ipl</code> |
 
@@ -132,6 +133,7 @@ In Gaming Center, open the application page: each folder has a button that opens
 | <img src="../../assets/icons/pegasus.png" width="28" alt=""> | **Pegasus** | <code>~/.local/share/emu-center/apps/pegasus/</code><br><small><code>pegasus-fe.AppImage</code></small> | <code>~/.config/pegasus-frontend</code> | — | — |
 | <img src="../../assets/icons/reemu.png" width="28" alt=""> | **ReEmu** | <code>~/.local/share/emu-center/apps/reemu/</code><br><small><code>ReEmu.AppImage</code></small> | <code>~/.local/share/com.reemu.desktop</code> | — | — |
 | <img src="../../assets/icons/retrodeck.png" width="28" alt=""> | **RetroDECK** | Flatpak<br><small><code>net.retrodeck.retrodeck</code></small> | <code>~/.var/app/net.retrodeck.retrodeck</code> | — | — |
+| <img src="../../assets/icons/retromul.png" width="28" alt=""> | **RetroMul** | <code>~/.local/share/emu-center/apps/retromul/</code><br><small><code>RetroMul</code></small><br><small>Archive</small> | — | — | — |
 | <img src="../../assets/icons/xenia360.png" width="28" alt=""> | **Xenia360** | <code>~/.local/share/emu-center/apps/xenia360/</code><br><small><code>xenia360</code></small><br><small>Archive</small> | — | <code>~/.local/share/xenia360</code> | — |
 
 ## Utilities
@@ -141,6 +143,7 @@ In Gaming Center, open the application page: each folder has a button that opens
 | <img src="../../assets/icons/boxbuddy.png" width="28" alt=""> | **BoxBuddy** | Flatpak<br><small><code>io.github.dvlv.boxbuddyrs</code></small> | — | — | — |
 | <img src="../../assets/icons/dsmaster.png" width="28" alt=""> | **DSMaster** | <code>~/.local/share/emu-center/apps/dsmaster/</code><br><small><code>dsmaster</code></small><br><small>Archive</small> | <code>~/.config/DSMaster</code> | — | — |
 | <img src="../../assets/icons/flatseal.png" width="28" alt=""> | **Flatseal** | Flatpak<br><small><code>com.github.tchx84.Flatseal</code></small> | — | — | — |
+| <img src="../../assets/icons/game-format-converter.png" width="28" alt=""> | **Game Format Converter** | <code>~/.local/share/emu-center/apps/game-format-converter/</code><br><small><code>chd-manager.sh</code></small><br><small>Archive</small> | — | — | — |
 | <img src="../../assets/icons/ludusavi.png" width="28" alt=""> | **Ludusavi** | <code>~/.local/share/emu-center/apps/ludusavi/</code><br><small><code>ludusavi</code></small><br><small>Archive</small> | <code>~/.config/ludusavi</code> | — | — |
 | <img src="../../assets/icons/modloader64.png" width="28" alt=""> | **ModLoader64** | Flatpak<br><small><code>com.hylianmodding.modloader64</code></small> | <code>~/.var/app/com.hylianmodding.modloader64</code> | — | — |
 | <img src="../../assets/icons/openrom.png" width="28" alt=""> | **OpenROM** | <code>~/.local/share/emu-center/apps/openrom/</code><br><small><code>OpenROM.AppImage</code></small> | — | — | — |
@@ -200,7 +203,9 @@ For these applications no folder is registered: the "Open folder" button does no
 - <img src="../../assets/icons/boxshelf.png" width="28" alt=""> **Boxshelf**
 - <img src="../../assets/icons/cosmou.png" width="28" alt=""> **CosmoU**
 - <img src="../../assets/icons/flatseal.png" width="28" alt=""> **Flatseal**
+- <img src="../../assets/icons/game-format-converter.png" width="28" alt=""> **Game Format Converter**
 - <img src="../../assets/icons/gearsystem.png" width="28" alt=""> **Gearsystem**
+- <img src="../../assets/icons/hollycast.png" width="28" alt=""> **Hollycast**
 - <img src="../../assets/icons/mango.png" width="28" alt=""> **Mango**
 - <img src="../../assets/icons/nsw-home.png" width="28" alt=""> **NSW-Home**
 - <img src="../../assets/icons/openemux.png" width="28" alt=""> **OpenEmuX**
@@ -209,6 +214,7 @@ For these applications no folder is registered: the "Open folder" button does no
 - <img src="../../assets/icons/protontricks.png" width="28" alt=""> **Protontricks**
 - <img src="../../assets/icons/quiver.png" width="28" alt=""> **Quiver Launcher**
 - <img src="../../assets/icons/recomplauncher.png" width="28" alt=""> **RecompLauncher**
+- <img src="../../assets/icons/retromul.png" width="28" alt=""> **RetroMul**
 - <img src="../../assets/icons/romsieve.png" width="28" alt=""> **RomSieve**
 - <img src="../../assets/icons/skyemu.png" width="28" alt=""> **SkyEmu**
 - <img src="../../assets/icons/warehouse.png" width="28" alt=""> **Warehouse**

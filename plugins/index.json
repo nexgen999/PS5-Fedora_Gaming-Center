@@ -261,6 +261,13 @@
       "sha256": "8cdcd9693c782fd01580e786441d461b210764ff34b93db65ada76b7967afab1"
     },
     {
+      "id": "game-format-converter",
+      "kind": "tool",
+      "path": "plugins/tools/game-format-converter.json",
+      "plugin_version": "d5024514bb48",
+      "sha256": "4eff682261e1d75cd4d7d126f1a407fc5e7cd8c2fa27132c0622f87e9840d54b"
+    },
+    {
       "id": "gbe-plus",
       "kind": "emulator",
       "path": "plugins/emulators/gbe-plus.json",
@@ -322,6 +329,13 @@
       "path": "plugins/pcapps/heroic.json",
       "plugin_version": "a58bf2b26025",
       "sha256": "5811658d5b624cca7b6a6538c74fc9d56606cfd3c52cc523a590eb9050ac2c68"
+    },
+    {
+      "id": "hollycast",
+      "kind": "emulator",
+      "path": "plugins/emulators/hollycast.json",
+      "plugin_version": "ed535c1f803b",
+      "sha256": "013362c2c17fbd54601351db9727e5311610eb17164146dc6f6c37f9db9b50bb"
     },
     {
       "id": "itch",
@@ -595,6 +609,13 @@
       "path": "plugins/frontends/retrodeck.json",
       "plugin_version": "af1f636e2e7d",
       "sha256": "98b02c7c0028cafde72b00feab572ddb1005fbe378d3ea405a715c8b89458808"
+    },
+    {
+      "id": "retromul",
+      "kind": "frontend",
+      "path": "plugins/frontends/retromul.json",
+      "plugin_version": "153a8d131d7d",
+      "sha256": "08865f8b2b3597440d7caadfaa76e09d1f5d4736c28d2d5328422980f711d1e8"
     },
     {
       "id": "romsieve",

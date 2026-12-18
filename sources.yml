@@ -1198,6 +1198,45 @@ apps:
       notes_en: "Dump the BIOS from your Dreamcast. No BIOS is distributed."
     hooks: {post_install: null, pre_uninstall: null}
 
+  - id: hollycast
+    name: Hollycast
+    kind: emulator
+    category: sega
+    systems: [Dreamcast, NAOMI, Atomiswave]
+    description: "Émulateur Sega Dreamcast, NAOMI et Atomiswave (dérivé de Flycast), avec bibliothèque de jeux et jaquettes."
+    description_en: "Sega Dreamcast, NAOMI and Atomiswave emulator (Flycast derivative), with a game library and cover art."
+    publisher: The Hollycast Authors
+    homepage: https://hollycast.org/
+    repo: nexus382/Hollycast
+    license: GPL-2.0
+    # Build de développement : release roulante `latest-dev`. Le zip contient
+    # bin/Hollycast-x86_64.AppImage. Téléchargement direct de cet asset (pas de
+    # release stable qui le publie) ; la version est datée par la date de
+    # modification du fichier, donc un nouveau build = une nouvelle version.
+    url: https://github.com/nexus382/Hollycast/releases/download/latest-dev/Hollycast-linux-x64.zip
+    rolling: true
+    asset_pattern: 'Hollycast-linux-x64\.zip$'
+    mode: archive
+    binary_name: Hollycast-x86_64.AppImage
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    links:
+      - label: "Site officiel"
+        label_en: "Official site"
+        url: https://hollycast.org/
+      - label: "Releases GitHub"
+        label_en: "GitHub releases"
+        url: https://github.com/nexus382/Hollycast/releases
+      - label: "Build de développement"
+        label_en: "Development build"
+        url: https://github.com/nexus382/Hollycast/releases/tag/latest-dev
+    dirs:
+      config: null
+      data: null
+      bios: null
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
+
   - id: xbased
     name: xbased
     kind: emulator
@@ -1551,6 +1590,37 @@ apps:
     bios: null
     hooks: {post_install: null, pre_uninstall: null}
 
+  - id: retromul
+    name: RetroMul
+    kind: frontend
+    category: frontend
+    systems: [Multi-systèmes]
+    description: "Émulateur multi-systèmes et front-end rétro : NES, Game Boy, Mega Drive, SNES, Neo Geo, PlayStation, Dreamcast et plus."
+    description_en: "Multi-system retro emulator and front-end: NES, Game Boy, Mega Drive, SNES, Neo Geo, PlayStation, Dreamcast and more."
+    publisher: HemulGM
+    homepage: https://retromul.retroscraper.pro
+    repo: HemulGM/RetroMul
+    license: MIT
+    # Archive zip : binaire RetroMul, LICENSE et README.md à la racine.
+    asset_pattern: 'RetroMul-linux64\.zip$'
+    mode: archive
+    binary_name: RetroMul
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    links:
+      - label: "Site officiel"
+        label_en: "Official site"
+        url: https://retromul.retroscraper.pro
+      - label: "Releases GitHub"
+        label_en: "GitHub releases"
+        url: https://github.com/HemulGM/RetroMul/releases
+    dirs:
+      config: null
+      data: null
+      bios: null
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
+
   - id: retroarch
     name: RetroArch
     kind: emulator
@@ -1601,6 +1671,36 @@ apps:
   # ---------------------------------------------------------------------------
   # UTILITAIRES
   # ---------------------------------------------------------------------------
+  - id: game-format-converter
+    name: Game Format Converter
+    kind: tool
+    category: outil
+    systems: []
+    description: "Convertir les images de jeux entre formats : CHD, PBP, CSO/ZSO, RVZ, WIA, ISO, ZAR (Xbox 360), NSP/XCI (Switch), 3DS, N64, SNES…"
+    description_en: "Convert game images between formats: CHD, PBP, CSO/ZSO, RVZ, WIA, ISO, ZAR (Xbox 360), NSP/XCI (Switch), 3DS, N64, SNES…"
+    publisher: Mr-Shizzy
+    homepage: https://github.com/Mr-Shizzy/Game-Format-Converter
+    repo: Mr-Shizzy/Game-Format-Converter
+    license: GPL-3.0
+    # Archive source Linux ("source.zip") : dossier Game-Format-Converter/ avec
+    # CHD_Manager.pyw et le lanceur chd-manager.sh. Le lanceur a besoin de
+    # python3 + tkinter, et de chdman (paquet mame-tools) pour les CHD.
+    asset_pattern: 'Game-Format-Converter-.*-source\.zip$'
+    mode: archive
+    binary_name: chd-manager.sh
+    desktop_categories: "Utility;"
+    mirror: true
+    links:
+      - label: "Releases GitHub"
+        label_en: "GitHub releases"
+        url: https://github.com/Mr-Shizzy/Game-Format-Converter/releases
+    dirs:
+      config: null
+      data: null
+      bios: null
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
+
   - id: steam-rom-manager
     name: Steam ROM Manager
     kind: tool

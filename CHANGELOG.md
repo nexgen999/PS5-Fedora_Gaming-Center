@@ -12,6 +12,13 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 - Xenia360, tableau de bord façon Xbox 360 pour l'émulateur Xenia, avec son
   icône. Archive tar.gz installée proprement (binaire + raccourci gérés par
   Gaming Center).
+- RetroMul, émulateur multi-systèmes et front-end rétro (archive zip Linux),
+  avec l'icône de son site. Il rejoint les front-ends émulateur.
+- Hollycast, émulateur Sega Dreamcast, NAOMI et Atomiswave (archive zip avec
+  AppImage dedans), avec le logo Dreamcast vert du dépôt. Il rejoint les
+  émulateurs Sega.
+- Game Format Converter, convertisseur d'images de jeux (archive zip Linux),
+  dans les utilitaires, avec son icône.
 
 ## [0.3.20] - 2026-12-18
 
