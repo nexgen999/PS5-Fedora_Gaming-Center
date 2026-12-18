@@ -3,6 +3,14 @@
 All notable versions of **PS5 Fedora - Gaming Center**.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.22] - 2026-12-18
+
+### Changed
+
+- "Steam plugins" page: same layout as the app pages. Each plugin has a card
+  with its GitHub icon (Millennium, Decky Loader), its state, its source and a
+  GitHub button, then "Install" and "Links" groups with the right icons.
+
 ## [0.3.21] - 2026-12-18
 
 ### Added
