@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T17:44:02Z",
+  "generated_at": "2026-12-18T18:01:09Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -1463,6 +1463,78 @@
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia360-0.1.5-linux-x86_64.tar.gz",
           "upstream_url": "https://github.com/xenia-360/Xenia360/releases/download/v0.1.5/xenia360-0.1.5-linux-x86_64.tar.gz",
           "mirrored_at": "2026-12-18T17:43:57Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "hollycast": {
+      "version": "nightly-2026-12-18",
+      "naming": 2,
+      "tag": "nightly-2026-12-18",
+      "published_at": null,
+      "notes_url": "https://hollycast.org/",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "Hollycast-linux-x64.zip",
+          "mirror_file": "Hollycast-linux-x64.zip",
+          "size": 47603125,
+          "sha256": "dfe3a1dfbb2df408db06a5d7fc70de73ff81299ffadf0644c94cd4c193c1ccc6",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Hollycast-linux-x64.zip",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Hollycast-linux-x64.zip",
+          "upstream_url": "https://github.com/nexus382/Hollycast/releases/download/latest-dev/Hollycast-linux-x64.zip",
+          "mirrored_at": "2026-12-18T18:00:50Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "retromul": {
+      "version": "v2.9.2.665",
+      "naming": 2,
+      "tag": "v2.9.2.665",
+      "published_at": "2026-12-15T19:42:00Z",
+      "notes_url": "https://github.com/HemulGM/RetroMul/releases/tag/v2.9.2.665",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "RetroMul-linux64.zip",
+          "mirror_file": "RetroMul-linux64.zip",
+          "size": 41469268,
+          "sha256": "e1ac33850ad745774f8f6e24291c010ff6ea7e6fddecb24f93a4d927160bb84f",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RetroMul-linux64.zip",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/RetroMul-linux64.zip",
+          "upstream_url": "https://github.com/HemulGM/RetroMul/releases/download/v2.9.2.665/RetroMul-linux64.zip",
+          "mirrored_at": "2026-12-18T18:00:59Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "game-format-converter": {
+      "version": "v2.1.2",
+      "naming": 2,
+      "tag": "v2.1.2",
+      "published_at": "2026-12-16T20:22:36Z",
+      "notes_url": "https://github.com/Mr-Shizzy/Game-Format-Converter/releases/tag/v2.1.2",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "Game-Format-Converter-2.1.2-source.zip",
+          "mirror_file": "Game-Format-Converter-2.1.2-source.zip",
+          "size": 261971,
+          "sha256": "fd4569a64007cbbcbb4b92cd20259a5a2f84016f674445fb34fec7fbf2b0bb26",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Game-Format-Converter-2.1.2-source.zip",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Game-Format-Converter-2.1.2-source.zip",
+          "upstream_url": "https://github.com/Mr-Shizzy/Game-Format-Converter/releases/download/v2.1.2/Game-Format-Converter-2.1.2-source.zip",
+          "mirrored_at": "2026-12-18T18:01:04Z",
           "mirror_ok": true
         }
       ]

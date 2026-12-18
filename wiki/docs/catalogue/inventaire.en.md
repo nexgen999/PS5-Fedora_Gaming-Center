@@ -24,16 +24,16 @@ A `—` means the source does not exist for this entry. The version comes from `
 | --- | :---: | :---: | :---: | :---: |
 | Sony | 8 | 6 | 6 | 0 |
 | Nintendo | 29 | 18 | 17 | 0 |
-| Sega | 8 | 5 | 3 | 0 |
+| Sega | 8 | 6 | 3 | 0 |
 | Microsoft | 4 | 4 | 1 | 0 |
 | Arcade | 4 | 3 | 2 | 0 |
 | Multi-system | 3 | 1 | 3 | 0 |
-| Front-ends | 13 | 8 | 4 | 0 |
+| Front-ends | 13 | 9 | 4 | 0 |
 | PC / Gaming | 24 | 10 | 17 | 0 |
-| Utilities | 12 | 6 | 5 | 3 |
+| Utilities | 12 | 7 | 5 | 3 |
 | BIOS | 3 | 0 | 0 | 3 |
 | Other | 8 | 0 | 8 | 0 |
-| **Total** | **116** | **61** | **66** | **6** |
+| **Total** | **116** | **64** | **66** | **6** |
 
 ## Sony
 
@@ -91,7 +91,7 @@ A `—` means the source does not exist for this entry. The version comes from `
 | **erings**<br><small>Sega Saturn emulator.</small> | Sega Saturn | AppImage | `v1.3.0` | — | [GitHub](https://github.com/user-none/erings) | [14 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/erings-1.3.0-x86_64.AppImage) | ✅ |
 | **Ymir**<br><small>Sega Saturn emulator. AVX2 build, for recent CPUs.</small> | Sega Saturn | Archive (archive) | `latest-nightly-2026-12-17` | — | [GitHub](https://github.com/ymir-emu/Ymir) | [24 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/ymir-linux-x86_64-AVX2-v0.4.4-dev_a20e6867.tar.xz) | ✅ |
 | **Flycast Dojo**<br><small>Flycast fork focused on netplay (rollback netcode).</small> | Dreamcast, NAOMI | Archive (zip) | `dojo-7.10` | — | [GitHub](https://github.com/blueminder/flycast-dojo) | [18 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/flycast-dojo-linux.zip) | ✅ |
-| **Hollycast**<br><small>Sega Dreamcast, NAOMI and Atomiswave emulator (Flycast derivative), with a game library and cover art.</small> | Dreamcast, NAOMI, Atomiswave | Archive (zip) | `—` | — | [GitHub](https://github.com/nexus382/Hollycast) | — | ✅ |
+| **Hollycast**<br><small>Sega Dreamcast, NAOMI and Atomiswave emulator (Flycast derivative), with a game library and cover art.</small> | Dreamcast, NAOMI, Atomiswave | Archive (zip) | `nightly-2026-12-18` | — | [GitHub](https://github.com/nexus382/Hollycast) | [48 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Hollycast-linux-x64.zip) | ✅ |
 | **BlastEm**<br><small>Sega Mega Drive and Master System emulator.</small> | Mega Drive, Master System | Flatpak | `—` | [Flathub](https://flathub.org/apps/com.retrodev.blastem) | [Site](https://www.retrodev.com/blastem/) | — | ✅ |
 | **Kega Fusion**<br><small>Sega 8 and 16-bit console emulator.</small> | Mega Drive, Master System, Game Gear | Flatpak | `—` | [Flathub](https://flathub.org/apps/com.carpeludum.KegaFusion) | [Site](https://www.carpeludum.com/kega-fusion/) | — | ✅ |
 
@@ -134,7 +134,7 @@ A `—` means the source does not exist for this entry. The version comes from `
 | **Pegasus**<br><small>Customisable Qt-based front-end.</small> | Multi-systèmes | AppImage | `—` | [Flathub](https://flathub.org/apps/org.pegasus_frontend.Pegasus) | [GitHub](https://github.com/mmatyas/pegasus-frontend) | — | ✅ |
 | **NSW-Home**<br><small>Nintendo Switch style home menu to launch your emulated Switch games (Ryujinx, Eden, Citron…).</small> | Nintendo Switch | AppImage | `v0.3.11` | — | [GitHub](https://github.com/daniel-madrid-07/NSW-Home) | [5 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/NSW-Home-x86_64.AppImage) | ✅ |
 | **Xenia360**<br><small>Xbox 360-style dashboard for the Xenia emulator (Canary, Edge): game library and controller launch.</small> | Xbox 360 | Archive (archive) | `v0.1.5` | — | [GitHub](https://github.com/xenia-360/Xenia360) | [23 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia360-0.1.5-linux-x86_64.tar.gz) | ✅ |
-| **RetroMul**<br><small>Multi-system retro emulator and front-end: NES, Game Boy, Mega Drive, SNES, Neo Geo, PlayStation, Dreamcast and more.</small> | Multi-systèmes | Archive (zip) | `—` | — | [GitHub](https://github.com/HemulGM/RetroMul) | — | ✅ |
+| **RetroMul**<br><small>Multi-system retro emulator and front-end: NES, Game Boy, Mega Drive, SNES, Neo Geo, PlayStation, Dreamcast and more.</small> | Multi-systèmes | Archive (zip) | `v2.9.2.665` | — | [GitHub](https://github.com/HemulGM/RetroMul) | [41 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RetroMul-linux64.zip) | ✅ |
 | **RetroDECK**<br><small>All-in-one retro gaming platform (EmulationStation + emulators).</small> | Multi-systèmes | Flatpak | `—` | [Flathub](https://flathub.org/apps/net.retrodeck.retrodeck) | [Site](https://retrodeck.net/) | — | ✅ |
 | **Mednaffe**<br><small>Graphical front-end for Mednafen.</small> | Multi-systèmes | Flatpak | `—` | [Flathub](https://flathub.org/apps/com.github.AmatCoder.mednaffe) | [Site](https://github.com/AmatCoder/mednaffe) | — | ✅ |
 | **M64Py**<br><small>Graphical front-end for Mupen64Plus.</small> | N64 | Flatpak | `—` | [Flathub](https://flathub.org/apps/net.sourceforge.m64py.M64Py) | [Site](https://github.com/mupen64plus/mupen64plus-ui-python) | — | ✅ |
@@ -172,7 +172,7 @@ A `—` means the source does not exist for this entry. The version comes from `
 
 | Application | System | Format | Version | Flathub | Upstream | Our mirror | Icon |
 | --- | --- | --- | --- | :---: | :---: | :---: | :---: |
-| **Game Format Converter**<br><small>Convert game images between formats: CHD, PBP, CSO/ZSO, RVZ, WIA, ISO, ZAR (Xbox 360), NSP/XCI (Switch), 3DS, N64, SNES…</small> | — | Archive (zip) | `—` | — | [GitHub](https://github.com/Mr-Shizzy/Game-Format-Converter) | — | ✅ |
+| **Game Format Converter**<br><small>Convert game images between formats: CHD, PBP, CSO/ZSO, RVZ, WIA, ISO, ZAR (Xbox 360), NSP/XCI (Switch), 3DS, N64, SNES…</small> | — | Archive (zip) | `v2.1.2` | — | [GitHub](https://github.com/Mr-Shizzy/Game-Format-Converter) | [0 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Game-Format-Converter-2.1.2-source.zip) | ✅ |
 | **Steam ROM Manager**<br><small>Adds your emulated games as Steam shortcuts.</small> | — | AppImage | `v2.6.3` | — | [GitHub](https://github.com/SteamGridDB/steam-rom-manager) | [174 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Steam-ROM-Manager-2.6.3.AppImage) | — |
 | **Ludusavi**<br><small>Game save backup and restore.</small> | — | Archive (archive) | `v0.31.0` | — | [GitHub](https://github.com/mtkennerly/ludusavi) | [14 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/ludusavi-v0.31.0-linux.tar.gz) | — |
 | **Skyscraper**<br><small>Artwork and metadata scraper for your library.</small> | — | AppImage | `3.21.2` | — | [GitHub](https://github.com/Gemba/skyscraper) | [27 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Skyscraper-3.21.2-x86_64.AppImage) | — |
@@ -208,17 +208,14 @@ A `—` means the source does not exist for this entry. The version comes from `
 
 ## What is missing
 
-- **55 entries** have no mirrored file. Most of them install from Flathub only, or use a direct link.
+- **52 entries** have no mirrored file. Most of them install from Flathub only, or use a direct link.
 - **6 entries** have no icon.
 
 ### Entries without a mirrored file
 
 | Entry | Format | Reason |
 | --- | --- | --- |
-| Hollycast | Archive (zip) | Direct link, no mirror |
 | Pegasus | AppImage | No asset found |
-| RetroMul | Archive (zip) | No asset found |
-| Game Format Converter | Archive (zip) | No asset found |
 | BIOS PlayStation | BIOS page | No asset found |
 | BIOS PlayStation 2 | BIOS page | No asset found |
 | Firmware PlayStation 3 | BIOS page | No asset found |
