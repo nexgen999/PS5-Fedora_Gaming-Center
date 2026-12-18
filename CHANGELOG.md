@@ -9,6 +9,9 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 - Mango, front-end pour les recomps PC de jeux Nintendo (AppImage Linux),
   avec son icône. Il rejoint les front-ends PC.
+- Xenia360, tableau de bord façon Xbox 360 pour l'émulateur Xenia, avec son
+  icône. Archive tar.gz installée proprement (binaire + raccourci gérés par
+  Gaming Center).
 
 ## [0.3.20] - 2026-12-18
 

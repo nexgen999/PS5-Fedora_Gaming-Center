@@ -1517,6 +1517,40 @@ apps:
     bios: null
     hooks: {post_install: null, pre_uninstall: null}
 
+  - id: xenia360
+    name: Xenia360
+    kind: frontend
+    category: frontend
+    systems: [Xbox 360]
+    description: "Tableau de bord façon Xbox 360 pour l'émulateur Xenia (Canary, Edge) : bibliothèque de jeux et lancement à la manette."
+    description_en: "Xbox 360-style dashboard for the Xenia emulator (Canary, Edge): game library and controller launch."
+    publisher: xenia-360
+    homepage: https://xenia-360.github.io/
+    repo: xenia-360/Xenia360
+    license: GPL-3.0
+    # Archive tar.gz : dossier xenia360-<version>-linux-x86_64/ avec le binaire
+    # xenia360, son icône et un install.sh. Gaming Center extrait l'archive,
+    # installe le binaire dans son dossier d'apps et crée le raccourci
+    # lui-même : install.sh n'est pas lancé (pas de copie dans ~/.local/bin).
+    asset_pattern: 'xenia360-.*-linux-x86_64\.tar\.gz$'
+    mode: archive
+    binary_name: xenia360
+    desktop_categories: "Game;Emulator;"
+    mirror: true
+    links:
+      - label: "Site officiel"
+        label_en: "Official site"
+        url: https://xenia-360.github.io/
+      - label: "Releases GitHub"
+        label_en: "GitHub releases"
+        url: https://github.com/xenia-360/Xenia360/releases
+    dirs:
+      config: null
+      data: "$XDG_DATA_HOME/xenia360"
+      bios: null
+    bios: null
+    hooks: {post_install: null, pre_uninstall: null}
+
   - id: retroarch
     name: RetroArch
     kind: emulator

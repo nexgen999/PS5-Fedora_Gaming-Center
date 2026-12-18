@@ -9,6 +9,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Mango, front-end for PC recomps of Nintendo games (Linux AppImage), with its
   icon. It joins the PC front-ends.
+- Xenia360, Xbox 360-style dashboard for the Xenia emulator, with its icon.
+  tar.gz archive installed cleanly (binary and shortcut handled by Gaming
+  Center).
 
 ## [0.3.20] - 2026-12-18
 

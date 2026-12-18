@@ -772,6 +772,13 @@
       "sha256": "c8cf323a202cf0abb424826fde7e366e6be2c569454ce1926d67013a2a936513"
     },
     {
+      "id": "xenia360",
+      "kind": "frontend",
+      "path": "plugins/frontends/xenia360.json",
+      "plugin_version": "ff739edc95c7",
+      "sha256": "491bbf1a14f9d271e22e8ffd6de9020657b70638e275d48c7a382af319715b84"
+    },
+    {
       "id": "ymir",
       "kind": "emulator",
       "path": "plugins/emulators/ymir.json",

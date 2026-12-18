@@ -28,12 +28,12 @@ A `—` means the source does not exist for this entry. The version comes from `
 | Microsoft | 4 | 4 | 1 | 0 |
 | Arcade | 4 | 3 | 2 | 0 |
 | Multi-system | 3 | 1 | 3 | 0 |
-| Front-ends | 11 | 7 | 4 | 0 |
+| Front-ends | 12 | 7 | 4 | 0 |
 | PC / Gaming | 23 | 9 | 16 | 0 |
 | Utilities | 11 | 6 | 5 | 3 |
 | BIOS | 3 | 0 | 0 | 3 |
 | Other | 8 | 0 | 8 | 0 |
-| **Total** | **111** | **59** | **65** | **6** |
+| **Total** | **112** | **59** | **65** | **6** |
 
 ## Sony
 
@@ -132,6 +132,7 @@ A `—` means the source does not exist for this entry. The version comes from `
 | **Boxshelf**<br><small>TV-style 3D box-art front-end for emulators, Steam games and media apps.</small> | Multi-systèmes | AppImage | `v1.82.0-beta.14` | — | [GitHub](https://github.com/sassiestrhihno/boxshelf-beta) | [119 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Boxshelf-1.82.0-beta.14-linux.AppImage) | ✅ |
 | **Pegasus**<br><small>Customisable Qt-based front-end.</small> | Multi-systèmes | AppImage | `—` | [Flathub](https://flathub.org/apps/org.pegasus_frontend.Pegasus) | [GitHub](https://github.com/mmatyas/pegasus-frontend) | — | ✅ |
 | **NSW-Home**<br><small>Nintendo Switch style home menu to launch your emulated Switch games (Ryujinx, Eden, Citron…).</small> | Nintendo Switch | AppImage | `v0.3.11` | — | [GitHub](https://github.com/daniel-madrid-07/NSW-Home) | [5 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/NSW-Home-x86_64.AppImage) | ✅ |
+| **Xenia360**<br><small>Xbox 360-style dashboard for the Xenia emulator (Canary, Edge): game library and controller launch.</small> | Xbox 360 | Archive (archive) | `—` | — | [GitHub](https://github.com/xenia-360/Xenia360) | — | ✅ |
 | **RetroDECK**<br><small>All-in-one retro gaming platform (EmulationStation + emulators).</small> | Multi-systèmes | Flatpak | `—` | [Flathub](https://flathub.org/apps/net.retrodeck.retrodeck) | [Site](https://retrodeck.net/) | — | ✅ |
 | **Mednaffe**<br><small>Graphical front-end for Mednafen.</small> | Multi-systèmes | Flatpak | `—` | [Flathub](https://flathub.org/apps/com.github.AmatCoder.mednaffe) | [Site](https://github.com/AmatCoder/mednaffe) | — | ✅ |
 | **M64Py**<br><small>Graphical front-end for Mupen64Plus.</small> | N64 | Flatpak | `—` | [Flathub](https://flathub.org/apps/net.sourceforge.m64py.M64Py) | [Site](https://github.com/mupen64plus/mupen64plus-ui-python) | — | ✅ |
@@ -203,7 +204,7 @@ A `—` means the source does not exist for this entry. The version comes from `
 
 ## What is missing
 
-- **52 entries** have no mirrored file. Most of them install from Flathub only, or use a direct link.
+- **53 entries** have no mirrored file. Most of them install from Flathub only, or use a direct link.
 - **6 entries** have no icon.
 
 ### Entries without a mirrored file
@@ -211,6 +212,7 @@ A `—` means the source does not exist for this entry. The version comes from `
 | Entry | Format | Reason |
 | --- | --- | --- |
 | Pegasus | AppImage | No asset found |
+| Xenia360 | Archive (archive) | No asset found |
 | BIOS PlayStation | BIOS page | No asset found |
 | BIOS PlayStation 2 | BIOS page | No asset found |
 | Firmware PlayStation 3 | BIOS page | No asset found |

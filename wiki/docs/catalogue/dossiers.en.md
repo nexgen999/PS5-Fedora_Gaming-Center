@@ -132,6 +132,7 @@ In Gaming Center, open the application page: each folder has a button that opens
 | <img src="../../assets/icons/pegasus.png" width="28" alt=""> | **Pegasus** | <code>~/.local/share/emu-center/apps/pegasus/</code><br><small><code>pegasus-fe.AppImage</code></small> | <code>~/.config/pegasus-frontend</code> | — | — |
 | <img src="../../assets/icons/reemu.png" width="28" alt=""> | **ReEmu** | <code>~/.local/share/emu-center/apps/reemu/</code><br><small><code>ReEmu.AppImage</code></small> | <code>~/.local/share/com.reemu.desktop</code> | — | — |
 | <img src="../../assets/icons/retrodeck.png" width="28" alt=""> | **RetroDECK** | Flatpak<br><small><code>net.retrodeck.retrodeck</code></small> | <code>~/.var/app/net.retrodeck.retrodeck</code> | — | — |
+| <img src="../../assets/icons/xenia360.png" width="28" alt=""> | **Xenia360** | <code>~/.local/share/emu-center/apps/xenia360/</code><br><small><code>xenia360</code></small><br><small>Archive</small> | — | <code>~/.local/share/xenia360</code> | — |
 
 ## Utilities
 
