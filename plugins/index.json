@@ -373,6 +373,13 @@
       "sha256": "56c447a6d864317c11b253f2503ec97d68ca8913dde5bb8a967c47dfd2189ec8"
     },
     {
+      "id": "mango",
+      "kind": "pcapp",
+      "path": "plugins/pcapps/mango.json",
+      "plugin_version": "49ea25e4c690",
+      "sha256": "334760c167868db3b89fcd3b4be2ef6d81b515d9c5532990a6eda64181b44c1c"
+    },
+    {
       "id": "mednaffe",
       "kind": "frontend",
       "path": "plugins/frontends/mednaffe.json",

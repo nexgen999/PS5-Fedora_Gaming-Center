@@ -165,6 +165,7 @@ Dans Gaming Center, ouvrez la fiche de l'application : chaque dossier a un bouto
 | <img src="../../assets/icons/heroic.png" width="28" alt=""> | **Heroic** | <code>~/.local/share/emu-center/apps/heroic/</code><br><small><code>Heroic.AppImage</code></small> | <code>~/.config/heroic</code> | — | — |
 | <img src="../../assets/icons/itch.png" width="28" alt=""> | **itch** | Flatpak<br><small><code>io.itch.itch</code></small> | <code>~/.var/app/io.itch.itch</code> | — | — |
 | <img src="../../assets/icons/lutris.png" width="28" alt=""> | **Lutris** | <code>~/.local/share/emu-center/apps/lutris/</code><br><small><code>Lutris.AppImage</code></small> | <code>~/.config/lutris</code> | — | — |
+| <img src="../../assets/icons/mango.png" width="28" alt=""> | **Mango** | <code>~/.local/share/emu-center/apps/mango/</code><br><small><code>Mango.AppImage</code></small> | — | — | — |
 | <img src="../../assets/icons/minigalaxy.png" width="28" alt=""> | **Minigalaxy** | Flatpak<br><small><code>io.github.sharkwouter.Minigalaxy</code></small> | <code>~/.var/app/io.github.sharkwouter.Minigalaxy</code> | — | — |
 | <img src="../../assets/icons/obs-studio.png" width="28" alt=""> | **OBS Studio** | Flatpak<br><small><code>com.obsproject.Studio</code></small> | <code>~/.var/app/com.obsproject.Studio</code> | — | — |
 | <img src="../../assets/icons/pokemmo.png" width="28" alt=""> | **PokeMMO** | Flatpak<br><small><code>com.pokemmo.PokeMMO</code></small> | <code>~/.var/app/com.pokemmo.PokeMMO</code> | — | — |
@@ -199,6 +200,7 @@ Pour ces applications, aucun dossier n'est renseigné : le bouton « Ouvrir le d
 - <img src="../../assets/icons/cosmou.png" width="28" alt=""> **CosmoU**
 - <img src="../../assets/icons/flatseal.png" width="28" alt=""> **Flatseal**
 - <img src="../../assets/icons/gearsystem.png" width="28" alt=""> **Gearsystem**
+- <img src="../../assets/icons/mango.png" width="28" alt=""> **Mango**
 - <img src="../../assets/icons/nsw-home.png" width="28" alt=""> **NSW-Home**
 - <img src="../../assets/icons/openemux.png" width="28" alt=""> **OpenEmuX**
 - <img src="../../assets/icons/openrom.png" width="28" alt=""> **OpenROM**

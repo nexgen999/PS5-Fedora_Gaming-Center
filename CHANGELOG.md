@@ -3,6 +3,13 @@
 Toutes les versions notables de **PS5 Fedora - Gaming Center**.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Unreleased]
+
+### Ajouté
+
+- Mango, front-end pour les recomps PC de jeux Nintendo (AppImage Linux),
+  avec son icône. Il rejoint les front-ends PC.
+
 ## [0.3.20] - 2026-12-18
 
 ### Ajouté

@@ -1977,6 +1977,33 @@ apps:
         url: https://github.com/elripalda/RecompLauncher/releases
     dirs: {config: null, data: null, bios: null}
 
+  - id: mango
+    name: Mango
+    kind: pcapp
+    category: pcapp
+    systems: []
+    description: "Front-end pour les recomps PC de jeux Nintendo (Switch, Switch 2, N64, SNES) : bibliothèque, réglages, mods et mises à jour."
+    description_en: "Front-end for PC recomps of Nintendo games (Switch, Switch 2, N64, SNES): library, settings, mods and updates."
+    publisher: therealshulgin
+    homepage: https://github.com/therealshulgin/mango
+    repo: therealshulgin/mango
+    license: MIT
+    # AppImage Linux x86_64 (version bêta Linux, publiée aussi dans la release
+    # stable v0.8.1).
+    asset_pattern: 'Mango-x86_64\.AppImage$'
+    mode: appimage
+    binary_name: Mango.AppImage
+    desktop_categories: "Game;"
+    mirror: true
+    links:
+      - label: "Releases GitHub"
+        label_en: "GitHub releases"
+        url: https://github.com/therealshulgin/mango/releases
+      - label: "Version Linux (bêta)"
+        label_en: "Linux version (beta)"
+        url: https://github.com/therealshulgin/mango/releases/tag/linux-beta
+    dirs: {config: null, data: null, bios: null}
+
   - id: bottles
     name: Bottles
     kind: pcapp

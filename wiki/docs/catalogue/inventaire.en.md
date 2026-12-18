@@ -29,11 +29,11 @@ A `—` means the source does not exist for this entry. The version comes from `
 | Arcade | 4 | 3 | 2 | 0 |
 | Multi-system | 3 | 1 | 3 | 0 |
 | Front-ends | 11 | 7 | 4 | 0 |
-| PC / Gaming | 22 | 9 | 16 | 0 |
+| PC / Gaming | 23 | 9 | 16 | 0 |
 | Utilities | 11 | 6 | 5 | 3 |
 | BIOS | 3 | 0 | 0 | 3 |
 | Other | 8 | 0 | 8 | 0 |
-| **Total** | **110** | **59** | **65** | **6** |
+| **Total** | **111** | **59** | **65** | **6** |
 
 ## Sony
 
@@ -147,6 +147,7 @@ A `—` means the source does not exist for this entry. The version comes from `
 | **Universe**<br><small>Controller-first Linux game launcher: Steam, GOG, Epic, itch.io and emulators.</small> | — | Archive (archive) | `v0.0.20` | — | [GitHub](https://github.com/ilyasturki/universe) | [53 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/universe-x86_64-linux.tar.gz) | ✅ |
 | **Quiver Launcher**<br><small>Launcher for PC ports, recomps and recreations of console games, with a community catalog.</small> | — | AppImage | `v4.3.0` | — | [GitHub](https://github.com/QuiverLauncher/quiver-launcher) | [208 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/QuiverLauncher_4.3.0_amd64.AppImage) | ✅ |
 | **RecompLauncher**<br><small>PC recomp launcher: finds, installs, updates and plays native ports of console games.</small> | — | AppImage | `v0.95.0-beta.2` | — | [GitHub](https://github.com/elripalda/RecompLauncher) | [104 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RecompLauncher_0.95.0-beta.2_amd64.AppImage) | ✅ |
+| **Mango**<br><small>Front-end for PC recomps of Nintendo games (Switch, Switch 2, N64, SNES): library, settings, mods and updates.</small> | — | AppImage | `—` | — | [GitHub](https://github.com/therealshulgin/mango) | — | ✅ |
 | **Bottles**<br><small>Run Windows software with Wine.</small> | — | Flatpak | `—` | [Flathub](https://flathub.org/apps/com.usebottles.bottles) | [Site](https://usebottles.com/) | — | ✅ |
 | **Minigalaxy**<br><small>Simple GOG client for Linux.</small> | — | Flatpak | `—` | [Flathub](https://flathub.org/apps/io.github.sharkwouter.Minigalaxy) | [Site](https://sharkwouter.github.io/minigalaxy/) | — | ✅ |
 | **itch**<br><small>Install, update and play indie games.</small> | — | Flatpak | `—` | [Flathub](https://flathub.org/apps/io.itch.itch) | [Site](https://itch.io/app) | — | ✅ |
@@ -202,7 +203,7 @@ A `—` means the source does not exist for this entry. The version comes from `
 
 ## What is missing
 
-- **51 entries** have no mirrored file. Most of them install from Flathub only, or use a direct link.
+- **52 entries** have no mirrored file. Most of them install from Flathub only, or use a direct link.
 - **6 entries** have no icon.
 
 ### Entries without a mirrored file
@@ -215,6 +216,7 @@ A `—` means the source does not exist for this entry. The version comes from `
 | Firmware PlayStation 3 | BIOS page | No asset found |
 | Steam | Flatpak | Flatpak only |
 | Epic Games Store | Flatpak | Flatpak only |
+| Mango | AppImage | No asset found |
 | Bottles | Flatpak | Flatpak only |
 | Minigalaxy | Flatpak | Flatpak only |
 | itch | Flatpak | Flatpak only |

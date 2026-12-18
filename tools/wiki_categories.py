@@ -35,6 +35,7 @@ FRONTENDS_PC = [
     "fightcade",
     "quiver",
     "recomplauncher",
+    "mango",
 ]
 
 LAUNCHERS = [

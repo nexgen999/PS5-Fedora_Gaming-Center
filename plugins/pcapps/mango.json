@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "id": "mango",
+  "kind": "pcapp",
+  "name": "Mango",
+  "publisher": "therealshulgin",
+  "description": "Front-end pour les recomps PC de jeux Nintendo (Switch, Switch 2, N64, SNES) : bibliothèque, réglages, mods et mises à jour.",
+  "description_en": "Front-end for PC recomps of Nintendo games (Switch, Switch 2, N64, SNES): library, settings, mods and updates.",
+  "category": "pcapp",
+  "systems": [],
+  "homepage": "https://github.com/therealshulgin/mango",
+  "repo": "therealshulgin/mango",
+  "license": "MIT",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "Mango-x86_64\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "Mango.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": null,
+    "command": null
+  },
+  "dirs": {
+    "config": null,
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "links": [
+    {
+      "label": "Releases GitHub",
+      "label_en": "GitHub releases",
+      "url": "https://github.com/therealshulgin/mango/releases"
+    },
+    {
+      "label": "Version Linux (bêta)",
+      "label_en": "Linux version (beta)",
+      "url": "https://github.com/therealshulgin/mango/releases/tag/linux-beta"
+    }
+  ],
+  "plugin_version": "49ea25e4c690"
+}
