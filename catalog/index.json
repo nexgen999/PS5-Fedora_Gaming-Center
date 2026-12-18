@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T18:06:59Z",
+  "generated_at": "2026-12-18T18:30:23Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -1535,6 +1535,30 @@
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Game-Format-Converter-2.1.2-source.zip",
           "upstream_url": "https://github.com/Mr-Shizzy/Game-Format-Converter/releases/download/v2.1.2/Game-Format-Converter-2.1.2-source.zip",
           "mirrored_at": "2026-12-18T18:01:04Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "hydra": {
+      "version": "v5.0.2",
+      "naming": 2,
+      "tag": "v5.0.2",
+      "published_at": "2026-12-14T21:20:09Z",
+      "notes_url": "https://github.com/hydralauncher/hydra/releases/tag/v5.0.2",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "Hydra-Neo-5.0.2-0439e44-x86_64.AppImage",
+          "mirror_file": "Hydra-Neo-5.0.2-0439e44-x86_64.AppImage",
+          "size": 149481976,
+          "sha256": "756dac5f04ee0704f6bbb1b12af201ef377b173159d62b326f379387be1fa205",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Hydra-Neo-5.0.2-0439e44-x86_64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Hydra-Neo-5.0.2-0439e44-x86_64.AppImage",
+          "upstream_url": "https://github.com/hydralauncher/hydra/releases/download/v5.0.2/Hydra-Neo-5.0.2-0439e44-x86_64.AppImage",
+          "mirrored_at": "2026-12-18T18:30:20Z",
           "mirror_ok": true
         }
       ]
