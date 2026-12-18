@@ -16,6 +16,7 @@ class Section:
 SECTIONS: list[Section] = [
     Section("home", "go-home-symbolic", "section.home", 1),
     Section("installed", "system-software-install-symbolic", "section.installed", 1),
+    Section("updates", "software-update-available-symbolic", "section.updates", 1),
     Section("emulators", "applications-games-symbolic", "section.emulators", 2),
     Section("pcapps", "input-gaming-symbolic", "section.pcapps", 2),
     Section("bios", "drive-harddisk-symbolic", "section.bios", 2),

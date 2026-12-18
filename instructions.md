@@ -222,8 +222,9 @@ Pour chaque plugin, une page de détail (`Adw.NavigationPage` poussée dans le
 1. En-tête : icône, nom, éditeur, description, lien site/dépôt, licence.
 2. Statut : version installée, dernière version du catalogue, date du miroir.
 3. Actions : **Installer / Mettre à jour / Réinstaller / Désinstaller / Lancer**.
-4. **Source d'installation** : bouton radio *Notre dépôt (miroir)* / *Dépôt
-   original*, avec préférence globale dans les réglages et surcharge par app.
+4. **Source d'installation** : choix *Notre dépôt (release latest)* / *Dépôt de
+   secours (release backup)* / *Dépôt original*, avec préférence globale dans les
+   réglages. Chaque bouton de téléchargement affiche la version et la source exacte.
 5. **Dossiers** : boutons « Ouvrir le dossier d'installation », « Ouvrir le dossier
    de configuration », « Ouvrir le dossier BIOS/firmware » (ouvre le gestionnaire
    de fichiers via `xdg-open`).

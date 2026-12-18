@@ -68,13 +68,14 @@ def build(window) -> Adw.NavigationPage:
     page.add(catalog_group)
 
     settings = common.group(T("manager.settings"))
-    source = window.config.get("source", "mirror")
+    sources = ("mirror", "backup", "upstream")
+    current_source = window.preferred_source()
     source_row = common.row(T("manager.source"), T("manager.source_sub"))
     source_row.add_suffix(
         common.dropdown(
-            [T("detail.source.mirror"), T("detail.source.upstream")],
-            0 if source != "upstream" else 1,
-            lambda index: window.set_config("source", "upstream" if index == 1 else "mirror"),
+            [T(f"detail.source.{name}") for name in sources],
+            sources.index(current_source),
+            lambda index: window.set_config("source", sources[index]),
         )
     )
     settings.add(source_row)

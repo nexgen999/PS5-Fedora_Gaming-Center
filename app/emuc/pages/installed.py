@@ -96,7 +96,9 @@ def build(window) -> Adw.NavigationPage:
                     "folder-download-symbolic",
                     T("action.update"),
                     lambda plugin=plugin: window.install_from(
-                        plugin, plugin.mode, str(window.config.get("source") or "mirror")
+                        plugin,
+                        installer.method_of(plugin) or plugin.mode,
+                        window.preferred_source(),
                     ),
                 )
             )

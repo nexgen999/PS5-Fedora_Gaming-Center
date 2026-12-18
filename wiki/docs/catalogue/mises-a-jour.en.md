@@ -34,3 +34,30 @@ Before replacing the catalog with a new version, the app copies the old one to
 `~/.local/share/emu-center/cache/catalog-backup.json`. When the repository is
 unreachable, the app keeps using the last known catalog, then the one shipped with
 the application.
+
+## Updates menu
+
+The "Updates" menu appears in the sidebar as soon as an update is available (for
+the application or for installed apps). It lists:
+
+- the Gaming Center version to install, with an "Update" button and a link to the
+  release notes;
+- every installed app to update, with the installed version, the available version
+  and the install method;
+- the "Update all" button, which installs updates one by one.
+
+The update is clean: the file is checked (SHA-256), then replaced atomically. The
+old binary and old archive are removed after success. When something fails, the old
+version stays intact.
+
+## Download version and source
+
+In an app's download menu (and on its page), each button shows:
+
+- the format: AppImage, archive, RPM or Flatpak;
+- the version, meaning the catalog build number;
+- the exact source: GitHub (upstream repository), official site, Flathub, our
+  repository (latest release) or the backup repository (backup release).
+
+The backup repository returns a file even when the upstream repository or the main
+release no longer exists. The preferred source is set in the Manager.

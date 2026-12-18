@@ -28,6 +28,7 @@ from .pages import (  # noqa: E402
     home,
     installed as installed_page,
     journalpage,
+    updates as updates_page,
 )
 from .sections import KIND_SECTIONS, SECTIONS  # noqa: E402
 
@@ -71,6 +72,7 @@ class MainWindow(Adw.ApplicationWindow):
         self.busy = False
         self.active_section = "home"
         self.sidebar_rows: dict[str, Adw.ActionRow] = {}
+        self.updates_badge: Gtk.Label | None = None
         self.log_window = None
         self._auto_update_version = ""
         self._catalog_timer = 0
@@ -93,6 +95,7 @@ class MainWindow(Adw.ApplicationWindow):
         self.set_content(self.overlay)
 
         self._select_section("home")
+        self._refresh_updates_indicator()
         # Le catalogue et les plugins se synchronisent toujours au lancement.
         self.start_background_checks()
         self.connect("close-request", self._on_window_close)
@@ -145,6 +148,12 @@ class MainWindow(Adw.ApplicationWindow):
             row.add_prefix(Gtk.Image.new_from_icon_name(section.icon))
             row.section_id = section.id  # type: ignore[attr-defined]
             row.label_key = section.label_key  # type: ignore[attr-defined]
+            if section.id == "updates":
+                badge = Gtk.Label(valign=Gtk.Align.CENTER)
+                badge.add_css_class("caption")
+                badge.add_css_class("dim-label")
+                row.add_suffix(badge)
+                self.updates_badge = badge
             self.sidebar_rows[section.id] = row
             self.sidebar_list.append(row)
 
@@ -173,6 +182,8 @@ class MainWindow(Adw.ApplicationWindow):
             return home.build(self)
         if section_id == "installed":
             return installed_page.build(self)
+        if section_id == "updates":
+            return updates_page.build(self)
         if section_id == "bios":
             return bios.build(self)
         if section_id == "addons":
@@ -195,9 +206,31 @@ class MainWindow(Adw.ApplicationWindow):
 
     def refresh_section(self) -> None:
         self.plugins = plugins_module.load()
+        self._refresh_updates_indicator()
         stack = self.nav.get_navigation_stack()
         if stack.get_n_items() <= 1:
             self._select_section(self.active_section)
+
+    def updates_count(self) -> int:
+        """Nombre de mises à jour disponibles : application + applications."""
+        pending = updater.pending_updates(self.plugins, self.catalog)
+        return len(pending) + (1 if self.app_update.available else 0)
+
+    def _refresh_updates_indicator(self) -> None:
+        """Affiche le menu Mises à jour seulement quand une mise à jour existe."""
+        count = self.updates_count()
+        row = self.sidebar_rows.get("updates")
+        if row is not None:
+            row.set_visible(count > 0)
+        if self.updates_badge is not None:
+            self.updates_badge.set_label(str(count))
+            self.updates_badge.set_visible(count > 0)
+        if self.active_section == "updates" and count == 0:
+            self._select_section("installed")
+
+    def preferred_source(self) -> str:
+        source = str(self.config.get("source") or "mirror")
+        return source if source in ("mirror", "backup", "upstream") else "mirror"
 
     def pop_to_root(self) -> None:
         while self.nav.get_navigation_stack().get_n_items() > 1:
@@ -334,7 +367,7 @@ class MainWindow(Adw.ApplicationWindow):
         self.run_task(T("action.download"), task, after, progress=progress)
 
     def quick_install(self, plugin) -> None:
-        self.install_from(plugin, plugin.mode, str(self.config.get("source") or "mirror"))
+        self.install_from(plugin, plugin.mode, self.preferred_source())
 
     def launch_plugin(self, plugin) -> None:
         ok, message = launcher.launch(plugin)
@@ -349,7 +382,7 @@ class MainWindow(Adw.ApplicationWindow):
         if not pending:
             self.toast(T("manager.pending_none"))
             return
-        source = str(self.config.get("source") or "mirror")
+        source = self.preferred_source()
 
         def task(journal):
             successes = 0

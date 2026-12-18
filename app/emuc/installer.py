@@ -150,6 +150,8 @@ def _select_asset(plugin: Plugin, catalog, source: str) -> tuple[dict[str, Any],
     backup = asset.get("backup_url")
     if source == "upstream":
         ordered = [upstream, mirror, backup]
+    elif source == "backup":
+        ordered = [backup, mirror, upstream]
     else:
         ordered = [mirror, backup, upstream]
     urls = [str(url) for url in ordered if url]
@@ -164,7 +166,8 @@ def _download(
     urls: list[str],
     journal,
     progress: Progress | None,
-) -> Path:
+) -> tuple[Path, str]:
+    """Télécharge l'asset et renvoie (fichier, URL réellement utilisée)."""
     filename = str(asset.get("file") or Path(urls[0]).name)
     target = paths.DOWNLOADS_DIR / f"{plugin.id}-{os.path.basename(filename)}"
     digest = str(asset.get("sha256") or "")
@@ -172,7 +175,7 @@ def _download(
 
     if target.is_file() and digest and net.sha256_file(target) == digest.lower():
         journal.emit(_L(f"Archive déjà téléchargée : {target.name}", f"Already downloaded: {target.name}"))
-        return target
+        return target, urls[0]
 
     last_error = ""
     for url in urls:
@@ -189,7 +192,7 @@ def _download(
                 _L(f"Téléchargé et vérifié : {target.name}", f"Downloaded and verified: {target.name}"),
                 "done",
             )
-            return target
+            return target, url
         except net.NetError as exc:
             last_error = str(exc)
             journal.emit(last_error, "warning")
@@ -344,8 +347,10 @@ def _desktop_entry(plugin: Plugin, binary: Path) -> None:
     )
     desktop = paths.desktop_entry_path(plugin.id)
     desktop.parent.mkdir(parents=True, exist_ok=True)
-    desktop.write_text(content, encoding="utf-8")
-    os.chmod(desktop, 0o644)
+    temporary = desktop.with_name(desktop.name + ".tmp")
+    temporary.write_text(content, encoding="utf-8")
+    os.chmod(temporary, 0o644)
+    os.replace(temporary, desktop)
     try:
         subprocess.run(
             ["update-desktop-database", str(desktop.parent)],
@@ -409,6 +414,16 @@ def _rpm_command(action: str, package: str) -> list[str]:
     )
 
 
+def _write_manifest(plugin_id: str, manifest: dict[str, Any]) -> None:
+    """Écrit le manifeste d'installation de façon atomique."""
+    path = paths.install_manifest(plugin_id)
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    os.replace(temporary, path)
+
+
 def _install_flatpak(plugin: Plugin, journal) -> InstallResult:
     """Installe depuis Flathub et enregistre un manifeste sans binaire local."""
     flatpak_id = plugin.flatpak_id
@@ -440,9 +455,7 @@ def _install_flatpak(plugin: Plugin, journal) -> InstallResult:
         "installed_at": dt.datetime.now().isoformat(timespec="seconds"),
         "plugin_version": plugin.version,
     }
-    paths.install_manifest(plugin.id).write_text(
-        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
+    _write_manifest(plugin.id, manifest)
     message = _L(f"{plugin.name} installé (Flatpak).", f"{plugin.name} installed (Flatpak).")
     journal.emit(message, "done")
     global _FLATPAK_APPS
@@ -489,22 +502,40 @@ def install(
         )
 
     asset, urls = _select_asset(plugin, catalog, source)
-    archive = _download(plugin, asset, urls, journal, progress)
+    archive, used_url = _download(plugin, asset, urls, journal, progress)
 
     target = paths.installed_dir(plugin.id)
     target.mkdir(parents=True, exist_ok=True)
+    previous = read_manifest(plugin.id) or {}
     update = bool(installed_version(plugin.id))
 
     package_name = None
     if mode == "appimage":
+        # Remplacement atomique : l'ancien binaire reste utilisable si la copie échoue.
         name = plugin.binary_name or str(asset.get("file") or "application.AppImage")
         binary = target / name
-        shutil.copy2(archive, binary)
-        os.chmod(binary, 0o755)
+        temporary = target / f".{name}.new"
+        try:
+            shutil.copy2(archive, temporary)
+            os.chmod(temporary, 0o755)
+            os.replace(temporary, binary)
+        except OSError as exc:
+            temporary.unlink(missing_ok=True)
+            raise InstallError(
+                _L(f"Installation impossible : {exc}", f"Install failed: {exc}")
+            ) from exc
     elif mode == "rpm":
         package_name = plugin.command or plugin.binary_name or f"{plugin.id}.rpm"
         package = target / f"{plugin.id}.rpm"
-        shutil.copy2(archive, package)
+        temporary = target / f".{plugin.id}.rpm.new"
+        try:
+            shutil.copy2(archive, temporary)
+            os.replace(temporary, package)
+        except OSError as exc:
+            temporary.unlink(missing_ok=True)
+            raise InstallError(
+                _L(f"Préparation du paquet impossible : {exc}", f"Package preparation failed: {exc}")
+            ) from exc
         journal.emit(
             _L(
                 f"Installation du paquet RPM {package_name}…",
@@ -521,20 +552,42 @@ def install(
             )
         binary = None
     elif mode == "archive":
+        # Extraction dans un dossier neuf puis échange : l'ancienne version
+        # reste en place si l'extraction ou la recherche du binaire échoue.
         files_dir = target / "files"
-        if files_dir.exists():
-            shutil.rmtree(files_dir)
+        staging = target / "files.new"
+        previous_dir = target / "files.old"
+        shutil.rmtree(staging, ignore_errors=True)
         journal.emit(_L("Extraction de l'archive…", "Extracting archive…"))
-        _extract(archive, files_dir)
-        found = _find_binary(files_dir, plugin.binary_name)
+        try:
+            _extract(archive, staging)
+        except Exception:
+            shutil.rmtree(staging, ignore_errors=True)
+            raise
+        found = _find_binary(staging, plugin.binary_name)
         if found is None:
+            shutil.rmtree(staging, ignore_errors=True)
             raise InstallError(
                 _L(
                     "Binaire introuvable dans l'archive ; vérifie le nom du fichier dans le plugin.",
                     "Binary not found in the archive; check the plugin binary name.",
                 )
             )
-        binary = found
+        relative_binary = found.relative_to(staging)
+        try:
+            shutil.rmtree(previous_dir, ignore_errors=True)
+            if files_dir.exists():
+                os.replace(files_dir, previous_dir)
+            os.replace(staging, files_dir)
+        except OSError as exc:
+            if not files_dir.exists() and previous_dir.exists():
+                os.replace(previous_dir, files_dir)
+            shutil.rmtree(staging, ignore_errors=True)
+            raise InstallError(
+                _L(f"Remplacement des fichiers impossible : {exc}", f"File replacement failed: {exc}")
+            ) from exc
+        shutil.rmtree(previous_dir, ignore_errors=True)
+        binary = files_dir / relative_binary
     else:
         raise InstallError(
             _L(f"Mode d'installation non pris en charge : {mode}", f"Unsupported install mode: {mode}")
@@ -547,7 +600,7 @@ def install(
         "version": version,
         "mode": mode,
         "method": mode,
-        "source": (asset.get("mirror_url") if source != "upstream" else asset.get("upstream_url")) or "",
+        "source": used_url,
         "file": archive.name,
         "sha256": str(asset.get("sha256") or ""),
         "size": asset.get("size"),
@@ -556,9 +609,23 @@ def install(
         "installed_at": dt.datetime.now().isoformat(timespec="seconds"),
         "plugin_version": plugin.version,
     }
-    paths.install_manifest(plugin.id).write_text(
-        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
+    _write_manifest(plugin.id, manifest)
+
+    # Nettoyage après succès : ancien binaire, ancienne archive, dossier d'une
+    # autre méthode d'installation.
+    old_binary = str(previous.get("binary") or "")
+    new_binary = str(manifest.get("binary") or "")
+    if old_binary and old_binary != new_binary:
+        try:
+            (target / old_binary).unlink(missing_ok=True)
+        except OSError:
+            pass
+    if mode != "archive":
+        shutil.rmtree(target / "files", ignore_errors=True)
+    old_file = str(previous.get("file") or "")
+    if old_file and old_file != archive.name:
+        (paths.DOWNLOADS_DIR / old_file).unlink(missing_ok=True)
+
     if binary is not None:
         _desktop_entry(plugin, binary)
     _run_hook(plugin, "post_install", journal)

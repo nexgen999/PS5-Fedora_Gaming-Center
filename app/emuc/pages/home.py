@@ -13,7 +13,7 @@ gi.require_version("Adw", "1")
 
 from gi.repository import Adw, Gtk  # noqa: E402
 
-from .. import i18n, paths  # noqa: E402
+from .. import i18n, paths, updater  # noqa: E402
 from ..i18n import T  # noqa: E402
 from ..theme import ACCENT_ORDER  # noqa: E402
 from . import common  # noqa: E402
@@ -238,6 +238,20 @@ def _updates(window) -> Gtk.Widget:
     app_group.add(update_row)
     _add(box, app_group)
     _add(box, progress.group)
+
+    pending = updater.pending_updates(window.plugins, window.catalog)
+    if pending:
+        apps_group = common.group(T("updates.apps"), T("updates.apps_sub", count=len(pending)))
+        apps_group.add(
+            common.row(
+                T("updates.open"),
+                T("updates.open_sub"),
+                "software-update-available-symbolic",
+                activatable=True,
+                callback=lambda: window.select_section("updates"),
+            )
+        )
+        _add(box, apps_group)
 
     catalog = common.group(T("manager.catalog"), T("manager.catalog_sub"))
     common.fill_catalog_group(window, catalog)

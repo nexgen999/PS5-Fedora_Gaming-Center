@@ -7,7 +7,7 @@ import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 
-from gi.repository import Adw, Gtk  # noqa: E402
+from gi.repository import Adw, Gtk, Pango  # noqa: E402
 
 from .. import icons, installer, launcher  # noqa: E402
 from ..i18n import T, _L  # noqa: E402
@@ -241,62 +241,47 @@ def _install_group(window, plugin, progress) -> Gtk.Widget:
     row.set_margin_bottom(12)
     row.set_margin_start(12)
     row.set_margin_end(12)
-    for _key, _label, method, source in choices:
-        row.append(_method_button(window, plugin, method, source, progress))
+    for choice in choices:
+        row.append(_method_button(window, plugin, choice, progress))
     group.add(row)
     return group
 
 
-def _method_button(window, plugin, method: str, source: str, progress) -> Gtk.Button:
-    format_name = _format_name(plugin, method)
-    source_name = T(f"source.{_source_key(plugin, method, source)}")
+def _method_button(window, plugin, choice, progress) -> Gtk.Button:
+    format_name = choice.format_label
     label = T("detail.downloading_format", format=format_name)
 
     button = Gtk.Button()
     button.add_css_class("emu-method")
-    button.set_tooltip_text(T("detail.download_tooltip", format=format_name, source=source_name))
+    button.set_tooltip_text(
+        T("detail.download_tooltip", format=format_name, source=choice.source_label)
+    )
 
     content = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
     content.append(
-        Gtk.Image.new_from_icon_name(FORMAT_ICONS.get(method, "folder-download-symbolic"))
+        Gtk.Image.new_from_icon_name(FORMAT_ICONS.get(choice.method, "folder-download-symbolic"))
     )
     text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
     name_label = Gtk.Label(label=format_name, xalign=0)
     name_label.add_css_class("heading")
     text.append(name_label)
-    source_label = Gtk.Label(label=source_name, xalign=0)
+    version_label = Gtk.Label(label=choice.version, xalign=0)
+    version_label.add_css_class("caption")
+    text.append(version_label)
+    source_label = Gtk.Label(label=choice.source_label, xalign=0)
     source_label.add_css_class("caption")
     source_label.add_css_class("dim-label")
+    source_label.set_ellipsize(Pango.EllipsizeMode.END)
     text.append(source_label)
     content.append(text)
     button.set_child(content)
 
     def on_click(_button) -> None:
         progress.start(label)
-        window.install_from(plugin, method, source, progress=progress)
+        window.install_from(plugin, choice.method, choice.source, progress=progress)
 
     button.connect("clicked", on_click)
     return button
-
-
-def _format_name(plugin, method: str) -> str:
-    if method == "flatpak":
-        return T("format.flatpak")
-    if method == "archive":
-        return T("format.archive")
-    if method == "rpm":
-        return T("format.rpm")
-    if method == "script":
-        return T("format.script")
-    return T("format.appimage")
-
-
-def _source_key(plugin, method: str, source: str) -> str:
-    if method == "flatpak":
-        return "flathub"
-    if source == "upstream":
-        return icons.source_key(plugin)
-    return "mirror"
 
 
 def _kind_label(plugin) -> str:

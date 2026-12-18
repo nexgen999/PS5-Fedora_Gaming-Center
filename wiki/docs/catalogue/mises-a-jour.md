@@ -34,3 +34,31 @@ Avant de remplacer le catalogue par une nouvelle version, l'application copie
 l'ancienne dans `~/.local/share/emu-center/cache/catalog-backup.json`. Si le dépôt
 est injoignable, l'application continue avec le dernier catalogue connu, puis avec
 celui livré avec l'application.
+
+## Menu Mises à jour
+
+Le menu « Mises à jour » apparaît dans la barre latérale dès qu'une mise à jour
+est disponible (application ou applications installées). Il liste :
+
+- la version de Gaming Center à installer, avec un bouton « Mettre à jour » et le
+  lien vers les notes de version ;
+- chaque application installée à mettre à jour, avec la version installée, la
+  version disponible et la méthode d'installation ;
+- le bouton « Tout mettre à jour », qui installe les mises à jour une par une.
+
+La mise à jour est propre : le fichier est vérifié (SHA-256) puis remplacé de façon
+atomique. L'ancien binaire et l'ancienne archive sont supprimés après succès. En
+cas d'échec, l'ancienne version reste intacte.
+
+## Version et source du téléchargement
+
+Dans le menu de téléchargement d'une application (et sur sa fiche), chaque bouton
+affiche :
+
+- le format : AppImage, archive, RPM ou Flatpak ;
+- la version, c'est-à-dire le numéro de build du catalogue ;
+- la source exacte : GitHub (dépôt d'origine), site officiel, Flathub, notre dépôt
+  (release `latest`) ou le dépôt de secours (release `backup`).
+
+Le dépôt de secours permet de récupérer un fichier même si le dépôt d'origine ou
+la release principale n'existe plus. La source préférée se règle dans le Manager.

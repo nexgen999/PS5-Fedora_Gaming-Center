@@ -334,3 +334,19 @@ uninstall: True | reste: False | desktop: False
 - `catalog.py` : copie de secours `catalog-backup.json`, écrasement atomique du
   cache, horodatage `checked_at`.
 - Wiki : page « Catalogue et mises à jour » (FR + EN).
+
+## Journal de bord — 2026-12-18 (mises à jour)
+
+- Menu « Mises à jour » dans la barre latérale, visible seulement quand une mise à
+  jour existe : Gaming Center, applications installées, « Tout mettre à jour ».
+- Choix de téléchargement : version (numéro de build) et source exacte (GitHub,
+  site officiel, Flathub, notre dépôt latest, dépôt de secours backup) dans le
+  menu d'installation et sur la fiche.
+- Source « backup » dans l'installateur, les réglages et les mises à jour en
+  attente.
+- Mise à jour propre : AppImage remplacée atomiquement, archive extraite dans un
+  dossier neuf puis échangée, manifeste et raccourci écrits atomiquement, ancien
+  binaire et ancienne archive supprimés après succès.
+- Testé hors GTK : mise à jour AppImage, mise à jour archive, échec de copie ou
+  d'archive (ancienne version conservée), source backup enregistrée dans le
+  manifeste.

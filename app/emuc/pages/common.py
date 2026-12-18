@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import datetime as dt
 import subprocess
+import urllib.parse
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
@@ -331,30 +333,91 @@ def logs_dir_text() -> str:
 FLATPAK_LABEL = "Flatpak"
 
 
-def install_choices(window, plugin) -> list[tuple[str, str, str, str]]:
-    """(clé, libellé, méthode, source) des téléchargements possibles."""
-    choices: list[tuple[str, str, str, str]] = []
+@dataclass(frozen=True)
+class InstallChoice:
+    """Un téléchargement possible : format, version et source exacte."""
+
+    key: str
+    method: str
+    source: str
+    format_label: str
+    version: str
+    source_label: str
+
+
+def _url_host(url: str) -> str:
+    try:
+        return (urllib.parse.urlparse(url).hostname or "").lower()
+    except ValueError:
+        return ""
+
+
+def _upstream_source_label(plugin, asset: dict) -> str:
+    host = _url_host(str(asset.get("upstream_url") or ""))
+    if host in ("github.com", "www.github.com"):
+        return T("download.source.github")
+    if "flathub" in host:
+        return T("download.source.flathub")
+    if host:
+        return f"{T('download.source.site')} — {host}"
+    key = icons.source_key(plugin)
+    return T(f"source.{key}") if key == "flathub" else T("download.source.site")
+
+
+def install_choices(window, plugin) -> list[InstallChoice]:
+    """Téléchargements possibles : GitHub, Flathub, notre dépôt ou le dépôt backup."""
+    choices: list[InstallChoice] = []
     # Sans URL au catalogue, une source échouerait : on ne propose que ce qui
     # marche (Flatpak, ou le build upstream seul pour RetroArch).
     asset = window.catalog.asset(plugin.id) or {}
+    version = window.catalog.version(plugin.id) or T("download.version_unknown")
     if plugin.mode in ("appimage", "archive", "rpm"):
-        archive = plugin.mode == "archive"
-        rpm = plugin.mode == "rpm"
+        fmt = format_label(plugin)
         if asset.get("upstream_url"):
-            if rpm:
-                label = T("download.rpm_upstream")
-            else:
-                label = T("download.archive_upstream") if archive else T("download.upstream")
-            choices.append(("upstream", label, plugin.mode, "upstream"))
-        if asset.get("mirror_url") or asset.get("backup_url"):
-            if rpm:
-                label = T("download.rpm_mirror")
-            else:
-                label = T("download.archive_mirror") if archive else T("download.mirror")
-            choices.append(("mirror", label, plugin.mode, "mirror"))
+            choices.append(
+                InstallChoice(
+                    "upstream",
+                    plugin.mode,
+                    "upstream",
+                    fmt,
+                    version,
+                    _upstream_source_label(plugin, asset),
+                )
+            )
+        if asset.get("mirror_url"):
+            choices.append(
+                InstallChoice(
+                    "mirror", plugin.mode, "mirror", fmt, version, T("download.source.our_repo")
+                )
+            )
+        if asset.get("backup_url"):
+            choices.append(
+                InstallChoice(
+                    "backup",
+                    plugin.mode,
+                    "backup",
+                    fmt,
+                    version,
+                    T("download.source.backup_repo"),
+                )
+            )
     if plugin.flatpak_id:
-        choices.append(("flatpak", T("download.flatpak"), "flatpak", "mirror"))
+        flatpak_version = window.catalog.version(plugin.id) or T("download.version_flathub")
+        choices.append(
+            InstallChoice(
+                "flatpak",
+                "flatpak",
+                "mirror",
+                T("format.flatpak"),
+                flatpak_version,
+                T("download.source.flathub"),
+            )
+        )
     return choices
+
+
+def choice_title(choice: InstallChoice) -> str:
+    return f"{choice.format_label} — {choice.version}"
 
 
 class ProgressView:
@@ -449,11 +512,30 @@ def install_menu(window, plugin, *, compact: bool = True) -> Gtk.Widget:
     choices = install_choices(window, plugin)
     if not choices:
         box.append(Gtk.Label(label=T("download.unavailable"), css_classes=["dim-label"], margin_start=6, margin_end=6))
-    for _key, label, method, source in choices:
-        item = Gtk.Button(label=label)
+    for choice in choices:
+        item = Gtk.Button()
         item.add_css_class("flat")
         item.set_halign(Gtk.Align.FILL)
-        item.connect("clicked", lambda _b, m=method, s=source: (popover.popdown(), window.install_from(plugin, m, s)))
+        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
+        content.set_margin_top(4)
+        content.set_margin_bottom(4)
+        title = Gtk.Label(label=choice_title(choice), xalign=0)
+        title.add_css_class("heading")
+        title.set_ellipsize(Pango.EllipsizeMode.END)
+        title.set_max_width_chars(36)
+        content.append(title)
+        source = Gtk.Label(label=choice.source_label, xalign=0)
+        source.add_css_class("caption")
+        source.add_css_class("dim-label")
+        source.set_ellipsize(Pango.EllipsizeMode.END)
+        source.set_max_width_chars(36)
+        content.append(source)
+        item.set_child(content)
+        item.set_tooltip_text(f"{choice.format_label} — {choice.version} — {choice.source_label}")
+        item.connect(
+            "clicked",
+            lambda _b, c=choice: (popover.popdown(), window.install_from(plugin, c.method, c.source)),
+        )
         box.append(item)
     details = Gtk.Button(label=T("download.details"))
     details.add_css_class("flat")

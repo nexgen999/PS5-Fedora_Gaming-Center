@@ -3,6 +3,27 @@
 Toutes les versions notables de **PS5 Fedora - Gaming Center**.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.3.20] - 2026-12-18
+
+### Ajouté
+
+- Menu « Mises à jour » dans la barre latérale, visible dès qu'une mise à jour
+  existe : mise à jour de Gaming Center et des applications installées, avec
+  bouton « Tout mettre à jour ».
+- Choix de téléchargement : chaque format affiche la version (numéro de build)
+  et la source exacte — GitHub, Flathub, notre dépôt (release latest) ou le
+  dépôt de secours (release backup).
+- Source « dépôt de secours (release backup) » dans les fiches, le menu
+  d'installation et les réglages.
+
+### Modifié
+
+- Mise à jour propre : remplacement atomique de l'AppImage, extraction dans un
+  dossier neuf puis échange pour les archives, manifeste écrit atomiquement.
+  L'ancien binaire et l'ancienne archive sont supprimés après succès ; en cas
+  d'échec, l'ancienne version reste intacte.
+- Le manifeste enregistre l'URL réellement utilisée pour le téléchargement.
+
 ## [0.3.19] - 2026-12-18
 
 ### Ajouté
