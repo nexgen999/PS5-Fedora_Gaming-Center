@@ -40,6 +40,7 @@ nav:
   - "Inventaire du catalogue": catalogue/inventaire.md
   - "Dossiers d'application": catalogue/dossiers.md
   - "Trouver les dossiers": catalogue/trouver-dossiers.md
+  - "Catalogue et mises à jour": catalogue/mises-a-jour.md
   - "Changelog": changelog.md
 
 plugins:
@@ -74,6 +75,7 @@ plugins:
             "Inventaire du catalogue": "Catalogue inventory"
             "Dossiers d'application": "Application folders"
             "Trouver les dossiers": "Find the folders"
+            "Catalogue et mises à jour": "Catalog and updates"
             "Changelog": "Changelog"
 
   # mkdocs-video doit passer avant glightbox, sinon la vidéo est aussi

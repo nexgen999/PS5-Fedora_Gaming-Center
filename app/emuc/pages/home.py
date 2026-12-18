@@ -240,13 +240,7 @@ def _updates(window) -> Gtk.Widget:
     _add(box, progress.group)
 
     catalog = common.group(T("manager.catalog"), T("manager.catalog_sub"))
-    catalog.add(
-        common.row(
-            T("manager.catalog_date"),
-            common.human_date(window.catalog.generated_at),
-            "view-refresh-symbolic",
-        )
-    )
+    common.fill_catalog_group(window, catalog)
     catalog_row = common.row(
         T("manager.refresh_catalog"), T("manager.refresh_catalog_sub"), "view-refresh-symbolic"
     )

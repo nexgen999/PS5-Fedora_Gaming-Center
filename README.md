@@ -100,7 +100,7 @@ Les émulateurs et applications déjà installés ne sont pas supprimés.
 2. Commit et push : le workflow **Sync assets** génère le plugin, copie l'asset dans
    `latest` et `backup`, récupère l'icône depuis Flathub et met à jour
    `catalog/index.json`.
-3. L'application récupère le nouveau catalogue au lancement suivant.
+3. L'application récupère le nouveau catalogue au lancement, puis toutes les 6 heures.
 
 ## Structure
 

@@ -322,3 +322,15 @@ uninstall: True | reste: False | desktop: False
   langue, catalogue/plugins) ; fenêtre 16:9 adaptée à l'écran.
 - Reste à valider sur Fedora : rendu des grilles et des popovers, installation réelle
   AppImage/Flatpak, migration du catalogue par le workflow.
+
+## Journal de bord — 2026-12-18 (catalogue)
+
+- Catalogue et plugins : actualisation automatique au lancement puis toutes les
+  6 heures (minuterie GLib) ; le workflow « Sync assets » tourne aussi toutes les
+  6 heures.
+- Section Catalogue (Accueil → Mises à jour et Manager) : version du catalogue
+  (`AAAA.MM.JJ-HHMM`), date de synchronisation, état (à jour / hors ligne),
+  dernière vérification et catalogue de secours (version précédente).
+- `catalog.py` : copie de secours `catalog-backup.json`, écrasement atomique du
+  cache, horodatage `checked_at`.
+- Wiki : page « Catalogue et mises à jour » (FR + EN).

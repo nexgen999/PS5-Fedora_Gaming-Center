@@ -243,6 +243,7 @@ Respect des normes XDG, **aucun privilège root** pour installer un émulateur :
 | Métadonnées d'installation | `~/.local/share/emu-center/apps/<id>/install.json` |
 | Plugins mis en cache | `~/.local/share/emu-center/plugins/` |
 | Catalogue mis en cache | `~/.local/share/emu-center/cache/catalog.json` |
+| Catalogue de secours (version précédente) | `~/.local/share/emu-center/cache/catalog-backup.json` |
 | Configuration | `~/.config/emu-center/config.json` |
 | Journal / état | `~/.local/state/emu-center/logs/` |
 | Raccourcis créés | `~/.local/share/applications/emu-center-<id>.desktop` |
@@ -477,7 +478,7 @@ Le catalogue **ne remplace jamais** un plugin et ne contient aucune logique.
 
 ### 7.3 Workflow `sync-assets.yml`
 
-Déclencheurs : `schedule` (tous les jours à 04:00 UTC), `workflow_dispatch`
+Déclencheurs : `schedule` (toutes les 6 heures : 00:00, 06:00, 12:00 et 18:00 UTC), `workflow_dispatch`
 (entrées `only`, `dry_run`, `force`), et `push` sur `plugins/**` (validation +
 sync ciblée).
 

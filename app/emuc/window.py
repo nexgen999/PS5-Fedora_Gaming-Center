@@ -66,12 +66,15 @@ class MainWindow(Adw.ApplicationWindow):
         self.journal = Journal()
         self.plugins = plugins_module.load()
         self.catalog = catalog_module.load()
+        self.catalog_backup = catalog_module.load_backup()
         self.app_update = updater.AppUpdate()
         self.busy = False
         self.active_section = "home"
         self.sidebar_rows: dict[str, Adw.ActionRow] = {}
         self.log_window = None
         self._auto_update_version = ""
+        self._catalog_timer = 0
+        self._catalog_sync_running = False
 
         self.spinner = Gtk.Spinner(valign=Gtk.Align.CENTER)
         self.overlay = Adw.ToastOverlay()
@@ -90,8 +93,9 @@ class MainWindow(Adw.ApplicationWindow):
         self.set_content(self.overlay)
 
         self._select_section("home")
-        if self.config.get("check_updates", True):
-            self.start_background_checks()
+        # Le catalogue et les plugins se synchronisent toujours au lancement.
+        self.start_background_checks()
+        self.connect("close-request", self._on_window_close)
 
     # ------------------------------------------------------------------ sidebar
 
@@ -421,7 +425,12 @@ class MainWindow(Adw.ApplicationWindow):
             self.catalog = catalog_module.refresh(journal)
             return True, T("manager.catalog_refreshed")
 
-        self.run_task(T("manager.refresh_catalog"), task, lambda *_: self.refresh_section())
+        def after(ok: bool, _message: str) -> None:
+            if ok:
+                self._apply_catalog(self.catalog)
+            self.refresh_section()
+
+        self.run_task(T("manager.refresh_catalog"), task, after)
 
     def refresh_plugins(self) -> None:
         def task(journal):
@@ -430,18 +439,64 @@ class MainWindow(Adw.ApplicationWindow):
 
         self.run_task(T("manager.refresh_plugins"), task, lambda *_: self.refresh_section())
 
+    def _apply_catalog(self, catalog) -> None:
+        """Adopte le catalogue actualisé et relit sa copie de secours."""
+        self.catalog = catalog
+        self.catalog_backup = catalog_module.load_backup()
+
+    def _on_window_close(self, *_args) -> bool:
+        if self._catalog_timer:
+            GLib.source_remove(self._catalog_timer)
+            self._catalog_timer = 0
+        return False
+
     def start_background_checks(self) -> None:
+        """Synchronise catalogue et plugins au lancement, puis toutes les 6 h."""
+        check_app = bool(self.config.get("check_updates", True))
+
         def worker() -> None:
-            try:
-                self.catalog = catalog_module.refresh(self.journal)
-                plugins_module.refresh(self.journal)
-                self.app_update = updater.check(self.journal)
-            finally:
-                GLib.idle_add(self.refresh_section)
-            if self.app_update.available and self.config.get("auto_update", True):
-                GLib.idle_add(self._auto_update_once)
+            catalog = catalog_module.refresh(self.journal)
+            plugins_module.refresh(self.journal)
+            app_update = updater.check(self.journal) if check_app else None
+            GLib.idle_add(self._finish_background_checks, catalog, app_update)
 
         threading.Thread(target=worker, daemon=True).start()
+        if not self._catalog_timer:
+            self._catalog_timer = GLib.timeout_add_seconds(
+                catalog_module.REFRESH_INTERVAL, self._on_catalog_timer
+            )
+
+    def _finish_background_checks(self, catalog, app_update) -> bool:
+        self._apply_catalog(catalog)
+        if app_update is not None:
+            self.app_update = app_update
+        self.refresh_section()
+        if self.app_update.available and self.config.get("auto_update", True):
+            self._auto_update_once()
+        return False
+
+    def _on_catalog_timer(self) -> bool:
+        """Toutes les 6 heures : actualisation silencieuse en arrière-plan."""
+        self._sync_catalogs_in_background()
+        return True
+
+    def _sync_catalogs_in_background(self) -> None:
+        if self._catalog_sync_running:
+            return
+        self._catalog_sync_running = True
+
+        def worker() -> None:
+            catalog = catalog_module.refresh(self.journal)
+            plugins_module.refresh(self.journal)
+            GLib.idle_add(self._finish_catalog_sync, catalog)
+
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _finish_catalog_sync(self, catalog) -> bool:
+        self._catalog_sync_running = False
+        self._apply_catalog(catalog)
+        self.refresh_section()
+        return False
 
     def _auto_update_once(self) -> bool:
         """Une seule mise à jour automatique par version et par session."""

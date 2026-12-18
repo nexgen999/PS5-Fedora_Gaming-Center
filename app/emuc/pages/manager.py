@@ -57,13 +57,7 @@ def build(window) -> Adw.NavigationPage:
     page.add(app_group)
 
     catalog_group = common.group(T("manager.catalog"), T("manager.catalog_sub"))
-    catalog_group.add(
-        common.row(
-            T("manager.catalog_date"),
-            common.human_date(window.catalog.generated_at),
-            "view-refresh-symbolic",
-        )
-    )
+    common.fill_catalog_group(window, catalog_group)
     refresh_row = common.row(T("manager.refresh_catalog"), T("manager.refresh_catalog_sub"), "view-refresh-symbolic")
     refresh_row.add_suffix(common.text_button(T("action.refresh"), window.refresh_catalog))
     catalog_group.add(refresh_row)

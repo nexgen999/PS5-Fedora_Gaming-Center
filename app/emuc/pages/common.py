@@ -190,6 +190,68 @@ def human_date(value: str | None) -> str:
     return parsed.strftime("%d/%m/%Y %H:%M")
 
 
+def catalog_version_text(catalog) -> str:
+    """Version compacte du catalogue et nombre d'entrées."""
+    if catalog is None or not catalog.entries:
+        return T("manager.catalog_never")
+    version = catalog.catalog_version or T("manager.catalog_never")
+    return T("manager.catalog_version_value", version=version, count=len(catalog.entries))
+
+
+def catalog_state(catalog) -> tuple[str, str]:
+    """(libellé, icône) de l'état du catalogue par rapport au dépôt."""
+    origin = getattr(catalog, "origin", "")
+    if origin == "remote":
+        return T("manager.catalog_synced"), "emblem-ok-symbolic"
+    if origin == "cache":
+        return T("manager.catalog_offline"), "dialog-warning-symbolic"
+    if origin == "bundled":
+        return T("manager.catalog_bundled"), "dialog-information-symbolic"
+    return T("manager.catalog_missing"), "dialog-warning-symbolic"
+
+
+def fill_catalog_group(window, container) -> None:
+    """Lignes d'état : version du catalogue, date, état et catalogue de secours."""
+    catalog = window.catalog
+    container.add(
+        row(
+            T("manager.catalog_version"),
+            catalog_version_text(catalog),
+            "emblem-documents-symbolic",
+        )
+    )
+    container.add(
+        row(
+            T("manager.catalog_date"),
+            human_date(catalog.generated_at),
+            "document-open-recent-symbolic",
+        )
+    )
+    state_text, state_icon = catalog_state(catalog)
+    container.add(row(T("detail.state"), state_text, state_icon))
+    checked = (
+        human_date(catalog.checked_at)
+        if catalog.checked_at
+        else T("manager.catalog_checked_never")
+    )
+    container.add(
+        row(T("manager.catalog_checked"), checked, "document-open-recent-symbolic")
+    )
+    backup = getattr(window, "catalog_backup", None)
+    if backup is not None and backup.entries:
+        backup_text = T(
+            "manager.catalog_backup_value",
+            version=backup.catalog_version or "—",
+            date=human_date(backup.generated_at),
+            count=len(backup.entries),
+        )
+    else:
+        backup_text = T("manager.catalog_backup_none")
+    container.add(
+        row(T("manager.catalog_backup"), backup_text, "folder-recent-symbolic")
+    )
+
+
 def open_url(url: str) -> None:
     if not url:
         return

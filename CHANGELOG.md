@@ -3,6 +3,21 @@
 Toutes les versions notables de **PS5 Fedora - Gaming Center**.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.3.19] - 2026-12-18
+
+### Ajouté
+
+- Catalogue : version du catalogue, date de dernière synchronisation,
+  dernière vérification et état (à jour ou hors ligne).
+- Catalogue de secours : la version précédente est conservée et affichée.
+
+### Modifié
+
+- Le catalogue et les plugins s'actualisent automatiquement au lancement de
+  l'application, puis toutes les 6 heures.
+- Le workflow « Sync assets » tourne toutes les 6 heures au lieu d'une fois
+  par jour.
+
 ## [0.3.18] - 2026-12-14
 
 ### Ajouté

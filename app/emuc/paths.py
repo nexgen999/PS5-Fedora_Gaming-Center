@@ -57,6 +57,7 @@ ADDONS_DIR = DATA_HOME / "addons"
 LOG_DIR = STATE_HOME / "logs"
 CONFIG_FILE = CONFIG_HOME / "config.json"
 CATALOG_CACHE = CACHE_DIR / "catalog.json"
+CATALOG_BACKUP = CACHE_DIR / "catalog-backup.json"
 
 RAW_BASE = f"https://raw.githubusercontent.com/{REPO_SLUG}/{BRANCH}"
 DEFAULT_CATALOG_URL = f"{RAW_BASE}/catalog/index.json"
