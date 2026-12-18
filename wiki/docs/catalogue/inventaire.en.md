@@ -100,7 +100,7 @@ A `—` means the source does not exist for this entry. The version comes from `
 | --- | --- | --- | --- | :---: | :---: | :---: | :---: |
 | **xemu**<br><small>Original Xbox emulator.</small> | Xbox | AppImage | `v0.8.141` | [Flathub](https://flathub.org/apps/app.xemu.xemu) | [GitHub](https://github.com/xemu-project/xemu) | [18 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xemu-0.8.141-x86_64.AppImage) | ✅ |
 | **xbased**<br><small>Original Xbox emulator written in C++, with a modern interface.</small> | Xbox | AppImage | `v1.3.9` | — | [GitHub](https://github.com/crazyriddler/xbased) | [11 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xbased-1.3.9-x86_64.AppImage) | ✅ |
-| **Xenia Edge**<br><small>Xbox 360 emulator (Edge branch, dated builds).</small> | Xbox 360 | AppImage | `20261218.1-2026-12-18` | — | [GitHub](https://github.com/has207/xenia-edge) | [33 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_edge_20261218.1_linux.AppImage) | ✅ |
+| **Xenia Edge**<br><small>Xbox 360 emulator (Edge branch, dated builds).</small> | Xbox 360 | AppImage | `20261218.2-2026-12-18` | — | [GitHub](https://github.com/has207/xenia-edge) | [33 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_edge_20261218.2_linux.AppImage) | ✅ |
 | **Xenia Canary**<br><small>Xbox 360 emulator (Canary branch, per-commit builds).</small> | Xbox 360 | AppImage | `912a647-2026-12-16` | — | [GitHub](https://github.com/xenia-canary/xenia-canary) | [17 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_canary_linux.AppImage) | ✅ |
 
 ## Arcade
