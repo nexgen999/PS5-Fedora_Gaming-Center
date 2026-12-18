@@ -119,6 +119,18 @@ class Plugin:
         block = self.data.get("exec")
         return str(block.get("flatpak_id") or "") if isinstance(block, dict) else ""
 
+    @property
+    def flatpak_remote(self) -> str:
+        """Dépôt Flatpak alternatif (ex. flatpark) ; vide = Flathub."""
+        block = self.data.get("exec")
+        return str(block.get("flatpak_remote") or "") if isinstance(block, dict) else ""
+
+    @property
+    def flatpak_remote_url(self) -> str:
+        """URL du fichier .flatpakrepo du dépôt alternatif."""
+        block = self.data.get("exec")
+        return str(block.get("flatpak_remote_url") or "") if isinstance(block, dict) else ""
+
     def dir_path(self, key: str) -> Path | None:
         return paths.expand(self.dirs.get(key))
 

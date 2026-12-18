@@ -402,7 +402,17 @@ def install_choices(window, plugin) -> list[InstallChoice]:
                 )
             )
     if plugin.flatpak_id:
-        flatpak_version = window.catalog.version(plugin.id) or T("download.version_flathub")
+        remote = plugin.flatpak_remote
+        if remote:
+            # Dépôt Flatpak alternatif (ex. FlatPark) : version du catalogue
+            # ou rien, la source affichée est le nom du dépôt.
+            flatpak_version = window.catalog.version(plugin.id) or T(
+                "download.version_flatpak_remote"
+            )
+            flatpak_source = T("download.source.remote", name=remote[:1].upper() + remote[1:])
+        else:
+            flatpak_version = window.catalog.version(plugin.id) or T("download.version_flathub")
+            flatpak_source = T("download.source.flathub")
         choices.append(
             InstallChoice(
                 "flatpak",
@@ -410,7 +420,7 @@ def install_choices(window, plugin) -> list[InstallChoice]:
                 "mirror",
                 T("format.flatpak"),
                 flatpak_version,
-                T("download.source.flathub"),
+                flatpak_source,
             )
         )
     return choices

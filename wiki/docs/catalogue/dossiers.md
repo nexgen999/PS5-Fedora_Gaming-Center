@@ -167,6 +167,7 @@ Dans Gaming Center, ouvrez la fiche de l'application : chaque dossier a un bouto
 | <img src="../../assets/icons/goverlay-nightly-rpm.png" width="28" alt=""> | **Goverlay (nightly, RPM)** | <code>~/.local/share/emu-center/apps/goverlay-nightly-rpm/</code> | <code>~/.config/goverlay</code> | <code>~/.config/MangoHud</code> | — |
 | <img src="../../assets/icons/goverlay-rpm.png" width="28" alt=""> | **Goverlay (RPM)** | <code>~/.local/share/emu-center/apps/goverlay-rpm/</code> | <code>~/.config/goverlay</code> | <code>~/.config/MangoHud</code> | — |
 | <img src="../../assets/icons/heroic.png" width="28" alt=""> | **Heroic** | <code>~/.local/share/emu-center/apps/heroic/</code><br><small><code>Heroic.AppImage</code></small> | <code>~/.config/heroic</code> | — | — |
+| <img src="../../assets/icons/hydra.png" width="28" alt=""> | **Hydra Launcher** | <code>~/.local/share/emu-center/apps/hydra/</code><br><small><code>Hydra.AppImage</code></small> | — | — | — |
 | <img src="../../assets/icons/itch.png" width="28" alt=""> | **itch** | Flatpak<br><small><code>io.itch.itch</code></small> | <code>~/.var/app/io.itch.itch</code> | — | — |
 | <img src="../../assets/icons/lutris.png" width="28" alt=""> | **Lutris** | <code>~/.local/share/emu-center/apps/lutris/</code><br><small><code>Lutris.AppImage</code></small> | <code>~/.config/lutris</code> | — | — |
 | <img src="../../assets/icons/mango.png" width="28" alt=""> | **Mango** | <code>~/.local/share/emu-center/apps/mango/</code><br><small><code>Mango.AppImage</code></small> | — | — | — |
@@ -206,6 +207,7 @@ Pour ces applications, aucun dossier n'est renseigné : le bouton « Ouvrir le d
 - <img src="../../assets/icons/game-format-converter.png" width="28" alt=""> **Game Format Converter**
 - <img src="../../assets/icons/gearsystem.png" width="28" alt=""> **Gearsystem**
 - <img src="../../assets/icons/hollycast.png" width="28" alt=""> **Hollycast**
+- <img src="../../assets/icons/hydra.png" width="28" alt=""> **Hydra Launcher**
 - <img src="../../assets/icons/mango.png" width="28" alt=""> **Mango**
 - <img src="../../assets/icons/nsw-home.png" width="28" alt=""> **NSW-Home**
 - <img src="../../assets/icons/openemux.png" width="28" alt=""> **OpenEmuX**

@@ -139,6 +139,16 @@ def load_sources() -> tuple[dict, list[dict]]:
             )
         if app.get("url") and not app.get("version") and not app.get("rolling"):
             sys.exit(f"sources.yml : `version` obligatoire avec `url` pour {app_id}")
+        if app.get("flatpak_remote") and not app.get("flatpak_remote_url"):
+            sys.exit(
+                f"sources.yml : `flatpak_remote_url` obligatoire avec "
+                f"`flatpak_remote` pour {app_id}"
+            )
+        if app.get("flatpak_remote_url") and not app.get("flatpak_remote"):
+            sys.exit(
+                f"sources.yml : `flatpak_remote` obligatoire avec "
+                f"`flatpak_remote_url` pour {app_id}"
+            )
         if kind == "bios" and app.get("repo"):
             log(f"⚠ {app_id} : kind=bios, le champ repo est ignoré")
             app["repo"] = None
@@ -152,6 +162,15 @@ def plugin_payload(app: dict, defaults: dict) -> dict:
     dirs = app.get("dirs") or {}
     bios = app.get("bios")
     hooks = app.get("hooks") or {}
+    exec_block: dict = {
+        "flatpak_id": app.get("flatpak_id"),
+        "command": app.get("command"),
+    }
+    # Dépôt Flatpak alternatif : clés émises seulement s'il est déclaré, pour
+    # ne pas changer la version des autres plugins.
+    if app.get("flatpak_remote"):
+        exec_block["flatpak_remote"] = app.get("flatpak_remote")
+        exec_block["flatpak_remote_url"] = app.get("flatpak_remote_url")
     payload = {
         "schema": 1,
         "id": app["id"],
@@ -188,10 +207,7 @@ def plugin_payload(app: dict, defaults: dict) -> dict:
             "launch_args": app.get("launch_args") or [],
             "extract": extract if isinstance(extract, dict) else None,
         },
-        "exec": {
-            "flatpak_id": app.get("flatpak_id"),
-            "command": app.get("command"),
-        },
+        "exec": exec_block,
         "dirs": {
             "config": dirs.get("config"),
             "data": dirs.get("data"),

@@ -41,7 +41,7 @@ PCAPP_GROUPS: list[tuple[str, str, tuple[str, ...]]] = [
         "pcapps.frontends",
         ("universe", "lutris", "heroic", "fightcade", "quiver", "recomplauncher", "mango"),
     ),
-    ("launchers", "pcapps.launchers", ("steam", "epic-games", "itch", "minigalaxy")),
+    ("launchers", "pcapps.launchers", ("steam", "epic-games", "hydra", "itch", "minigalaxy")),
     ("proton", "pcapps.proton", ("protonup-qt", "protonplus")),
 ]
 PCAPP_OTHERS_KEY = "pcapps.others"

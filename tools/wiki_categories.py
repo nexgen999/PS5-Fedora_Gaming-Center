@@ -41,6 +41,7 @@ FRONTENDS_PC = [
 LAUNCHERS = [
     "steam",
     "epic-games",
+    "hydra",
     "minigalaxy",
     "itch",
     "sober",
@@ -98,7 +99,12 @@ def formats(app: dict) -> str:
 
     flatpak_id = app.get("flatpak_id")
     if flatpak_id:
-        link = f"[Flatpak](https://flathub.org/apps/{flatpak_id})"
+        remote = str(app.get("flatpak_remote") or "").strip()
+        if remote:
+            # Dépôt Flatpak alternatif (ex. FlatPark), pas de fiche Flathub.
+            link = f"Flatpak ({remote[:1].upper() + remote[1:]})"
+        else:
+            link = f"[Flatpak](https://flathub.org/apps/{flatpak_id})"
         if mode == "flatpak":
             parts[0] = link
         else:

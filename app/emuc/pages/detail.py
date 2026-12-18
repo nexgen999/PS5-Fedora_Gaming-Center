@@ -194,8 +194,11 @@ def build_info(window, plugin) -> Adw.NavigationPage:
     technical = common.group(T("detail.technical"))
     technical.add(common.row(T("detail.mode"), plugin.mode))
     if plugin.flatpak_id:
+        flatpak_label = plugin.flatpak_id
+        if plugin.flatpak_remote:
+            flatpak_label = f"{flatpak_label} ({plugin.flatpak_remote})"
         technical.add(
-            common.row(T("detail.flatpak"), plugin.flatpak_id, "system-software-install-symbolic")
+            common.row(T("detail.flatpak"), flatpak_label, "system-software-install-symbolic")
         )
     technical.add(common.row(T("detail.plugin_version"), plugin.version or "—"))
     manifest = installer.read_manifest(plugin.id) or {}

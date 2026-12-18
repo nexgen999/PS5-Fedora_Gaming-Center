@@ -29,11 +29,11 @@ A `—` means the source does not exist for this entry. The version comes from `
 | Arcade | 4 | 3 | 2 | 0 |
 | Multi-system | 3 | 1 | 3 | 0 |
 | Front-ends | 13 | 8 | 4 | 0 |
-| PC / Gaming | 23 | 10 | 16 | 0 |
+| PC / Gaming | 24 | 10 | 17 | 0 |
 | Utilities | 12 | 6 | 5 | 3 |
 | BIOS | 3 | 0 | 0 | 3 |
 | Other | 8 | 0 | 8 | 0 |
-| **Total** | **115** | **61** | **65** | **6** |
+| **Total** | **116** | **61** | **66** | **6** |
 
 ## Sony
 
@@ -147,6 +147,7 @@ A `—` means the source does not exist for this entry. The version comes from `
 | **Epic Games Store**<br><small>Epic Games store and launcher.</small> | — | Flatpak | `—` | [Flathub](https://flathub.org/apps/com.epicgames.EpicGamesLauncher) | [Site](https://store.epicgames.com/) | — | ✅ |
 | **Heroic**<br><small>Launcher for Epic, GOG and Amazon games.</small> | — | AppImage | `v3.0.0-beta.3` | [Flathub](https://flathub.org/apps/com.heroicgameslauncher.hgl) | [GitHub](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher) | [164 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Heroic-3.0.0-beta.3-linux-x86_64.AppImage) | ✅ |
 | **Lutris**<br><small>Video game preservation platform for Linux.</small> | — | AppImage | `v0.5.23` | [Flathub](https://flathub.org/apps/net.lutris.Lutris) | [GitHub](https://github.com/lutris/lutris) | [138 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Lutris-0.5.23-x86_64.AppImage) | ✅ |
+| **Hydra Launcher**<br><small>PC game launcher: catalog, downloads, library and game management.</small> | — | AppImage | `—` | Flatpark | [GitHub](https://github.com/hydralauncher/hydra) | — | ✅ |
 | **Universe**<br><small>Controller-first Linux game launcher: Steam, GOG, Epic, itch.io and emulators.</small> | — | Archive (archive) | `v0.0.20` | — | [GitHub](https://github.com/ilyasturki/universe) | [53 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/universe-x86_64-linux.tar.gz) | ✅ |
 | **Quiver Launcher**<br><small>Launcher for PC ports, recomps and recreations of console games, with a community catalog.</small> | — | AppImage | `v4.3.0` | — | [GitHub](https://github.com/QuiverLauncher/quiver-launcher) | [208 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/QuiverLauncher_4.3.0_amd64.AppImage) | ✅ |
 | **RecompLauncher**<br><small>PC recomp launcher: finds, installs, updates and plays native ports of console games.</small> | — | AppImage | `v0.95.0-beta.2` | — | [GitHub](https://github.com/elripalda/RecompLauncher) | [104 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RecompLauncher_0.95.0-beta.2_amd64.AppImage) | ✅ |
@@ -207,7 +208,7 @@ A `—` means the source does not exist for this entry. The version comes from `
 
 ## What is missing
 
-- **54 entries** have no mirrored file. Most of them install from Flathub only, or use a direct link.
+- **55 entries** have no mirrored file. Most of them install from Flathub only, or use a direct link.
 - **6 entries** have no icon.
 
 ### Entries without a mirrored file
@@ -223,6 +224,7 @@ A `—` means the source does not exist for this entry. The version comes from `
 | Firmware PlayStation 3 | BIOS page | No asset found |
 | Steam | Flatpak | Flatpak only |
 | Epic Games Store | Flatpak | Flatpak only |
+| Hydra Launcher | AppImage | No asset found |
 | Bottles | Flatpak | Flatpak only |
 | Minigalaxy | Flatpak | Flatpak only |
 | itch | Flatpak | Flatpak only |

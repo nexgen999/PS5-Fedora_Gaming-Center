@@ -57,6 +57,8 @@
       "additionalProperties": false,
       "properties": {
         "flatpak_id": { "type": ["string", "null"] },
+        "flatpak_remote": { "type": ["string", "null"] },
+        "flatpak_remote_url": { "type": ["string", "null"] },
         "command": { "type": ["string", "null"] }
       }
     },

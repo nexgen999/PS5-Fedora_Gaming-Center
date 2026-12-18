@@ -352,6 +352,8 @@ générés, jamais édités à la main.
 
   "exec": {                          // uniquement mode=flatpak|external
     "flatpak_id": null,
+    "flatpak_remote": null,          // dépôt Flatpak alternatif (ex. flatpark)
+    "flatpak_remote_url": null,      // son fichier .flatpakrepo
     "command": null
   },
 

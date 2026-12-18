@@ -60,6 +60,11 @@
 #  flatpak_id : identifiant Flathub si l'application y est publiée. L'app
 #  propose alors AppImage (prioritaire) ET Flatpak. Vérifiez l'identifiant sur
 #  https://flathub.org avant de l'ajouter ; absent = pas de Flatpak.
+#
+#  flatpak_remote + flatpak_remote_url : dépôt Flatpak alternatif, hors
+#  Flathub (ex. FlatPark : https://dl.flatpark.org/flatpark.flatpakrepo).
+#  L'app ajoute le dépôt pour l'utilisateur puis installe `flatpak_id` depuis
+#  ce dépôt. Les deux champs vont ensemble.
 # =============================================================================
 
 version: 1
@@ -2038,6 +2043,40 @@ apps:
         label_en: "GitHub releases"
         url: https://github.com/lutris/lutris/releases
     dirs: {config: "~/.config/lutris", data: null, bios: null}
+
+  - id: hydra
+    name: Hydra Launcher
+    kind: pcapp
+    category: pcapp
+    systems: []
+    description: "Launcher de jeux PC : catalogue, téléchargements, bibliothèque et gestion de ses jeux."
+    description_en: "PC game launcher: catalog, downloads, library and game management."
+    publisher: Hydra Launcher
+    homepage: https://hydralauncher.gg/
+    repo: hydralauncher/hydra
+    license: MIT
+    flatpak_id: gg.hydralauncher.Hydra
+    # Flatpak communautaire, publié sur le dépôt FlatPark et pas sur Flathub.
+    # Gaming Center ajoute le dépôt puis installe l'application.
+    flatpak_remote: flatpark
+    flatpak_remote_url: https://dl.flatpark.org/flatpark.flatpakrepo
+    # AppImage x86_64 des releases GitHub (Hydra 5, application native).
+    asset_pattern: 'Hydra-.*-x86_64\.AppImage$'
+    mode: appimage
+    binary_name: Hydra.AppImage
+    desktop_categories: "Game;"
+    mirror: true
+    links:
+      - label: "Site officiel"
+        label_en: "Official site"
+        url: https://hydralauncher.gg/
+      - label: "Releases GitHub"
+        label_en: "GitHub releases"
+        url: https://github.com/hydralauncher/hydra/releases
+      - label: "Flatpak FlatPark"
+        label_en: "FlatPark Flatpak"
+        url: https://flatpark.org/apps/gg.hydralauncher.Hydra/
+    dirs: {config: null, data: null, bios: null}
 
   - id: universe
     name: Universe

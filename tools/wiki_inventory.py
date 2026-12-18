@@ -112,7 +112,11 @@ def size_mb(size: int | None) -> str:
 def cells(app: dict, cat: dict | None) -> dict[str, str]:
     flatpak = NO
     if app.get("flatpak_id"):
-        flatpak = f"[Flathub](https://flathub.org/apps/{app['flatpak_id']})"
+        remote = str(app.get("flatpak_remote") or "").strip()
+        if remote:
+            flatpak = remote[:1].upper() + remote[1:]
+        else:
+            flatpak = f"[Flathub](https://flathub.org/apps/{app['flatpak_id']})"
 
     upstream = NO
     if app.get("repo"):

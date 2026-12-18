@@ -28,6 +28,9 @@ ICONS = {
 }
 
 
+FLATHUB_REPO = "https://dl.flathub.org/repo/flathub.flatpakrepo"
+
+
 class InstallError(RuntimeError):
     """Erreur d'installation avec un message destiné à l'utilisateur."""
 
@@ -432,7 +435,36 @@ def _install_flatpak(plugin: Plugin, journal) -> InstallResult:
     journal.emit(
         _L(f"Installation Flatpak : {flatpak_id}", f"Flatpak install: {flatpak_id}")
     )
-    code = journal.run(["flatpak", "install", "--user", "-y", flatpak_id])
+    remote = plugin.flatpak_remote
+    if remote and plugin.flatpak_remote_url:
+        # Dépôt Flatpak alternatif (ex. FlatPark) : on l'ajoute pour
+        # l'utilisateur, avec Flathub pour les runtimes (GNOME, etc.).
+        journal.emit(
+            _L(f"Ajout du dépôt Flatpak « {remote} »…", f"Adding Flatpak remote \"{remote}\"…")
+        )
+        code = journal.run(
+            ["flatpak", "remote-add", "--user", "--if-not-exists", remote, plugin.flatpak_remote_url]
+        )
+        if code:
+            raise InstallError(
+                _L(
+                    f"Impossible d'ajouter le dépôt Flatpak « {remote} ».",
+                    f"Cannot add the Flatpak remote \"{remote}\".",
+                )
+            )
+        journal.run(
+            [
+                "flatpak",
+                "remote-add",
+                "--user",
+                "--if-not-exists",
+                "flathub",
+                FLATHUB_REPO,
+            ]
+        )
+        code = journal.run(["flatpak", "install", "--user", "-y", remote, flatpak_id])
+    else:
+        code = journal.run(["flatpak", "install", "--user", "-y", flatpak_id])
     if code:
         raise InstallError(
             _L("L'installation Flatpak a échoué.", "Flatpak installation failed.")

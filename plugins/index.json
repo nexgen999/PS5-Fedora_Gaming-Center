@@ -338,6 +338,13 @@
       "sha256": "013362c2c17fbd54601351db9727e5311610eb17164146dc6f6c37f9db9b50bb"
     },
     {
+      "id": "hydra",
+      "kind": "pcapp",
+      "path": "plugins/pcapps/hydra.json",
+      "plugin_version": "18f0799d0dbd",
+      "sha256": "a0bc0c21e96a0f72b1b3b46b69fbe6b1c6aebd2c9304d7f4d5a4dbf18159c18d"
+    },
+    {
       "id": "itch",
       "kind": "pcapp",
       "path": "plugins/pcapps/itch.json",

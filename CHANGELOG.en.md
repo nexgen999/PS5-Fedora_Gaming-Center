@@ -19,6 +19,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   joins the Sega emulators.
 - Game Format Converter, game image converter (Linux zip archive), in the
   tools, with its icon.
+- Hydra Launcher, PC game launcher (GitHub AppImage, icon from the GitHub
+  account), in the launchers. Its Flatpak comes from the FlatPark remote:
+  Gaming Center adds the remote and then installs the app.
+- Alternate Flatpak remote: `flatpak_remote` and `flatpak_remote_url` fields
+  in sources.yml, and a "Flatpak" choice in app pages.
 
 ## [0.3.20] - 2026-12-18
 

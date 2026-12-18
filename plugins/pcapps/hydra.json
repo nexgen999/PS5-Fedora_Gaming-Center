@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "id": "hydra",
+  "kind": "pcapp",
+  "name": "Hydra Launcher",
+  "publisher": "Hydra Launcher",
+  "description": "Launcher de jeux PC : catalogue, téléchargements, bibliothèque et gestion de ses jeux.",
+  "description_en": "PC game launcher: catalog, downloads, library and game management.",
+  "category": "pcapp",
+  "systems": [],
+  "homepage": "https://hydralauncher.gg/",
+  "repo": "hydralauncher/hydra",
+  "license": "MIT",
+  "icon": null,
+  "mirror": true,
+  "source": {
+    "host": "github.com",
+    "url": null,
+    "version": null
+  },
+  "release": {
+    "asset_pattern": "Hydra-.*-x86_64\\.AppImage$",
+    "include_prerelease": false
+  },
+  "install": {
+    "mode": "appimage",
+    "binary_name": "Hydra.AppImage",
+    "desktop_entry": true,
+    "desktop_categories": "Game;",
+    "launch_args": [],
+    "extract": null
+  },
+  "exec": {
+    "flatpak_id": "gg.hydralauncher.Hydra",
+    "command": null,
+    "flatpak_remote": "flatpark",
+    "flatpak_remote_url": "https://dl.flatpark.org/flatpark.flatpakrepo"
+  },
+  "dirs": {
+    "config": null,
+    "data": null,
+    "bios": null
+  },
+  "bios": null,
+  "hooks": {
+    "post_install": null,
+    "pre_uninstall": null,
+    "update": null
+  },
+  "requires": {
+    "packages": [],
+    "arch": [
+      "x86_64"
+    ]
+  },
+  "links": [
+    {
+      "label": "Site officiel",
+      "label_en": "Official site",
+      "url": "https://hydralauncher.gg/"
+    },
+    {
+      "label": "Releases GitHub",
+      "label_en": "GitHub releases",
+      "url": "https://github.com/hydralauncher/hydra/releases"
+    },
+    {
+      "label": "Flatpak FlatPark",
+      "label_en": "FlatPark Flatpak",
+      "url": "https://flatpark.org/apps/gg.hydralauncher.Hydra/"
+    }
+  ],
+  "plugin_version": "18f0799d0dbd"
+}
