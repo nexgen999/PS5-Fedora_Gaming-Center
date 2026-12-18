@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T17:02:06Z",
+  "generated_at": "2026-12-18T17:37:27Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -1180,25 +1180,25 @@
       ]
     },
     "romsieve": {
-      "version": "v1.6.0",
+      "version": "v1.7.0",
       "naming": 2,
-      "tag": "v1.6.0",
-      "published_at": "2026-12-09T11:44:35Z",
-      "notes_url": "https://github.com/madvintager/RomSieve/releases/tag/v1.6.0",
+      "tag": "v1.7.0",
+      "published_at": "2026-12-18T17:17:23Z",
+      "notes_url": "https://github.com/madvintager/RomSieve/releases/tag/v1.7.0",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "RomSieve-1.6.0-linux-x64.tar.gz",
-          "mirror_file": "RomSieve-1.6.0-linux-x64.tar.gz",
-          "size": 88350822,
-          "sha256": "ebf5c19ee4c4f90c88d06d0b0f1652e189771950c0354dc3598f8ecc06595295",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RomSieve-1.6.0-linux-x64.tar.gz",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/RomSieve-1.6.0-linux-x64.tar.gz",
-          "upstream_url": "https://github.com/madvintager/RomSieve/releases/download/v1.6.0/RomSieve-1.6.0-linux-x64.tar.gz",
-          "mirrored_at": "2026-12-09T20:01:55Z",
+          "file": "RomSieve-1.7.0-linux-x64.tar.gz",
+          "mirror_file": "RomSieve-1.7.0-linux-x64.tar.gz",
+          "size": 88507948,
+          "sha256": "dd06a73fb3c7e704f594c80d0e3559efb00fe6f10d0affa4961e79e251b26423",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RomSieve-1.7.0-linux-x64.tar.gz",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/RomSieve-1.7.0-linux-x64.tar.gz",
+          "upstream_url": "https://github.com/madvintager/RomSieve/releases/download/v1.7.0/RomSieve-1.7.0-linux-x64.tar.gz",
+          "mirrored_at": "2026-12-18T17:37:13Z",
           "mirror_ok": true
         }
       ]
@@ -1415,6 +1415,30 @@
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/goverlay-nightly-rpm-goverlay-2.1.1-x86_64.rpm",
           "upstream_url": "https://github.com/benjamimgois/goverlay/releases/download/2.1.1/goverlay-2.1.1-x86_64.rpm",
           "mirrored_at": "2026-12-17T10:46:33Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "mango": {
+      "version": "v0.8.1",
+      "naming": 2,
+      "tag": "v0.8.1",
+      "published_at": "2026-12-18T04:02:13Z",
+      "notes_url": "https://github.com/therealshulgin/mango/releases/tag/v0.8.1",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "Mango-x86_64.AppImage",
+          "mirror_file": "Mango-x86_64.AppImage",
+          "size": 85707256,
+          "sha256": "a20448128f28e31192c66d05a3ba7e21fea80e55b4dff31fe65fa061efabda92",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Mango-x86_64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Mango-x86_64.AppImage",
+          "upstream_url": "https://github.com/therealshulgin/mango/releases/download/v0.8.1/Mango-x86_64.AppImage",
+          "mirrored_at": "2026-12-18T17:37:25Z",
           "mirror_ok": true
         }
       ]
