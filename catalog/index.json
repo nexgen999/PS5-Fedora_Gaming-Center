@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T17:37:27Z",
+  "generated_at": "2026-12-18T17:44:02Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -1439,6 +1439,30 @@
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Mango-x86_64.AppImage",
           "upstream_url": "https://github.com/therealshulgin/mango/releases/download/v0.8.1/Mango-x86_64.AppImage",
           "mirrored_at": "2026-12-18T17:37:25Z",
+          "mirror_ok": true
+        }
+      ]
+    },
+    "xenia360": {
+      "version": "v0.1.5",
+      "naming": 2,
+      "tag": "v0.1.5",
+      "published_at": "2026-12-17T23:07:08Z",
+      "notes_url": "https://github.com/xenia-360/Xenia360/releases/tag/v0.1.5",
+      "mirror_tag": "latest",
+      "backup_tag": "backup",
+      "frozen": false,
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "xenia360-0.1.5-linux-x86_64.tar.gz",
+          "mirror_file": "xenia360-0.1.5-linux-x86_64.tar.gz",
+          "size": 22761307,
+          "sha256": "b6c34e1e70a5a384aec8a09c58c6d6673f13d5781a4d5074c7ac4637ad57e0c0",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia360-0.1.5-linux-x86_64.tar.gz",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia360-0.1.5-linux-x86_64.tar.gz",
+          "upstream_url": "https://github.com/xenia-360/Xenia360/releases/download/v0.1.5/xenia360-0.1.5-linux-x86_64.tar.gz",
+          "mirrored_at": "2026-12-18T17:43:57Z",
           "mirror_ok": true
         }
       ]
