@@ -28,6 +28,7 @@ from .pages import (  # noqa: E402
     home,
     installed as installed_page,
     journalpage,
+    steam as steam_page,
     updates as updates_page,
 )
 from .sections import KIND_SECTIONS, SECTIONS  # noqa: E402
@@ -186,6 +187,8 @@ class MainWindow(Adw.ApplicationWindow):
             return updates_page.build(self)
         if section_id == "bios":
             return bios.build(self)
+        if section_id == "steam":
+            return steam_page.build(self)
         if section_id == "addons":
             return addons_page.build(self)
         if section_id == "journal":

@@ -21,6 +21,7 @@ SECTIONS: list[Section] = [
     Section("pcapps", "input-gaming-symbolic", "section.pcapps", 2),
     Section("bios", "drive-harddisk-symbolic", "section.bios", 2),
     Section("tools", "applications-utilities-symbolic", "section.tools", 2),
+    Section("steam", "emblem-system-symbolic", "section.steam", 3),
     Section("addons", "application-x-addon-symbolic", "section.addons", 3),
 ]
 

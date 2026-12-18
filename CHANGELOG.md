@@ -3,10 +3,19 @@
 Toutes les versions notables de **PS5 Fedora - Gaming Center**.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
-## [Unreleased]
+## [0.3.21] - 2026-12-18
 
 ### Ajouté
 
+- Onglet « Plugins Steam » dans la barre latérale : Millennium et Decky Loader.
+- Millennium : état d'installation, bouton d'installation par le script
+  officiel (dans un terminal), lien du guide, pages des thèmes
+  (steambrew.app/themes) et des plugins (steambrew.app/plugins). Un
+  avertissement indique que Millennium ne supporte pas Steam en Flatpak.
+- Decky Loader : état, téléchargement de `decky_installer.desktop` depuis
+  GitHub puis lancement avec `gio launch`, script officiel en terminal, et
+  bouton « Ajouter le fix » du wiki (fichier `.cef-enable-remote-debugging`
+  dans chaque dossier Steam + redémarrage de `plugin_loader.service`).
 - Mango, front-end pour les recomps PC de jeux Nintendo (AppImage Linux),
   avec son icône. Il rejoint les front-ends PC.
 - Xenia360, tableau de bord façon Xbox 360 pour l'émulateur Xenia, avec son
