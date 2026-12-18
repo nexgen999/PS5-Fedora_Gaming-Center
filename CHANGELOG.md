@@ -16,6 +16,14 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
   GitHub puis lancement avec `gio launch`, script officiel en terminal, et
   bouton « Ajouter le fix » du wiki (fichier `.cef-enable-remote-debugging`
   dans chaque dossier Steam + redémarrage de `plugin_loader.service`).
+
+### Corrigé
+
+- Hydra : les versions 5.x sont marquées « pré-release » sur GitHub ; la
+  synchro prend maintenant la dernière pré-release, donc l'AppImage GitHub
+  apparaît dans le catalogue (avant, seule la Flatpak était proposée).
+- Decky : sans pkexec, le bouton du fix ouvre un terminal avec la commande
+  exacte du wiki (`mkdir -p … && touch … && sudo systemctl restart …`).
 - Mango, front-end pour les recomps PC de jeux Nintendo (AppImage Linux),
   avec son icône. Il rejoint les front-ends PC.
 - Xenia360, tableau de bord façon Xbox 360 pour l'émulateur Xenia, avec son

@@ -44,6 +44,17 @@ STEAM_FOLDERS = (
 )
 CEF_MARKER = ".cef-enable-remote-debugging"
 PLUGIN_LOADER_UNIT = "plugin_loader.service"
+# Commande du wiki, utilisée en secours quand pkexec n'est pas disponible.
+DECKY_FIX_COMMAND = (
+    "mkdir -p ~/.steam/steam ~/.local/share/Steam "
+    "~/.var/app/com.valvesoftware.Steam/.steam/steam "
+    "~/.var/app/com.valvesoftware.Steam/.local/share/Steam && "
+    "touch ~/.steam/steam/.cef-enable-remote-debugging "
+    "~/.local/share/Steam/.cef-enable-remote-debugging "
+    "~/.var/app/com.valvesoftware.Steam/.steam/steam/.cef-enable-remote-debugging "
+    "~/.var/app/com.valvesoftware.Steam/.local/share/Steam/.cef-enable-remote-debugging && "
+    "sudo systemctl restart plugin_loader.service"
+)
 
 
 def millennium_installed() -> bool:
@@ -176,13 +187,15 @@ def add_decky_fix(journal) -> tuple[bool, str]:
         )
     command = _root_command(["systemctl", "restart", PLUGIN_LOADER_UNIT])
     if command is None:
-        journal.emit(
-            _L(
-                f"Sans pkexec, lance à la main : sudo systemctl restart {PLUGIN_LOADER_UNIT}",
-                f"Without pkexec, run manually: sudo systemctl restart {PLUGIN_LOADER_UNIT}",
-            ),
-            "warning",
-        )
+        # Sans pkexec : la commande exacte du wiki dans un terminal (sudo).
+        started, _script = run_in_terminal(DECKY_FIX_COMMAND + KEEP_OPEN)
+        if started:
+            journal.emit(DECKY_FIX_COMMAND)
+            return True, _L(
+                "Fix Decky lancé dans un terminal (mot de passe demandé).",
+                "Decky fix started in a terminal (asks for your password).",
+            )
+        journal.emit(DECKY_FIX_COMMAND, "warning")
         return False, _L(
             "Fichiers créés. Redémarre le service avec : sudo systemctl restart plugin_loader.service",
             "Files created. Restart the service with: sudo systemctl restart plugin_loader.service",

@@ -341,8 +341,8 @@
       "id": "hydra",
       "kind": "pcapp",
       "path": "plugins/pcapps/hydra.json",
-      "plugin_version": "18f0799d0dbd",
-      "sha256": "a0bc0c21e96a0f72b1b3b46b69fbe6b1c6aebd2c9304d7f4d5a4dbf18159c18d"
+      "plugin_version": "3be5b9a29879",
+      "sha256": "64323aa0322464b4d985791c188f8d02af163d6f42cf2ea1a9328221c0758d99"
     },
     {
       "id": "itch",

@@ -19,8 +19,8 @@
     "version": null
   },
   "release": {
-    "asset_pattern": "Hydra-.*-x86_64\\.AppImage$",
-    "include_prerelease": false
+    "asset_pattern": "x86_64\\.AppImage$",
+    "include_prerelease": true
   },
   "install": {
     "mode": "appimage",
@@ -70,5 +70,5 @@
       "url": "https://flatpark.org/apps/gg.hydralauncher.Hydra/"
     }
   ],
-  "plugin_version": "18f0799d0dbd"
+  "plugin_version": "3be5b9a29879"
 }

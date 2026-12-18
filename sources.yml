@@ -2060,8 +2060,11 @@ apps:
     # Gaming Center ajoute le dépôt puis installe l'application.
     flatpak_remote: flatpark
     flatpak_remote_url: https://dl.flatpark.org/flatpark.flatpakrepo
-    # AppImage x86_64 des releases GitHub (Hydra 5, application native).
-    asset_pattern: 'Hydra-.*-x86_64\.AppImage$'
+    # Hydra 5.x sont marquées « pré-release » sur GitHub : /releases/latest
+    # renvoie encore v4.4.3 (Electron). On inclut donc les pré-releases pour
+    # prendre la dernière Hydra 5 (AppImage x86_64, application native).
+    asset_pattern: 'x86_64\.AppImage$'
+    include_prerelease: true
     mode: appimage
     binary_name: Hydra.AppImage
     desktop_categories: "Game;"
