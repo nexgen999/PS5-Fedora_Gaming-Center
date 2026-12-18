@@ -3,6 +3,15 @@
 Toutes les versions notables de **PS5 Fedora - Gaming Center**.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.3.23] - 2026-12-18
+
+### Modifié
+
+- Section « Plugins Steam » : une grille de tuiles comme les émulateurs et
+  les applications. Chaque plugin (Millennium, Decky Loader) a sa tuile avec
+  son icône, son résumé, ses pastilles et son état ; un clic ouvre sa propre
+  fiche (bandeau, Installation, Liens).
+
 ## [0.3.22] - 2026-12-18
 
 ### Modifié

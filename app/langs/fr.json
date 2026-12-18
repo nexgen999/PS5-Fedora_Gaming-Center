@@ -275,6 +275,7 @@
   "home.hero_sub": "Version {version} — émulateurs, front-ends et jeux PC sous Fedora",
   "home.hero_installed": "{count} application(s) installée(s)",
   "steam.kind": "Plugin Steam",
+  "steam.count": "{count} plugins",
   "steam.github": "GitHub",
   "steam.links": "Liens",
   "steam.millennium": "Millennium",

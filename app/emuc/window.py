@@ -242,6 +242,24 @@ class MainWindow(Adw.ApplicationWindow):
     def open_detail(self, plugin) -> None:
         self.nav.push(detail.build(self, plugin))
 
+    def open_steam(self, app_id: str) -> None:
+        """Ouvre la fiche d'un plugin Steam et rafraîchit la grille au retour."""
+        self.nav.push(steam_page.build_app(self, app_id))
+        if not getattr(self, "_steam_popped_bound", False):
+            self.nav.connect("popped", self._on_nav_popped)
+            self._steam_popped_bound = True
+
+    def _on_nav_popped(self, view, _popped) -> None:
+        if self.active_section != "steam":
+            return
+        if view.get_navigation_stack().get_n_items() <= 1:
+            GLib.idle_add(self._refresh_steam_root)
+
+    def _refresh_steam_root(self) -> bool:
+        if self.active_section == "steam":
+            self._select_section("steam")
+        return False
+
     def open_info(self, plugin) -> None:
         self.nav.push(detail.build_info(self, plugin))
 

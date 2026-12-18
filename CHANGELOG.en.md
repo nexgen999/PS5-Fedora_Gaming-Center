@@ -3,6 +3,14 @@
 All notable versions of **PS5 Fedora - Gaming Center**.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.23] - 2026-12-18
+
+### Changed
+
+- "Steam plugins" section: a tile grid like the emulators and the apps. Each
+  plugin (Millennium, Decky Loader) has its tile with icon, summary, chips and
+  state; a click opens its own page (card, Install, Links).
+
 ## [0.3.22] - 2026-12-18
 
 ### Changed
