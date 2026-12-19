@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-19T03:40:29Z",
+  "generated_at": "2026-12-19T11:25:55Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -724,25 +724,25 @@
       ]
     },
     "xenia-edge": {
-      "version": "20261218.2-2026-12-18",
+      "version": "20261219.1-2026-12-19",
       "naming": 2,
-      "tag": "20261218.2",
-      "published_at": "2026-12-18T10:35:46Z",
-      "notes_url": "https://github.com/has207/xenia-edge/releases/tag/20261218.2",
+      "tag": "20261219.1",
+      "published_at": "2026-12-19T09:20:26Z",
+      "notes_url": "https://github.com/has207/xenia-edge/releases/tag/20261219.1",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "xenia_edge_20261218.2_linux.AppImage",
-          "mirror_file": "xenia_edge_20261218.2_linux.AppImage",
-          "size": 32664056,
-          "sha256": "e090e2bd99c710c602a3300bef47daa447d90f783fe816691256f79c50933a88",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_edge_20261218.2_linux.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia_edge_20261218.2_linux.AppImage",
-          "upstream_url": "https://github.com/has207/xenia-edge/releases/download/20261218.2/xenia_edge_20261218.2_linux.AppImage",
-          "mirrored_at": "2026-12-18T17:01:55Z",
+          "file": "xenia_edge_20261219.1_linux.AppImage",
+          "mirror_file": "xenia_edge_20261219.1_linux.AppImage",
+          "size": 32705016,
+          "sha256": "e0851f43a16681f6fd666b2aee4521314c3c26d4320d30d92e2eb20f5ebe0808",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_edge_20261219.1_linux.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia_edge_20261219.1_linux.AppImage",
+          "upstream_url": "https://github.com/has207/xenia-edge/releases/download/20261219.1/xenia_edge_20261219.1_linux.AppImage",
+          "mirrored_at": "2026-12-19T11:25:44Z",
           "mirror_ok": true
         }
       ]
@@ -1060,25 +1060,25 @@
       ]
     },
     "gearsystem": {
-      "version": "3.9.27",
+      "version": "3.9.28",
       "naming": 2,
-      "tag": "3.9.27",
-      "published_at": "2026-11-29T19:58:32Z",
-      "notes_url": "https://github.com/drhelius/Gearsystem/releases/tag/3.9.27",
+      "tag": "3.9.28",
+      "published_at": "2026-12-19T08:22:59Z",
+      "notes_url": "https://github.com/drhelius/Gearsystem/releases/tag/3.9.28",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "Gearsystem-3.9.27-desktop-ubuntu24.04-x64.zip",
-          "mirror_file": "Gearsystem-3.9.27-desktop-ubuntu24.04-x64.zip",
-          "size": 2000981,
-          "sha256": "ea12ab58bcb79a37ea222607d071a99884b7e922088a98ac1fc99005f9ed0ee7",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Gearsystem-3.9.27-desktop-ubuntu24.04-x64.zip",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Gearsystem-3.9.27-desktop-ubuntu24.04-x64.zip",
-          "upstream_url": "https://github.com/drhelius/Gearsystem/releases/download/3.9.27/Gearsystem-3.9.27-desktop-ubuntu24.04-x64.zip",
-          "mirrored_at": "2026-12-09T20:00:57Z",
+          "file": "Gearsystem-3.9.28-desktop-ubuntu24.04-x64.zip",
+          "mirror_file": "Gearsystem-3.9.28-desktop-ubuntu24.04-x64.zip",
+          "size": 2012592,
+          "sha256": "f3f512b144c2e3b5d55462c3b08223886c3e8b1038e1cfba1fe8794d74095c26",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Gearsystem-3.9.28-desktop-ubuntu24.04-x64.zip",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Gearsystem-3.9.28-desktop-ubuntu24.04-x64.zip",
+          "upstream_url": "https://github.com/drhelius/Gearsystem/releases/download/3.9.28/Gearsystem-3.9.28-desktop-ubuntu24.04-x64.zip",
+          "mirrored_at": "2026-12-19T11:25:29Z",
           "mirror_ok": true
         }
       ]
