@@ -3,6 +3,20 @@
 Toutes les versions notables de **PS5 Fedora - Gaming Center**.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.3.24] - 2026-12-19
+
+### Ajouté
+
+- « Plugins Steam » : tuile LuaTools (Lumen) avec sa fiche : installation via
+  le miroir GitLab (le site salamithecat est bloqué par Cloudflare),
+  installation avec Decky Loader (`--decky`), avertissement Millennium et
+  liens GitLab / Forgejo / site.
+- Bouton « Entretien » sur la page « Plugins Steam » : installation complète
+  (Steam RPM s'il manque + LuaTools + Decky Loader), désinstallation de
+  Millennium, Decky Loader, LuaTools + Lumen ou LuaTools + Lumen + Decky
+  Loader (avec confirmation), relance des services (lumen.service,
+  plugin_loader.service) et redémarrage de Steam par le wrapper SLSsteam.
+
 ## [0.3.23] - 2026-12-18
 
 ### Modifié

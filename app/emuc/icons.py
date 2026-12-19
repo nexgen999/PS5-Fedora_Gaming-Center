@@ -50,7 +50,10 @@ def widget(plugin, size: int = 48) -> Gtk.Widget:
 
 
 def source_key(plugin) -> str:
-    """Source principale d'un logiciel : ``github``, ``flathub``, ``site`` ou ``mirror``."""
+    """Source principale : ``github``, ``gitlab``, ``flathub``, ``site`` ou ``mirror``."""
+    forced = getattr(plugin, "forced_source", None)
+    if forced:
+        return forced
     if plugin.mode == "flatpak":
         return "flathub"
     if plugin.repo:
@@ -83,6 +86,7 @@ def source_widget(plugin, size: int = 14) -> Gtk.Widget | None:
     fallback = {
         "site": "web-browser-symbolic",
         "mirror": "folder-remote-symbolic",
+        "gitlab": "folder-remote-symbolic",
     }.get(source_key(plugin))
     if fallback:
         image = Gtk.Image.new_from_icon_name(fallback)

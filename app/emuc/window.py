@@ -249,6 +249,13 @@ class MainWindow(Adw.ApplicationWindow):
             self.nav.connect("popped", self._on_nav_popped)
             self._steam_popped_bound = True
 
+    def open_steam_maintenance(self) -> None:
+        """Ouvre l'entretien des plugins Steam : installer, désinstaller, relancer."""
+        self.nav.push(steam_page.build_maintenance(self))
+        if not getattr(self, "_steam_popped_bound", False):
+            self.nav.connect("popped", self._on_nav_popped)
+            self._steam_popped_bound = True
+
     def _on_nav_popped(self, view, _popped) -> None:
         if self.active_section != "steam":
             return

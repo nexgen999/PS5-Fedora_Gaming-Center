@@ -27,6 +27,9 @@ DECKY_WIKI = (
     "https://nexgen999.github.io/PS5-Fedora-Wiki/applications/gaming/steam/"
     "addon-decky-loader/installation/"
 )
+LUATOOLS_GITLAB = steam_plugins.LUATOOLS_GITLAB_URL
+LUATOOLS_FORGEJO = steam_plugins.LUATOOLS_FORGEJO_URL
+LUATOOLS_SITE = steam_plugins.LUATOOLS_SITE_URL
 
 
 @dataclass(frozen=True)
@@ -43,10 +46,11 @@ class SteamApp:
     missing_key: str
     install_rows: Callable  # (window, refresh) -> list[Adw.ActionRow]
     link_rows: Callable  # (window, refresh) -> list[Adw.ActionRow]
+    source: str | None = None  # pastille de source (« gitlab »…), sinon GitHub
 
 
 def _shim(app: SteamApp) -> SimpleNamespace:
-    """Objet léger pour l'icône (plugins/icons/<id>.png) et la source GitHub."""
+    """Objet léger pour l'icône (plugins/icons/<id>.png) et la source."""
     return SimpleNamespace(
         id=app.id,
         name=app.name,
@@ -54,6 +58,7 @@ def _shim(app: SteamApp) -> SimpleNamespace:
         repo=app.repo,
         flatpak_id=None,
         homepage=None,
+        forced_source=app.source,
     )
 
 
@@ -86,8 +91,18 @@ def build(window) -> Adw.NavigationPage:
 
     scroller = Gtk.ScrolledWindow(vexpand=True, hexpand=True)
     scroller.set_child(flow)
+    maintenance = Gtk.Button(
+        icon_name="emblem-system-symbolic",
+        tooltip_text=T("steam.maintenance_title"),
+        valign=Gtk.Align.CENTER,
+    )
+    maintenance.add_css_class("flat")
+    maintenance.connect("clicked", lambda *_: window.open_steam_maintenance())
     return common.page(
-        T("section.steam"), scroller, T("steam.count", count=len(STEAM_APPS))
+        T("section.steam"),
+        scroller,
+        T("steam.count", count=len(STEAM_APPS)),
+        end_widgets=[maintenance],
     )
 
 
@@ -124,6 +139,125 @@ def build_app(window, app_id: str) -> Adw.NavigationPage:
     body.append(links_group)
 
     return common.page(app.name, _scrolled(_center(body)), T("steam.kind"))
+
+
+def build_maintenance(window) -> Adw.NavigationPage:
+    """Page « Entretien » : installation complète, désinstallation, relance."""
+    body = _body()
+
+    install_group = common.group(T("steam.maintenance_install_group"))
+    steam_ok = steam_plugins.steam_native_installed()
+    install_group.add(
+        common.row(
+            T(
+                "steam.maintenance_steam_installed"
+                if steam_ok
+                else "steam.maintenance_steam_missing"
+            ),
+            T("steam.maintenance_steam_sub"),
+            "emblem-ok-symbolic" if steam_ok else "dialog-warning-symbolic",
+        )
+    )
+    install_row = common.row(
+        T("steam.maintenance_install_all"),
+        T("steam.maintenance_install_all_sub"),
+        "folder-download-symbolic",
+    )
+    install_row.add_suffix(
+        common.text_button(
+            T("steam.maintenance_install_all_button"),
+            lambda: _run_terminal(
+                window,
+                steam_plugins.STACK_INSTALL,
+                _noop,
+                started_key="steam.maintenance_started",
+            ),
+            suggested=True,
+        )
+    )
+    install_group.add(install_row)
+    body.append(install_group)
+
+    uninstall_group = common.group(T("steam.maintenance_uninstall_group"))
+    for title_key, sub_key, icon, script in (
+        (
+            "steam.maintenance_uninstall_millennium",
+            "steam.maintenance_uninstall_millennium_sub",
+            "applications-graphics-symbolic",
+            steam_plugins.MILLENNIUM_UNINSTALL,
+        ),
+        (
+            "steam.maintenance_uninstall_decky",
+            "steam.maintenance_uninstall_decky_sub",
+            "application-x-addon-symbolic",
+            steam_plugins.DECKY_UNINSTALL,
+        ),
+        (
+            "steam.maintenance_uninstall_luatools",
+            "steam.maintenance_uninstall_luatools_sub",
+            "folder-remote-symbolic",
+            steam_plugins.LUATOOLS_UNINSTALL,
+        ),
+        (
+            "steam.maintenance_uninstall_all",
+            "steam.maintenance_uninstall_all_sub",
+            "edit-delete-symbolic",
+            steam_plugins.LUATOOLS_DECKY_UNINSTALL,
+        ),
+    ):
+        row = common.row(T(title_key), T(sub_key), icon)
+        row.add_suffix(
+            common.text_button(
+                T("steam.maintenance_uninstall_button"),
+                lambda t=title_key, s=script: _confirm_uninstall_script(window, T(t), s),
+                destructive=True,
+            )
+        )
+        uninstall_group.add(row)
+    body.append(uninstall_group)
+
+    restart_group = common.group(T("steam.maintenance_restart_group"))
+    services_row = common.row(
+        T("steam.maintenance_restart_services"),
+        T("steam.maintenance_restart_services_sub"),
+        "view-refresh-symbolic",
+    )
+    services_row.add_suffix(
+        common.text_button(
+            T("steam.maintenance_restart_button"),
+            lambda: _run_terminal(
+                window,
+                steam_plugins.RESTART_SERVICES,
+                _noop,
+                started_key="steam.maintenance_started",
+            ),
+        )
+    )
+    restart_group.add(services_row)
+    steam_row = common.row(
+        T("steam.maintenance_restart_steam"),
+        T("steam.maintenance_restart_steam_sub"),
+        "system-reboot-symbolic",
+    )
+    steam_row.add_suffix(
+        common.text_button(
+            T("steam.maintenance_restart_steam_button"),
+            lambda: _run_terminal(
+                window,
+                steam_plugins.RESTART_STEAM,
+                _noop,
+                started_key="steam.maintenance_started",
+            ),
+        )
+    )
+    restart_group.add(steam_row)
+    body.append(restart_group)
+
+    return common.page(
+        T("steam.maintenance_title"),
+        _scrolled(_center(body)),
+        T("steam.maintenance_subtitle"),
+    )
 
 
 # --------------------------------------------------------------------------- widgets
@@ -278,15 +412,45 @@ def _hero(app: SteamApp, installed: bool) -> Gtk.Widget:
 # --------------------------------------------------------------------------- actions
 
 
-def _run_terminal(window, script: str, refresh) -> None:
-    """Lance un script d'installation dans un terminal (mot de passe possible)."""
+def _noop() -> None:
+    """Rafraîchissement vide pour les actions de la page d'entretien."""
+    return None
+
+
+def _run_terminal(
+    window, script: str, refresh, started_key: str = "steam.terminal_started"
+) -> None:
+    """Lance un script dans un terminal (mot de passe possible)."""
     ok, command = steam_plugins.run_in_terminal(script)
     if ok:
-        window.toast(T("steam.terminal_started"))
+        window.toast(T(started_key))
         refresh()
         return
     window.journal.emit(command)
     window.toast(T("steam.terminal_missing"))
+
+
+def _confirm_uninstall_script(window, name: str, script: str) -> None:
+    """Confirmation avant une désinstallation lancée depuis l'entretien."""
+    dialog = Adw.AlertDialog(
+        heading=T("steam.maintenance_confirm_title", name=name),
+        body=T("steam.maintenance_confirm_body"),
+    )
+    dialog.add_response("cancel", T("action.cancel"))
+    dialog.add_response("run", T("steam.maintenance_uninstall_button"))
+    dialog.set_response_appearance("run", Adw.ResponseAppearance.DESTRUCTIVE)
+    dialog.set_close_response("cancel")
+    dialog.set_default_response("cancel")
+
+    def on_response(_dialog, response: str) -> None:
+        if response != "run":
+            return
+        _run_terminal(
+            window, script, _noop, started_key="steam.maintenance_started"
+        )
+
+    dialog.connect("response", on_response)
+    dialog.present(window)
 
 
 def _millennium(window, refresh) -> None:
@@ -318,6 +482,14 @@ def _decky_fix(window, refresh) -> None:
         return steam_plugins.add_decky_fix(journal)
 
     window.run_task(T("steam.decky_fix"), task, lambda *_: refresh())
+
+
+def _luatools(window, refresh) -> None:
+    _run_terminal(window, steam_plugins.LUATOOLS_INSTALL, refresh)
+
+
+def _luatools_decky(window, refresh) -> None:
+    _run_terminal(window, steam_plugins.LUATOOLS_DECKY_INSTALL, refresh)
 
 
 # --------------------------------------------------------------------------- fiches
@@ -446,6 +618,65 @@ def _decky_link_rows(_window, _refresh) -> list[Adw.ActionRow]:
     ]
 
 
+def _luatools_install_rows(window, refresh) -> list[Adw.ActionRow]:
+    rows: list[Adw.ActionRow] = [
+        common.row(
+            T("steam.luatools_millennium_warning"),
+            T("steam.luatools_millennium_warning_sub"),
+            "dialog-warning-symbolic",
+        )
+    ]
+    install_row = common.row(
+        T("steam.luatools_install"),
+        T("steam.luatools_install_sub"),
+        "folder-download-symbolic",
+    )
+    install_row.add_suffix(
+        common.text_button(
+            T("steam.install"), lambda: _luatools(window, refresh), suggested=True
+        )
+    )
+    rows.append(install_row)
+    decky_row = common.row(
+        T("steam.luatools_decky_install"),
+        T("steam.luatools_decky_install_sub"),
+        "application-x-addon-symbolic",
+    )
+    decky_row.add_suffix(
+        common.text_button(
+            T("steam.install"), lambda: _luatools_decky(window, refresh)
+        )
+    )
+    rows.append(decky_row)
+    return rows
+
+
+def _luatools_link_rows(_window, _refresh) -> list[Adw.ActionRow]:
+    return [
+        common.row(
+            T("steam.luatools_gitlab"),
+            "gitlab.com/rafiekun-lab/luatools-moon",
+            "text-x-generic-symbolic",
+            activatable=True,
+            callback=lambda: common.open_url(LUATOOLS_GITLAB),
+        ),
+        common.row(
+            T("steam.luatools_forgejo"),
+            "git.salamithecat.com/luatools-linux/luatools-linux",
+            "folder-remote-symbolic",
+            activatable=True,
+            callback=lambda: common.open_url(LUATOOLS_FORGEJO),
+        ),
+        common.row(
+            T("steam.luatools_site"),
+            "lua.tools",
+            "web-browser-symbolic",
+            activatable=True,
+            callback=lambda: common.open_url(LUATOOLS_SITE),
+        ),
+    ]
+
+
 STEAM_APPS: tuple[SteamApp, ...] = (
     SteamApp(
         id="millennium",
@@ -470,6 +701,19 @@ STEAM_APPS: tuple[SteamApp, ...] = (
         missing_key="steam.decky_missing",
         install_rows=_decky_install_rows,
         link_rows=_decky_link_rows,
+    ),
+    SteamApp(
+        id="luatools",
+        name="LuaTools (Lumen)",
+        summary_key="steam.luatools_sub",
+        repo="rafiekun-lab/luatools-moon",
+        repo_url=LUATOOLS_GITLAB,
+        installed=steam_plugins.luatools_installed,
+        installed_key="steam.luatools_installed",
+        missing_key="steam.luatools_missing",
+        install_rows=_luatools_install_rows,
+        link_rows=_luatools_link_rows,
+        source="gitlab",
     ),
 )
 

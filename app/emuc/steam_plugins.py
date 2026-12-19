@@ -1,4 +1,4 @@
-"""Plugins Steam : Millennium et Decky Loader (état, installation, fix)."""
+"""Plugins Steam : Millennium, Decky Loader et LuaTools (état, installation, entretien)."""
 
 from __future__ import annotations
 
@@ -20,10 +20,84 @@ DECKY_SCRIPT_URL = (
     "https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/download/"
     "install_release.sh"
 )
+# LuaTools (luatools-moon) : miroir GitLab, car git.salamithecat.com est
+# protégé par Cloudflare (curl reçoit une page « Just a moment… »).
+LUATOOLS_GITLAB_URL = "https://gitlab.com/rafiekun-lab/luatools-moon"
+LUATOOLS_FORGEJO_URL = "https://git.salamithecat.com/luatools-linux/luatools-linux"
+LUATOOLS_SITE_URL = "https://lua.tools"
+LUATOOLS_INSTALL_URL = f"{LUATOOLS_GITLAB_URL}/-/raw/main/install.sh"
+LUATOOLS_UNINSTALL_URL = f"{LUATOOLS_GITLAB_URL}/-/raw/main/uninstall.sh"
+# Désinstalleurs officiels (Millennium garde thèmes et réglages ; Decky garde
+# sa configuration, le stack LuaTools retire ce qu'il a installé).
+MILLENNIUM_UNINSTALL_URL = "https://steambrew.app/uninstall.sh"
+DECKY_UNINSTALL_URL = (
+    "https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/download/"
+    "uninstall.sh"
+)
+# Wrapper SLSsteam : c'est lui qui injecte SLSsteam, Lumen et Decky dans Steam.
+STEAM_WRAPPER = "$HOME/.local/share/SLSsteam/path/steam"
 # Le terminal reste ouvert à la fin pour lire le résultat.
 KEEP_OPEN = '; echo; read -r -p "Press Enter to close…" _'
 MILLENNIUM_INSTALL = f'curl -fsSL "{MILLENNIUM_INSTALL_URL}" | bash{KEEP_OPEN}'
 DECKY_INSTALL = f'curl -L "{DECKY_SCRIPT_URL}" | sh{KEEP_OPEN}'
+MILLENNIUM_UNINSTALL = f'curl -fsSL "{MILLENNIUM_UNINSTALL_URL}" | bash{KEEP_OPEN}'
+DECKY_UNINSTALL = f'curl -L "{DECKY_UNINSTALL_URL}" | sh{KEEP_OPEN}'
+LUATOOLS_INSTALL = f'curl -fsSL "{LUATOOLS_INSTALL_URL}" | bash{KEEP_OPEN}'
+LUATOOLS_DECKY_INSTALL = (
+    f'curl -fsSL "{LUATOOLS_INSTALL_URL}" | bash -s -- --decky{KEEP_OPEN}'
+)
+LUATOOLS_UNINSTALL = f'curl -fsSL "{LUATOOLS_UNINSTALL_URL}" | bash{KEEP_OPEN}'
+LUATOOLS_DECKY_UNINSTALL = (
+    f'curl -fsSL "{LUATOOLS_UNINSTALL_URL}" | bash; '
+    f'curl -L "{DECKY_UNINSTALL_URL}" | sh{KEEP_OPEN}'
+)
+# Installation complète : Steam natif RPM s'il manque, puis slsteam-moon,
+# Lumen, le plugin LuaTools et Decky Loader (option --decky).
+# Millennium est volontairement exclu : il bloque le port CEF 8080 dont Decky
+# et Lumen ont besoin.
+STACK_INSTALL_COMMAND = (
+    "if command -v steam >/dev/null 2>&1; then "
+    "echo 'Steam natif déjà installé.'; "
+    "else echo 'Steam natif absent : installation du paquet RPM…'; "
+    "sudo dnf install -y steam || exit 1; fi; "
+    f'curl -fsSL "{LUATOOLS_INSTALL_URL}" | bash -s -- --decky'
+)
+STACK_INSTALL = f"{STACK_INSTALL_COMMAND}{KEEP_OPEN}"
+# Relance des services : retire l'ancien fichier de port Lumen (resté d'une
+# session précédente), relance Lumen puis Decky (plugin_loader.service).
+RESTART_SERVICES_COMMAND = (
+    'rm -f "$HOME/.local/share/Lumen/cef_port"; '
+    "systemctl --user restart lumen.service 2>/dev/null || "
+    "echo 'lumen.service absent (LuaTools non installé).'; "
+    "if systemctl cat plugin_loader.service >/dev/null 2>&1; then "
+    "sudo systemctl restart plugin_loader.service; "
+    "else echo 'plugin_loader.service absent (Decky Loader non installé).'; fi"
+)
+RESTART_SERVICES = f"{RESTART_SERVICES_COMMAND}{KEEP_OPEN}"
+# Redémarre Steam par le wrapper SLSsteam : fermeture propre, attente, puis
+# relance par le wrapper (injection SLSsteam + Lumen + Decky).
+RESTART_STEAM_COMMAND = (
+    "unset LD_LIBRARY_PATH LD_PRELOAD LD_AUDIT STEAM_RUNTIME_LIBRARY_PATH STEAM_ZENITY; "
+    f'wrapper="{STEAM_WRAPPER}"; '
+    'if [ ! -x "$wrapper" ]; then '
+    "echo 'Wrapper SLSsteam introuvable. Installe LuaTools avant.'; exit 1; fi; "
+    'rm -f "$HOME/.local/share/Lumen/cef_port"; '
+    "if pgrep -x steam >/dev/null 2>&1 || pgrep -x steamwebhelper >/dev/null 2>&1; then "
+    "echo 'Fermeture de Steam…'; "
+    "if command -v steam >/dev/null 2>&1; then steam -shutdown >/dev/null 2>&1 || true; fi; "
+    "i=0; while [ $i -lt 120 ] && "
+    "(pgrep -x steam >/dev/null 2>&1 || pgrep -x steamwebhelper >/dev/null 2>&1); "
+    "do sleep 0.1; i=$((i + 1)); done; "
+    "if pgrep -x steam >/dev/null 2>&1 || pgrep -x steamwebhelper >/dev/null 2>&1; then "
+    "pkill -TERM -x steam 2>/dev/null || true; "
+    "pkill -TERM -x steamwebhelper 2>/dev/null || true; sleep 3; fi; "
+    "if pgrep -x steam >/dev/null 2>&1 || pgrep -x steamwebhelper >/dev/null 2>&1; then "
+    "pkill -KILL -x steam 2>/dev/null || true; "
+    "pkill -KILL -x steamwebhelper 2>/dev/null || true; sleep 1; fi; fi; "
+    "sleep 0.5; echo 'Lancement de Steam par le wrapper SLSsteam…'; "
+    '(setsid nohup "$wrapper" >/dev/null 2>&1 </dev/null &)'
+)
+RESTART_STEAM = f"{RESTART_STEAM_COMMAND}{KEEP_OPEN}"
 
 # Terminaux connus : préfixe qui lance « bash -c <script> » dans une fenêtre.
 TERMINALS = (
@@ -67,6 +141,19 @@ def millennium_installed() -> bool:
 def decky_installed() -> bool:
     """Decky Loader est installé : l'installateur crée ~/homebrew."""
     return (Path.home() / "homebrew").is_dir()
+
+
+def luatools_installed() -> bool:
+    """LuaTools/luatools-moon est installé : Lumen ou le wrapper SLSsteam."""
+    home = Path.home()
+    return (home / ".local/share/Lumen/lumen").is_file() or (
+        home / ".local/share/SLSsteam/path/steam"
+    ).exists()
+
+
+def steam_native_installed() -> bool:
+    """Steam natif (paquet RPM) est présent : commande steam ou /usr/bin/steam."""
+    return shutil.which("steam") is not None or Path("/usr/bin/steam").exists()
 
 
 def downloads_dir() -> Path:
