@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-19T00:21:15Z",
+  "generated_at": "2026-12-19T03:40:29Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -220,10 +220,10 @@
       ]
     },
     "vita3k": {
-      "version": "continuous-2026-12-18",
+      "version": "continuous-2026-12-19",
       "naming": 2,
       "tag": "continuous",
-      "published_at": "2026-12-18T07:34:53Z",
+      "published_at": "2026-12-19T01:57:15Z",
       "notes_url": "https://github.com/Vita3K/Vita3K/releases/tag/continuous",
       "mirror_tag": "latest",
       "backup_tag": "backup",
@@ -233,12 +233,12 @@
           "platform": "linux-x86_64",
           "file": "Vita3K-x86_64.AppImage",
           "mirror_file": "Vita3K-x86_64.AppImage",
-          "size": 91108154,
-          "sha256": "cebbeb9b4f9be50c4df34cb452ba61831afad01c7845a13bef11f0000a54cb2d",
+          "size": 91138035,
+          "sha256": "d01e9f61c8e18f40888de835662f80a3385ea3ed54ca69577b521c0358f1f638",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Vita3K-x86_64.AppImage",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Vita3K-x86_64.AppImage",
           "upstream_url": "https://github.com/Vita3K/Vita3K/releases/download/continuous/Vita3K-x86_64.AppImage",
-          "mirrored_at": "2026-12-18T10:18:34Z",
+          "mirrored_at": "2026-12-19T03:39:56Z",
           "mirror_ok": true
         }
       ]
@@ -532,9 +532,9 @@
       ]
     },
     "retroarch": {
-      "version": "nightly-2026-12-18",
+      "version": "nightly-2026-12-19",
       "naming": 2,
-      "tag": "nightly-2026-12-18",
+      "tag": "nightly-2026-12-19",
       "published_at": null,
       "notes_url": "https://www.retroarch.com/",
       "mirror_tag": "latest",
@@ -545,12 +545,12 @@
           "platform": "linux-x86_64",
           "file": "RetroArch.7z",
           "mirror_file": "RetroArch.7z",
-          "size": 196106973,
-          "sha256": "3dec2e9212e73af6b6d96e7c07b561edba4d8a3c164ad7654e425c9fa03789e1",
+          "size": 196701804,
+          "sha256": "e7338d6bcaf34089734c80bc8eaf71befbf2b26157e289bc86b0840d3a1f3e49",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RetroArch.7z",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/RetroArch.7z",
           "upstream_url": "https://buildbot.libretro.com/nightly/linux/x86_64/RetroArch.7z",
-          "mirrored_at": "2026-12-18T10:19:32Z",
+          "mirrored_at": "2026-12-19T03:40:23Z",
           "mirror_ok": true
         }
       ]
@@ -844,10 +844,10 @@
       ]
     },
     "ymir": {
-      "version": "latest-nightly-2026-12-17",
+      "version": "latest-nightly-2026-12-19",
       "naming": 2,
       "tag": "latest-nightly",
-      "published_at": "2026-12-17T09:57:54Z",
+      "published_at": "2026-12-19T01:33:06Z",
       "notes_url": "https://github.com/ymir-emu/Ymir/releases/tag/latest-nightly",
       "mirror_tag": "latest",
       "backup_tag": "backup",
@@ -855,14 +855,14 @@
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "ymir-linux-x86_64-AVX2-v0.4.4-dev_a20e6867.tar.xz",
-          "mirror_file": "ymir-linux-x86_64-AVX2-v0.4.4-dev_a20e6867.tar.xz",
-          "size": 23730036,
-          "sha256": "1906dfff0f07715323bb04b301ae04d7f753396a15fc9a642679f739821aaf46",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/ymir-linux-x86_64-AVX2-v0.4.4-dev_a20e6867.tar.xz",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/ymir-linux-x86_64-AVX2-v0.4.4-dev_a20e6867.tar.xz",
-          "upstream_url": "https://github.com/ymir-emu/Ymir/releases/download/latest-nightly/ymir-linux-x86_64-AVX2-v0.4.4-dev_a20e6867.tar.xz",
-          "mirrored_at": "2026-12-17T10:45:08Z",
+          "file": "ymir-linux-x86_64-AVX2-v0.4.4-dev_aae4b36d.tar.xz",
+          "mirror_file": "ymir-linux-x86_64-AVX2-v0.4.4-dev_aae4b36d.tar.xz",
+          "size": 23731572,
+          "sha256": "e1ba0413fb1612fffe7b03bdddaf02477dd343b7ca514fd14635157a4b6aaf68",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/ymir-linux-x86_64-AVX2-v0.4.4-dev_aae4b36d.tar.xz",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/ymir-linux-x86_64-AVX2-v0.4.4-dev_aae4b36d.tar.xz",
+          "upstream_url": "https://github.com/ymir-emu/Ymir/releases/download/latest-nightly/ymir-linux-x86_64-AVX2-v0.4.4-dev_aae4b36d.tar.xz",
+          "mirrored_at": "2026-12-19T03:39:46Z",
           "mirror_ok": true
         }
       ]
