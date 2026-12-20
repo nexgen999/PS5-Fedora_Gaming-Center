@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-19T20:50:49Z",
+  "generated_at": "2026-12-20T03:25:04Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -364,25 +364,25 @@
       ]
     },
     "eden-nightly": {
-      "version": "v1797395179.3726c5790d-2026-12-16",
+      "version": "v1797714445.8aeb5cdd3d-2026-12-20",
       "naming": 2,
-      "tag": "v1797395179.3726c5790d",
-      "published_at": "2026-12-16T07:13:39+01:00",
-      "notes_url": "https://git.eden-emu.dev/eden-ci/nightly/releases/tag/v1797395179.3726c5790d",
+      "tag": "v1797714445.8aeb5cdd3d",
+      "published_at": "2026-12-20T01:06:29+01:00",
+      "notes_url": "https://git.eden-emu.dev/eden-ci/nightly/releases/tag/v1797714445.8aeb5cdd3d",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "Eden-Linux-3726c5790d-amd64-clang-pgo.AppImage",
-          "mirror_file": "Eden-Linux-3726c5790d-amd64-clang-pgo.AppImage",
-          "size": 68120547,
-          "sha256": "a2d726665a637e2362162a498215750a1d3896b8e4079d82ef318e20f2623e15",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Eden-Linux-3726c5790d-amd64-clang-pgo.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Eden-Linux-3726c5790d-amd64-clang-pgo.AppImage",
-          "upstream_url": "https://nightly.eden-emu.dev/v1797395179.3726c5790d/Eden-Linux-3726c5790d-amd64-clang-pgo.AppImage",
-          "mirrored_at": "2026-12-16T15:02:59Z",
+          "file": "Eden-Linux-8aeb5cdd3d-amd64-clang-pgo.AppImage",
+          "mirror_file": "Eden-Linux-8aeb5cdd3d-amd64-clang-pgo.AppImage",
+          "size": 68199266,
+          "sha256": "4b01ea48e6bb36a2bfabd90f6422af20aec2f6eb124a385ba028a0a10fc8bf99",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Eden-Linux-8aeb5cdd3d-amd64-clang-pgo.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Eden-Linux-8aeb5cdd3d-amd64-clang-pgo.AppImage",
+          "upstream_url": "https://nightly.eden-emu.dev/v1797714445.8aeb5cdd3d/Eden-Linux-8aeb5cdd3d-amd64-clang-pgo.AppImage",
+          "mirrored_at": "2026-12-20T03:24:52Z",
           "mirror_ok": true
         }
       ]
