@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T00:00:11Z",
+  "generated_at": "2026-12-22T06:19:18Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -460,11 +460,11 @@
       ]
     },
     "xenia-canary": {
-      "version": "7db3709-2026-12-21",
+      "version": "1f42b6c-2026-12-22",
       "naming": 2,
-      "tag": "7db3709",
-      "published_at": "2026-12-21T19:28:29Z",
-      "notes_url": "https://github.com/xenia-canary/xenia-canary/releases/tag/7db3709",
+      "tag": "1f42b6c",
+      "published_at": "2026-12-22T01:32:47Z",
+      "notes_url": "https://github.com/xenia-canary/xenia-canary/releases/tag/1f42b6c",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
@@ -474,11 +474,11 @@
           "file": "xenia_canary_linux.AppImage",
           "mirror_file": "xenia_canary_linux.AppImage",
           "size": 17091064,
-          "sha256": "de0f25b613632f1920ca37999bfed3761668931234df21b6a4fe648b3a9d2e94",
+          "sha256": "ddd9ae8bd043a13dc95268f9c9b18cafa211973f30efff6029c217eb543b3641",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_canary_linux.AppImage",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia_canary_linux.AppImage",
-          "upstream_url": "https://github.com/xenia-canary/xenia-canary/releases/download/7db3709/xenia_canary_linux.AppImage",
-          "mirrored_at": "2026-12-22T00:00:00Z",
+          "upstream_url": "https://github.com/xenia-canary/xenia-canary/releases/download/1f42b6c/xenia_canary_linux.AppImage",
+          "mirrored_at": "2026-12-22T06:18:45Z",
           "mirror_ok": true
         }
       ]
@@ -532,9 +532,9 @@
       ]
     },
     "retroarch": {
-      "version": "nightly-2026-12-21",
+      "version": "nightly-2026-12-22",
       "naming": 2,
-      "tag": "nightly-2026-12-21",
+      "tag": "nightly-2026-12-22",
       "published_at": null,
       "notes_url": "https://www.retroarch.com/",
       "mirror_tag": "latest",
@@ -545,12 +545,12 @@
           "platform": "linux-x86_64",
           "file": "RetroArch.7z",
           "mirror_file": "RetroArch.7z",
-          "size": 198131763,
-          "sha256": "61dd937d583cb74f4d342c92247b46bb2e89ec7383812963091d0d146d16b218",
+          "size": 199213636,
+          "sha256": "d2e1ec766d90146b363d5fd0afbdd903928961c900af60279584a906d1ad2397",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RetroArch.7z",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/RetroArch.7z",
           "upstream_url": "https://buildbot.libretro.com/nightly/linux/x86_64/RetroArch.7z",
-          "mirrored_at": "2026-12-21T03:45:29Z",
+          "mirrored_at": "2026-12-22T06:19:11Z",
           "mirror_ok": true
         }
       ]
