@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T06:19:18Z",
+  "generated_at": "2026-12-22T18:41:22Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -76,25 +76,25 @@
       ]
     },
     "ppsspp": {
-      "version": "v2.0.1",
+      "version": "v2.0.2",
       "naming": 2,
-      "tag": "v2.0.1",
-      "published_at": "2026-12-16T20:55:29Z",
-      "notes_url": "https://github.com/hrydgard/ppsspp/releases/tag/v2.0.1",
+      "tag": "v2.0.2",
+      "published_at": "2026-12-22T18:07:30Z",
+      "notes_url": "https://github.com/hrydgard/ppsspp/releases/tag/v2.0.2",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "PPSSPP-v2.0.1-anylinux-x86_64.AppImage",
-          "mirror_file": "PPSSPP-v2.0.1-anylinux-x86_64.AppImage",
-          "size": 61146883,
-          "sha256": "410bb04b598ff084a469d9cd77885c1c03f190510e9b6875e6a4d9fecc534a78",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/PPSSPP-v2.0.1-anylinux-x86_64.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/PPSSPP-v2.0.1-anylinux-x86_64.AppImage",
-          "upstream_url": "https://github.com/hrydgard/ppsspp/releases/download/v2.0.1/PPSSPP-v2.0.1-anylinux-x86_64.AppImage",
-          "mirrored_at": "2026-12-17T10:45:01Z",
+          "file": "PPSSPP-v2.0.2-anylinux-x86_64.AppImage",
+          "mirror_file": "PPSSPP-v2.0.2-anylinux-x86_64.AppImage",
+          "size": 61331557,
+          "sha256": "39c8fbfa9f36794d92f674213e02c5c5ba3a3accab1cb72c6c7c1eb4f2887298",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/PPSSPP-v2.0.2-anylinux-x86_64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/PPSSPP-v2.0.2-anylinux-x86_64.AppImage",
+          "upstream_url": "https://github.com/hrydgard/ppsspp/releases/download/v2.0.2/PPSSPP-v2.0.2-anylinux-x86_64.AppImage",
+          "mirrored_at": "2026-12-22T18:40:47Z",
           "mirror_ok": true
         }
       ]
@@ -220,10 +220,10 @@
       ]
     },
     "vita3k": {
-      "version": "continuous-2026-12-21",
+      "version": "continuous-2026-12-22",
       "naming": 2,
       "tag": "continuous",
-      "published_at": "2026-12-21T13:55:31Z",
+      "published_at": "2026-12-22T16:49:03Z",
       "notes_url": "https://github.com/Vita3K/Vita3K/releases/tag/continuous",
       "mirror_tag": "latest",
       "backup_tag": "backup",
@@ -233,12 +233,12 @@
           "platform": "linux-x86_64",
           "file": "Vita3K-x86_64.AppImage",
           "mirror_file": "Vita3K-x86_64.AppImage",
-          "size": 91138271,
-          "sha256": "f90336adeb92c39f69cf64d9c1321bd25d2cb1e46308909d512f0bd3adf8004e",
+          "size": 91134360,
+          "sha256": "0c464a27ab6a10bb02fa5b5df7e745693c1f3e1e284dc698b75f12ad4c9a79aa",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Vita3K-x86_64.AppImage",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Vita3K-x86_64.AppImage",
           "upstream_url": "https://github.com/Vita3K/Vita3K/releases/download/continuous/Vita3K-x86_64.AppImage",
-          "mirrored_at": "2026-12-21T14:03:57Z",
+          "mirrored_at": "2026-12-22T18:41:02Z",
           "mirror_ok": true
         }
       ]
@@ -724,25 +724,25 @@
       ]
     },
     "xenia-edge": {
-      "version": "20261221.3-2026-12-21",
+      "version": "20261222.1-2026-12-22",
       "naming": 2,
-      "tag": "20261221.3",
-      "published_at": "2026-12-21T12:24:53Z",
-      "notes_url": "https://github.com/has207/xenia-edge/releases/tag/20261221.3",
+      "tag": "20261222.1",
+      "published_at": "2026-12-22T12:58:38Z",
+      "notes_url": "https://github.com/has207/xenia-edge/releases/tag/20261222.1",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "xenia_edge_20261221.3_linux.AppImage",
-          "mirror_file": "xenia_edge_20261221.3_linux.AppImage",
-          "size": 32750072,
-          "sha256": "df52b4865412512d60520efc54a77e62361c78d4c31082a505c40448ed678c1c",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_edge_20261221.3_linux.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia_edge_20261221.3_linux.AppImage",
-          "upstream_url": "https://github.com/has207/xenia-edge/releases/download/20261221.3/xenia_edge_20261221.3_linux.AppImage",
-          "mirrored_at": "2026-12-21T14:04:17Z",
+          "file": "xenia_edge_20261222.1_linux.AppImage",
+          "mirror_file": "xenia_edge_20261222.1_linux.AppImage",
+          "size": 32803320,
+          "sha256": "ac73b372eef2479ce44249b28c43577d63c3cea0ecc8c0fbf2ee728a6648eee0",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_edge_20261222.1_linux.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia_edge_20261222.1_linux.AppImage",
+          "upstream_url": "https://github.com/has207/xenia-edge/releases/download/20261222.1/xenia_edge_20261222.1_linux.AppImage",
+          "mirrored_at": "2026-12-22T18:41:14Z",
           "mirror_ok": true
         }
       ]
@@ -1276,25 +1276,25 @@
       ]
     },
     "pcsx2x6": {
-      "version": "v0.4.0",
+      "version": "v0.4.2",
       "naming": 2,
-      "tag": "v0.4.0",
-      "published_at": "2026-12-20T17:27:01Z",
-      "notes_url": "https://github.com/PS2Homebrew-arcade/pcsx2x6/releases/tag/v0.4.0",
+      "tag": "v0.4.2",
+      "published_at": "2026-12-22T14:18:07Z",
+      "notes_url": "https://github.com/PS2Homebrew-arcade/pcsx2x6/releases/tag/v0.4.2",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "pcsx2x6-v0.4.0-linux-appimage-x64-Qt.AppImage",
-          "mirror_file": "pcsx2x6-v0.4.0-linux-appimage-x64-Qt.AppImage",
-          "size": 62630392,
-          "sha256": "cf216348c91b08b9ccf849887186b02c7accbcba0e1782df481429ffa12c00ee",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/pcsx2x6-v0.4.0-linux-appimage-x64-Qt.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/pcsx2x6-v0.4.0-linux-appimage-x64-Qt.AppImage",
-          "upstream_url": "https://github.com/PS2Homebrew-arcade/pcsx2x6/releases/download/v0.4.0/pcsx2x6-v0.4.0-linux-appimage-x64-Qt.AppImage",
-          "mirrored_at": "2026-12-20T21:01:20Z",
+          "file": "pcsx2x6-v0.4.2-linux-appimage-x64-Qt.AppImage",
+          "mirror_file": "pcsx2x6-v0.4.2-linux-appimage-x64-Qt.AppImage",
+          "size": 62683640,
+          "sha256": "d820ff6648f9c9bcaa110e2bcda924c8760902dd651862a2cb0dda550614a1df",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/pcsx2x6-v0.4.2-linux-appimage-x64-Qt.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/pcsx2x6-v0.4.2-linux-appimage-x64-Qt.AppImage",
+          "upstream_url": "https://github.com/PS2Homebrew-arcade/pcsx2x6/releases/download/v0.4.2/pcsx2x6-v0.4.2-linux-appimage-x64-Qt.AppImage",
+          "mirrored_at": "2026-12-22T18:40:32Z",
           "mirror_ok": true
         }
       ]
