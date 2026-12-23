@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-23T13:01:09Z",
+  "generated_at": "2026-12-23T22:31:44Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -220,10 +220,10 @@
       ]
     },
     "vita3k": {
-      "version": "continuous-2026-12-22",
+      "version": "continuous-2026-12-23",
       "naming": 2,
       "tag": "continuous",
-      "published_at": "2026-12-22T16:49:03Z",
+      "published_at": "2026-12-23T15:27:43Z",
       "notes_url": "https://github.com/Vita3K/Vita3K/releases/tag/continuous",
       "mirror_tag": "latest",
       "backup_tag": "backup",
@@ -233,12 +233,12 @@
           "platform": "linux-x86_64",
           "file": "Vita3K-x86_64.AppImage",
           "mirror_file": "Vita3K-x86_64.AppImage",
-          "size": 91134360,
-          "sha256": "0c464a27ab6a10bb02fa5b5df7e745693c1f3e1e284dc698b75f12ad4c9a79aa",
+          "size": 91162617,
+          "sha256": "0beeea96a079a54f13616f921c0929ec43aa9414a221af48ec68f35812646780",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Vita3K-x86_64.AppImage",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Vita3K-x86_64.AppImage",
           "upstream_url": "https://github.com/Vita3K/Vita3K/releases/download/continuous/Vita3K-x86_64.AppImage",
-          "mirrored_at": "2026-12-22T18:41:02Z",
+          "mirrored_at": "2026-12-23T22:30:42Z",
           "mirror_ok": true
         }
       ]
@@ -460,11 +460,11 @@
       ]
     },
     "xenia-canary": {
-      "version": "7dc8aa4-2026-12-22",
+      "version": "96f1828-2026-12-23",
       "naming": 2,
-      "tag": "7dc8aa4",
-      "published_at": "2026-12-22T19:00:39Z",
-      "notes_url": "https://github.com/xenia-canary/xenia-canary/releases/tag/7dc8aa4",
+      "tag": "96f1828",
+      "published_at": "2026-12-23T18:40:10Z",
+      "notes_url": "https://github.com/xenia-canary/xenia-canary/releases/tag/96f1828",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
@@ -474,11 +474,11 @@
           "file": "xenia_canary_linux.AppImage",
           "mirror_file": "xenia_canary_linux.AppImage",
           "size": 17095160,
-          "sha256": "4e67fa94c1c65e14dee1766fe2db834b141faefcb224b6d2169d66d36da21cea",
+          "sha256": "9c2e12094bb21b7767a64a672cffc5cf250a6e31285aa4cc194082857c63d6e5",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_canary_linux.AppImage",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia_canary_linux.AppImage",
-          "upstream_url": "https://github.com/xenia-canary/xenia-canary/releases/download/7dc8aa4/xenia_canary_linux.AppImage",
-          "mirrored_at": "2026-12-23T04:35:20Z",
+          "upstream_url": "https://github.com/xenia-canary/xenia-canary/releases/download/96f1828/xenia_canary_linux.AppImage",
+          "mirrored_at": "2026-12-23T22:31:01Z",
           "mirror_ok": true
         }
       ]
@@ -580,11 +580,11 @@
       ]
     },
     "universe": {
-      "version": "v0.0.22",
+      "version": "v0.0.23",
       "naming": 2,
-      "tag": "v0.0.22",
-      "published_at": "2026-12-23T11:42:05Z",
-      "notes_url": "https://github.com/ilyasturki/universe/releases/tag/v0.0.22",
+      "tag": "v0.0.23",
+      "published_at": "2026-12-23T16:29:24Z",
+      "notes_url": "https://github.com/ilyasturki/universe/releases/tag/v0.0.23",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
@@ -593,12 +593,12 @@
           "platform": "linux-x86_64",
           "file": "universe-x86_64-linux.tar.gz",
           "mirror_file": "universe-x86_64-linux.tar.gz",
-          "size": 61601176,
-          "sha256": "3c2ab8291a1fb66cc6d1bd266a949b16aa9ca838d619d594dbd67e5caa9d4725",
+          "size": 61620982,
+          "sha256": "486ca87ef3d70368fd3784c74d56e6cb1553a4a60699307e04106657f27dfd01",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/universe-x86_64-linux.tar.gz",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/universe-x86_64-linux.tar.gz",
-          "upstream_url": "https://github.com/ilyasturki/universe/releases/download/v0.0.22/universe-x86_64-linux.tar.gz",
-          "mirrored_at": "2026-12-23T13:01:07Z",
+          "upstream_url": "https://github.com/ilyasturki/universe/releases/download/v0.0.23/universe-x86_64-linux.tar.gz",
+          "mirrored_at": "2026-12-23T22:31:42Z",
           "mirror_ok": true
         }
       ]
@@ -724,25 +724,25 @@
       ]
     },
     "xenia-edge": {
-      "version": "20261223.0-2026-12-23",
+      "version": "20261223.1-2026-12-23",
       "naming": 2,
-      "tag": "20261223.0",
-      "published_at": "2026-12-23T07:17:09Z",
-      "notes_url": "https://github.com/has207/xenia-edge/releases/tag/20261223.0",
+      "tag": "20261223.1",
+      "published_at": "2026-12-23T13:12:05Z",
+      "notes_url": "https://github.com/has207/xenia-edge/releases/tag/20261223.1",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "xenia_edge_20261223.0_linux.AppImage",
-          "mirror_file": "xenia_edge_20261223.0_linux.AppImage",
-          "size": 32799224,
-          "sha256": "9a6b3465a1f9a65a938f78007525655cf577c63f8689290e8897a9b9034ea485",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_edge_20261223.0_linux.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia_edge_20261223.0_linux.AppImage",
-          "upstream_url": "https://github.com/has207/xenia-edge/releases/download/20261223.0/xenia_edge_20261223.0_linux.AppImage",
-          "mirrored_at": "2026-12-23T13:00:51Z",
+          "file": "xenia_edge_20261223.1_linux.AppImage",
+          "mirror_file": "xenia_edge_20261223.1_linux.AppImage",
+          "size": 32811512,
+          "sha256": "dbadf0eb8c41a352381fb63892432c438eca65212fcc341415c7e666e4c502d8",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_edge_20261223.1_linux.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia_edge_20261223.1_linux.AppImage",
+          "upstream_url": "https://github.com/has207/xenia-edge/releases/download/20261223.1/xenia_edge_20261223.1_linux.AppImage",
+          "mirrored_at": "2026-12-23T22:30:54Z",
           "mirror_ok": true
         }
       ]
@@ -1540,25 +1540,25 @@
       ]
     },
     "hydra": {
-      "version": "v5.0.3",
+      "version": "v5.0.4",
       "naming": 2,
-      "tag": "v5.0.3",
-      "published_at": "2026-12-19T14:54:23Z",
-      "notes_url": "https://github.com/hydralauncher/hydra/releases/tag/v5.0.3",
+      "tag": "v5.0.4",
+      "published_at": "2026-12-23T19:58:30Z",
+      "notes_url": "https://github.com/hydralauncher/hydra/releases/tag/v5.0.4",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "Hydra-Neo-5.0.3-7b6420b-x86_64.AppImage",
-          "mirror_file": "Hydra-Neo-5.0.3-7b6420b-x86_64.AppImage",
-          "size": 149547512,
-          "sha256": "f3da89ea7de44bf3083a4ca3a71ae6966d8b669a549ce8e7313a95befe0efc17",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Hydra-Neo-5.0.3-7b6420b-x86_64.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Hydra-Neo-5.0.3-7b6420b-x86_64.AppImage",
-          "upstream_url": "https://github.com/hydralauncher/hydra/releases/download/v5.0.3/Hydra-Neo-5.0.3-7b6420b-x86_64.AppImage",
-          "mirrored_at": "2026-12-19T16:28:18Z",
+          "file": "Hydra-Neo-5.0.4-b6b6f07-x86_64.AppImage",
+          "mirror_file": "Hydra-Neo-5.0.4-b6b6f07-x86_64.AppImage",
+          "size": 208546296,
+          "sha256": "ad02684e68d549fcda410a156aa855d9fdef9f25a8c56e5bbdfeafb9272c8744",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Hydra-Neo-5.0.4-b6b6f07-x86_64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Hydra-Neo-5.0.4-b6b6f07-x86_64.AppImage",
+          "upstream_url": "https://github.com/hydralauncher/hydra/releases/download/v5.0.4/Hydra-Neo-5.0.4-b6b6f07-x86_64.AppImage",
+          "mirrored_at": "2026-12-23T22:31:28Z",
           "mirror_ok": true
         }
       ]
