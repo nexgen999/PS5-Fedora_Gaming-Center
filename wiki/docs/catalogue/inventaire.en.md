@@ -100,9 +100,9 @@ A `—` means the source does not exist for this entry. The version comes from `
 | Application | System | Format | Version | Flathub | Upstream | Our mirror | Icon |
 | --- | --- | --- | --- | :---: | :---: | :---: | :---: |
 | **xemu**<br><small>Original Xbox emulator.</small> | Xbox | AppImage | `v0.8.141` | [Flathub](https://flathub.org/apps/app.xemu.xemu) | [GitHub](https://github.com/xemu-project/xemu) | [18 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xemu-0.8.141-x86_64.AppImage) | ✅ |
-| **xbased**<br><small>Original Xbox emulator written in C++, with a modern interface.</small> | Xbox | AppImage | `v1.4.5` | — | [GitHub](https://github.com/crazyriddler/xbased) | [11 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xbased-1.4.5-x86_64.AppImage) | ✅ |
+| **xbased**<br><small>Original Xbox emulator written in C++, with a modern interface.</small> | Xbox | AppImage | `v1.4.6` | — | [GitHub](https://github.com/crazyriddler/xbased) | [11 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xbased-1.4.6-x86_64.AppImage) | ✅ |
 | **Xenia Edge**<br><small>Xbox 360 emulator (Edge branch, dated builds).</small> | Xbox 360 | AppImage | `20261222.1-2026-12-22` | — | [GitHub](https://github.com/has207/xenia-edge) | [33 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_edge_20261222.1_linux.AppImage) | ✅ |
-| **Xenia Canary**<br><small>Xbox 360 emulator (Canary branch, per-commit builds).</small> | Xbox 360 | AppImage | `1f42b6c-2026-12-22` | — | [GitHub](https://github.com/xenia-canary/xenia-canary) | [17 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_canary_linux.AppImage) | ✅ |
+| **Xenia Canary**<br><small>Xbox 360 emulator (Canary branch, per-commit builds).</small> | Xbox 360 | AppImage | `7dc8aa4-2026-12-22` | — | [GitHub](https://github.com/xenia-canary/xenia-canary) | [17 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_canary_linux.AppImage) | ✅ |
 
 ## Arcade
 
@@ -117,7 +117,7 @@ A `—` means the source does not exist for this entry. The version comes from `
 
 | Application | System | Format | Version | Flathub | Upstream | Our mirror | Icon |
 | --- | --- | --- | --- | :---: | :---: | :---: | :---: |
-| **RetroArch**<br><small>Multi-system libretro emulator and front-end (cores separate).</small> | Multi-systèmes | Archive (7z) | `nightly-2026-12-22` | [Flathub](https://flathub.org/apps/org.libretro.RetroArch) | [GitHub](https://github.com/libretro/RetroArch) | [199 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RetroArch.7z) | ✅ |
+| **RetroArch**<br><small>Multi-system libretro emulator and front-end (cores separate).</small> | Multi-systèmes | Archive (7z) | `nightly-2026-12-23` | [Flathub](https://flathub.org/apps/org.libretro.RetroArch) | [GitHub](https://github.com/libretro/RetroArch) | [199 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RetroArch.7z) | ✅ |
 | **ares**<br><small>Multi-system console emulation suite.</small> | Multi-systèmes | Flatpak | `—` | [Flathub](https://flathub.org/apps/dev.ares.ares) | [Site](https://ares-emu.net/) | — | ✅ |
 | **Missingno**<br><small>Multi-system emulator and debugger.</small> | Multi-systèmes | Flatpak | `—` | [Flathub](https://flathub.org/apps/net.andyofniall.missingno) | [Site](https://github.com/leadweedy/missingno) | — | ✅ |
 
