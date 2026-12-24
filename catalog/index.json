@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T13:10:04Z",
+  "generated_at": "2026-12-24T22:28:18Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -292,25 +292,25 @@
       ]
     },
     "ludusavi": {
-      "version": "v0.31.0",
+      "version": "v0.32.1",
       "naming": 2,
-      "tag": "v0.31.0",
-      "published_at": "2026-04-04T20:56:28Z",
-      "notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.31.0",
+      "tag": "v0.32.1",
+      "published_at": "2026-12-24T20:48:58Z",
+      "notes_url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.32.1",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "ludusavi-v0.31.0-linux.tar.gz",
-          "mirror_file": "ludusavi-v0.31.0-linux.tar.gz",
-          "size": 14389479,
-          "sha256": "7322ff45d41eae7ae064a80d8c9ecccc5b8fb6fc090a603a66369cd4b054068d",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/ludusavi-v0.31.0-linux.tar.gz",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/ludusavi-v0.31.0-linux.tar.gz",
-          "upstream_url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.31.0/ludusavi-v0.31.0-linux.tar.gz",
-          "mirrored_at": "2026-12-09T00:27:22Z",
+          "file": "ludusavi-v0.32.1-linux.tar.gz",
+          "mirror_file": "ludusavi-v0.32.1-linux.tar.gz",
+          "size": 17972225,
+          "sha256": "a7ede76ef4d475805e59c0641b5ee6009c0d26f26226b02b146371dd02a585f3",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/ludusavi-v0.32.1-linux.tar.gz",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/ludusavi-v0.32.1-linux.tar.gz",
+          "upstream_url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.32.1/ludusavi-v0.32.1-linux.tar.gz",
+          "mirrored_at": "2026-12-24T22:28:13Z",
           "mirror_ok": true
         }
       ]
@@ -460,11 +460,11 @@
       ]
     },
     "xenia-canary": {
-      "version": "c8a920e-2026-12-24",
+      "version": "9f27f98-2026-12-24",
       "naming": 2,
-      "tag": "c8a920e",
-      "published_at": "2026-12-24T01:25:42Z",
-      "notes_url": "https://github.com/xenia-canary/xenia-canary/releases/tag/c8a920e",
+      "tag": "9f27f98",
+      "published_at": "2026-12-24T20:49:32Z",
+      "notes_url": "https://github.com/xenia-canary/xenia-canary/releases/tag/9f27f98",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
@@ -474,11 +474,11 @@
           "file": "xenia_canary_linux.AppImage",
           "mirror_file": "xenia_canary_linux.AppImage",
           "size": 17095160,
-          "sha256": "ae3b0da1108fe7c418f275f6067ea9b16c15b811d3094ab4ea73f729158fb3cc",
+          "sha256": "6fe3eec2fec791de14db7889a49774b641f9ccf4979bb33b188613fcbaba8fdf",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_canary_linux.AppImage",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia_canary_linux.AppImage",
-          "upstream_url": "https://github.com/xenia-canary/xenia-canary/releases/download/c8a920e/xenia_canary_linux.AppImage",
-          "mirrored_at": "2026-12-24T04:41:59Z",
+          "upstream_url": "https://github.com/xenia-canary/xenia-canary/releases/download/9f27f98/xenia_canary_linux.AppImage",
+          "mirrored_at": "2026-12-24T22:27:38Z",
           "mirror_ok": true
         }
       ]
@@ -724,25 +724,25 @@
       ]
     },
     "xenia-edge": {
-      "version": "20261224.0-2026-12-24",
+      "version": "20261224.2-2026-12-24",
       "naming": 2,
-      "tag": "20261224.0",
-      "published_at": "2026-12-24T07:47:16Z",
-      "notes_url": "https://github.com/has207/xenia-edge/releases/tag/20261224.0",
+      "tag": "20261224.2",
+      "published_at": "2026-12-24T17:03:14Z",
+      "notes_url": "https://github.com/has207/xenia-edge/releases/tag/20261224.2",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "xenia_edge_20261224.0_linux.AppImage",
-          "mirror_file": "xenia_edge_20261224.0_linux.AppImage",
-          "size": 32803320,
-          "sha256": "6997622db816ffa62322fd17b49ec27ae257e9da643d09e77340d37acd2f25ed",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_edge_20261224.0_linux.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia_edge_20261224.0_linux.AppImage",
-          "upstream_url": "https://github.com/has207/xenia-edge/releases/download/20261224.0/xenia_edge_20261224.0_linux.AppImage",
-          "mirrored_at": "2026-12-24T13:08:47Z",
+          "file": "xenia_edge_20261224.2_linux.AppImage",
+          "mirror_file": "xenia_edge_20261224.2_linux.AppImage",
+          "size": 32995832,
+          "sha256": "4d18ede666ec9ab65f39f02b5f77eb9d0a01119b2cc86db27db51423f59d1df6",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_edge_20261224.2_linux.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia_edge_20261224.2_linux.AppImage",
+          "upstream_url": "https://github.com/has207/xenia-edge/releases/download/20261224.2/xenia_edge_20261224.2_linux.AppImage",
+          "mirrored_at": "2026-12-24T22:27:30Z",
           "mirror_ok": true
         }
       ]
