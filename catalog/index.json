@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T22:28:18Z",
+  "generated_at": "2026-12-25T04:24:31Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -412,11 +412,11 @@
       ]
     },
     "lichii": {
-      "version": "build-753-2026-12-23",
+      "version": "build-797-2026-12-24",
       "naming": 2,
-      "tag": "build-753",
-      "published_at": "2026-12-23T22:42:18Z",
-      "notes_url": "https://github.com/zortos293/Lichii/releases/tag/build-753",
+      "tag": "build-797",
+      "published_at": "2026-12-24T23:39:13Z",
+      "notes_url": "https://github.com/zortos293/Lichii/releases/tag/build-797",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
@@ -425,12 +425,12 @@
           "platform": "linux-x86_64",
           "file": "lichii-linux-x86_64.AppImage",
           "mirror_file": "lichii-linux-x86_64.AppImage",
-          "size": 135162360,
-          "sha256": "d2b7865915c9eb42c64a6b5cd0eda6f8c9f635fbbb08bb780371d148472e521f",
+          "size": 144628216,
+          "sha256": "e09570a9bcc97cc88f3e0922986811b9d4458ddcde032629163257c1ddb1393b",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/lichii-linux-x86_64.AppImage",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/lichii-linux-x86_64.AppImage",
-          "upstream_url": "https://github.com/zortos293/Lichii/releases/download/build-753/lichii-linux-x86_64.AppImage",
-          "mirrored_at": "2026-12-24T04:41:28Z",
+          "upstream_url": "https://github.com/zortos293/Lichii/releases/download/build-797/lichii-linux-x86_64.AppImage",
+          "mirrored_at": "2026-12-25T04:23:41Z",
           "mirror_ok": true
         }
       ]
@@ -532,9 +532,9 @@
       ]
     },
     "retroarch": {
-      "version": "nightly-2026-12-24",
+      "version": "nightly-2026-12-25",
       "naming": 2,
-      "tag": "nightly-2026-12-24",
+      "tag": "nightly-2026-12-25",
       "published_at": null,
       "notes_url": "https://www.retroarch.com/",
       "mirror_tag": "latest",
@@ -545,12 +545,12 @@
           "platform": "linux-x86_64",
           "file": "RetroArch.7z",
           "mirror_file": "RetroArch.7z",
-          "size": 199122324,
-          "sha256": "a58814ede02f2bab60798a2d56595c1cb965b738ea3d031c2c7bdc36af695d9c",
+          "size": 199188217,
+          "sha256": "29769c74c5ea734ce85854c30bd399096f7b0b8dcaca35742dbaf571b286c208",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RetroArch.7z",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/RetroArch.7z",
           "upstream_url": "https://buildbot.libretro.com/nightly/linux/x86_64/RetroArch.7z",
-          "mirrored_at": "2026-12-24T04:42:39Z",
+          "mirrored_at": "2026-12-25T04:24:25Z",
           "mirror_ok": true
         }
       ]
