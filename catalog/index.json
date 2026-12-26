@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-25T22:28:23Z",
+  "generated_at": "2026-12-26T04:22:49Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -52,10 +52,10 @@
       ]
     },
     "duckstation": {
-      "version": "latest-2026-12-18",
+      "version": "latest-2026-12-26",
       "naming": 2,
       "tag": "latest",
-      "published_at": "2026-12-18T03:14:15Z",
+      "published_at": "2026-12-26T03:04:07Z",
       "notes_url": "https://github.com/stenzek/duckstation/releases/tag/latest",
       "mirror_tag": "latest",
       "backup_tag": "backup",
@@ -65,12 +65,12 @@
           "platform": "linux-x86_64",
           "file": "DuckStation-x64.AppImage",
           "mirror_file": "DuckStation-x64.AppImage",
-          "size": 97169696,
-          "sha256": "14147d0dde7634f154a5ae407f738e50e08ba6b4b6d7d374c032b9a155d5f8ef",
+          "size": 97685792,
+          "sha256": "c9907a1461f53128ac6e13d81253fd9c2a4b1996b7905d4583d375b2ac258afa",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/DuckStation-x64.AppImage",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/DuckStation-x64.AppImage",
           "upstream_url": "https://github.com/stenzek/duckstation/releases/download/latest/DuckStation-x64.AppImage",
-          "mirrored_at": "2026-12-18T10:18:17Z",
+          "mirrored_at": "2026-12-26T04:21:21Z",
           "mirror_ok": true
         }
       ]
@@ -220,10 +220,10 @@
       ]
     },
     "vita3k": {
-      "version": "continuous-2026-12-25",
+      "version": "continuous-2026-12-26",
       "naming": 2,
       "tag": "continuous",
-      "published_at": "2026-12-25T10:50:35Z",
+      "published_at": "2026-12-26T04:15:38Z",
       "notes_url": "https://github.com/Vita3K/Vita3K/releases/tag/continuous",
       "mirror_tag": "latest",
       "backup_tag": "backup",
@@ -233,12 +233,12 @@
           "platform": "linux-x86_64",
           "file": "Vita3K-x86_64.AppImage",
           "mirror_file": "Vita3K-x86_64.AppImage",
-          "size": 91235551,
-          "sha256": "c8d5b5d0fadceedfc1fc565c680f0546602e02bd283d06d4317e3cce33a6bd52",
+          "size": 91237211,
+          "sha256": "21dc09f5b66c8545aac1dc88bb6ae8404cd1f66157cf68809a37d130c103e756",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Vita3K-x86_64.AppImage",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Vita3K-x86_64.AppImage",
           "upstream_url": "https://github.com/Vita3K/Vita3K/releases/download/continuous/Vita3K-x86_64.AppImage",
-          "mirrored_at": "2026-12-25T12:58:41Z",
+          "mirrored_at": "2026-12-26T04:22:09Z",
           "mirror_ok": true
         }
       ]
@@ -868,11 +868,11 @@
       ]
     },
     "arcadeduck": {
-      "version": "latest-2026-12-19",
+      "version": "dev-2026-12-26",
       "naming": 2,
-      "tag": "latest",
-      "published_at": "2026-12-19T18:11:00Z",
-      "notes_url": "https://github.com/StillJC/ArcadeDuck/releases/tag/latest",
+      "tag": "dev",
+      "published_at": "2026-12-26T00:48:23Z",
+      "notes_url": "https://github.com/StillJC/ArcadeDuck/releases/tag/dev",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
@@ -881,12 +881,12 @@
           "platform": "linux-x86_64",
           "file": "arcadeduck-linux-x64-release.AppImage",
           "mirror_file": "arcadeduck-linux-x64-release.AppImage",
-          "size": 75645216,
-          "sha256": "d12b71020691e90efd89354cc95b3fa7c005fe3188ddfe8e1752c88164fa458e",
+          "size": 75702560,
+          "sha256": "bf44776a630a10453f964bc5255c5122acc6288b6bf998a6a4798d1c36ed61b6",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/arcadeduck-linux-x64-release.AppImage",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/arcadeduck-linux-x64-release.AppImage",
-          "upstream_url": "https://github.com/StillJC/ArcadeDuck/releases/download/latest/arcadeduck-linux-x64-release.AppImage",
-          "mirrored_at": "2026-12-19T20:50:21Z",
+          "upstream_url": "https://github.com/StillJC/ArcadeDuck/releases/download/dev/arcadeduck-linux-x64-release.AppImage",
+          "mirrored_at": "2026-12-26T04:21:46Z",
           "mirror_ok": true
         }
       ]
@@ -1204,25 +1204,25 @@
       ]
     },
     "quiver": {
-      "version": "v4.4.0",
+      "version": "v4.4.1",
       "naming": 2,
-      "tag": "v4.4.0",
-      "published_at": "2026-12-24T09:45:54Z",
-      "notes_url": "https://github.com/QuiverLauncher/quiver-launcher/releases/tag/v4.4.0",
+      "tag": "v4.4.1",
+      "published_at": "2026-12-25T23:45:28Z",
+      "notes_url": "https://github.com/QuiverLauncher/quiver-launcher/releases/tag/v4.4.1",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "QuiverLauncher_4.4.0_amd64.AppImage",
-          "mirror_file": "QuiverLauncher_4.4.0_amd64.AppImage",
-          "size": 210265744,
-          "sha256": "008189b4081f3efe37029097d5473694375b208f254e41edae38a804f1cf1c5b",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/QuiverLauncher_4.4.0_amd64.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/QuiverLauncher_4.4.0_amd64.AppImage",
-          "upstream_url": "https://github.com/QuiverLauncher/quiver-launcher/releases/download/v4.4.0/QuiverLauncher_4.4.0_amd64.AppImage",
-          "mirrored_at": "2026-12-24T13:10:02Z",
+          "file": "QuiverLauncher_4.4.1_amd64.AppImage",
+          "mirror_file": "QuiverLauncher_4.4.1_amd64.AppImage",
+          "size": 210255406,
+          "sha256": "0b80d7f3b3ff894714b6a9349d86fadb5aaab0755c8365745d94f692552a11e3",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/QuiverLauncher_4.4.1_amd64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/QuiverLauncher_4.4.1_amd64.AppImage",
+          "upstream_url": "https://github.com/QuiverLauncher/quiver-launcher/releases/download/v4.4.1/QuiverLauncher_4.4.1_amd64.AppImage",
+          "mirrored_at": "2026-12-26T04:22:47Z",
           "mirror_ok": true
         }
       ]
