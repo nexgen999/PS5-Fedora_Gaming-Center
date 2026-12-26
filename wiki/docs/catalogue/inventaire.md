@@ -117,7 +117,7 @@ Un `—` signifie que la source n'existe pas pour cette entrée. La version vien
 
 | Application | Système | Format | Version | Flathub | Amont | Notre miroir | Icône |
 | --- | --- | --- | --- | :---: | :---: | :---: | :---: |
-| **RetroArch**<br><small>Émulateur et front-end libretro multi-systèmes (cores à part).</small> | Multi-systèmes | Archive (7z) | `nightly-2026-12-25` | [Flathub](https://flathub.org/apps/org.libretro.RetroArch) | [GitHub](https://github.com/libretro/RetroArch) | [199 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RetroArch.7z) | ✅ |
+| **RetroArch**<br><small>Émulateur et front-end libretro multi-systèmes (cores à part).</small> | Multi-systèmes | Archive (7z) | `nightly-2026-12-26` | [Flathub](https://flathub.org/apps/org.libretro.RetroArch) | [GitHub](https://github.com/libretro/RetroArch) | [199 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RetroArch.7z) | ✅ |
 | **ares**<br><small>Suite d'émulation multi-consoles (Nintendo, Sega…).</small> | Multi-systèmes | Flatpak | `—` | [Flathub](https://flathub.org/apps/dev.ares.ares) | [Site](https://ares-emu.net/) | — | ✅ |
 | **Missingno**<br><small>Émulateur multi-systèmes avec débogueur.</small> | Multi-systèmes | Flatpak | `—` | [Flathub](https://flathub.org/apps/net.andyofniall.missingno) | [Site](https://github.com/leadweedy/missingno) | — | ✅ |
 

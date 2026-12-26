@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-26T12:20:27Z",
+  "generated_at": "2026-12-26T21:20:25Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -532,9 +532,9 @@
       ]
     },
     "retroarch": {
-      "version": "nightly-2026-12-25",
+      "version": "nightly-2026-12-26",
       "naming": 2,
-      "tag": "nightly-2026-12-25",
+      "tag": "nightly-2026-12-26",
       "published_at": null,
       "notes_url": "https://www.retroarch.com/",
       "mirror_tag": "latest",
@@ -545,12 +545,12 @@
           "platform": "linux-x86_64",
           "file": "RetroArch.7z",
           "mirror_file": "RetroArch.7z",
-          "size": 199188217,
-          "sha256": "29769c74c5ea734ce85854c30bd399096f7b0b8dcaca35742dbaf571b286c208",
+          "size": 199360863,
+          "sha256": "9eacaf5de0984dd7e85cdae49100ab68d50aaffcebc6e9833e4e9f7389e1eb7a",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RetroArch.7z",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/RetroArch.7z",
           "upstream_url": "https://buildbot.libretro.com/nightly/linux/x86_64/RetroArch.7z",
-          "mirrored_at": "2026-12-25T04:24:25Z",
+          "mirrored_at": "2026-12-26T21:20:22Z",
           "mirror_ok": true
         }
       ]
