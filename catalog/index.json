@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-26T04:22:49Z",
+  "generated_at": "2026-12-26T12:20:27Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -724,25 +724,25 @@
       ]
     },
     "xenia-edge": {
-      "version": "20261225.2-2026-12-25",
+      "version": "20261226.0-2026-12-26",
       "naming": 2,
-      "tag": "20261225.2",
-      "published_at": "2026-12-25T10:18:05Z",
-      "notes_url": "https://github.com/has207/xenia-edge/releases/tag/20261225.2",
+      "tag": "20261226.0",
+      "published_at": "2026-12-26T11:40:24Z",
+      "notes_url": "https://github.com/has207/xenia-edge/releases/tag/20261226.0",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "xenia_edge_20261225.2_linux.AppImage",
-          "mirror_file": "xenia_edge_20261225.2_linux.AppImage",
+          "file": "xenia_edge_20261226.0_linux.AppImage",
+          "mirror_file": "xenia_edge_20261226.0_linux.AppImage",
           "size": 33028600,
-          "sha256": "959c56a7cff3258b557fe88fbb4b2c321873c147be3ce0488c51bd7a372b773a",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_edge_20261225.2_linux.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia_edge_20261225.2_linux.AppImage",
-          "upstream_url": "https://github.com/has207/xenia-edge/releases/download/20261225.2/xenia_edge_20261225.2_linux.AppImage",
-          "mirrored_at": "2026-12-25T12:59:06Z",
+          "sha256": "d8ad961113f87de707c0d4eb068e7d53a5f4d6530403b790d56a12927e3e06e7",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_edge_20261226.0_linux.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia_edge_20261226.0_linux.AppImage",
+          "upstream_url": "https://github.com/has207/xenia-edge/releases/download/20261226.0/xenia_edge_20261226.0_linux.AppImage",
+          "mirrored_at": "2026-12-26T12:20:17Z",
           "mirror_ok": true
         }
       ]
