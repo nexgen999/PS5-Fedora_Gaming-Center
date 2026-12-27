@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-27T12:36:41Z",
+  "generated_at": "2026-12-27T21:51:33Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -724,25 +724,25 @@
       ]
     },
     "xenia-edge": {
-      "version": "20261227.0-2026-12-27",
+      "version": "20261227.2-2026-12-27",
       "naming": 2,
-      "tag": "20261227.0",
-      "published_at": "2026-12-27T09:50:11Z",
-      "notes_url": "https://github.com/has207/xenia-edge/releases/tag/20261227.0",
+      "tag": "20261227.2",
+      "published_at": "2026-12-27T16:59:50Z",
+      "notes_url": "https://github.com/has207/xenia-edge/releases/tag/20261227.2",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "xenia_edge_20261227.0_linux.AppImage",
-          "mirror_file": "xenia_edge_20261227.0_linux.AppImage",
+          "file": "xenia_edge_20261227.2_linux.AppImage",
+          "mirror_file": "xenia_edge_20261227.2_linux.AppImage",
           "size": 33065464,
-          "sha256": "c8891aca6e7419950ae1fb2d47c2117ad7847199f52d9cc24b7da607e3ce89e5",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_edge_20261227.0_linux.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia_edge_20261227.0_linux.AppImage",
-          "upstream_url": "https://github.com/has207/xenia-edge/releases/download/20261227.0/xenia_edge_20261227.0_linux.AppImage",
-          "mirrored_at": "2026-12-27T12:35:18Z",
+          "sha256": "63ae46622a2819064e95d1a4794303abe6ed4fd2af96d8e2b715049a743919b5",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_edge_20261227.2_linux.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia_edge_20261227.2_linux.AppImage",
+          "upstream_url": "https://github.com/has207/xenia-edge/releases/download/20261227.2/xenia_edge_20261227.2_linux.AppImage",
+          "mirrored_at": "2026-12-27T21:50:51Z",
           "mirror_ok": true
         }
       ]
@@ -844,25 +844,25 @@
       ]
     },
     "ymir": {
-      "version": "rolling-e12c8689-2026-12-21",
+      "version": "rolling-d82da404-2026-12-27",
       "naming": 2,
-      "tag": "rolling-e12c8689",
-      "published_at": "2026-12-21T23:02:04Z",
-      "notes_url": "https://github.com/ymir-emu/Ymir/releases/tag/rolling-e12c8689",
+      "tag": "rolling-d82da404",
+      "published_at": "2026-12-27T18:53:23Z",
+      "notes_url": "https://github.com/ymir-emu/Ymir/releases/tag/rolling-d82da404",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "ymir-linux-x86_64-AVX2-v0.4.4-dev_e12c8689.tar.xz",
-          "mirror_file": "ymir-linux-x86_64-AVX2-v0.4.4-dev_e12c8689.tar.xz",
-          "size": 23751132,
-          "sha256": "cbc018a53e30084b804c5beb177a19eee196e3c886158bb16561e2f95ea4ce4a",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/ymir-linux-x86_64-AVX2-v0.4.4-dev_e12c8689.tar.xz",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/ymir-linux-x86_64-AVX2-v0.4.4-dev_e12c8689.tar.xz",
-          "upstream_url": "https://github.com/ymir-emu/Ymir/releases/download/rolling-e12c8689/ymir-linux-x86_64-AVX2-v0.4.4-dev_e12c8689.tar.xz",
-          "mirrored_at": "2026-12-21T23:59:41Z",
+          "file": "ymir-linux-x86_64-AVX2-v0.4.4-dev_d82da404.tar.xz",
+          "mirror_file": "ymir-linux-x86_64-AVX2-v0.4.4-dev_d82da404.tar.xz",
+          "size": 23711452,
+          "sha256": "477b620d2439acd5285df5d203bde6ae6a72292e612d6129398465cc279e93e8",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/ymir-linux-x86_64-AVX2-v0.4.4-dev_d82da404.tar.xz",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/ymir-linux-x86_64-AVX2-v0.4.4-dev_d82da404.tar.xz",
+          "upstream_url": "https://github.com/ymir-emu/Ymir/releases/download/rolling-d82da404/ymir-linux-x86_64-AVX2-v0.4.4-dev_d82da404.tar.xz",
+          "mirrored_at": "2026-12-27T21:50:24Z",
           "mirror_ok": true
         }
       ]
@@ -1036,25 +1036,25 @@
       ]
     },
     "openemux": {
-      "version": "v1.29.3",
+      "version": "v1.30.0",
       "naming": 2,
-      "tag": "v1.29.3",
-      "published_at": "2026-12-21T14:00:32Z",
-      "notes_url": "https://github.com/guilhermefeitosa66/OpenEmux/releases/tag/v1.29.3",
+      "tag": "v1.30.0",
+      "published_at": "2026-12-27T17:57:54Z",
+      "notes_url": "https://github.com/guilhermefeitosa66/OpenEmux/releases/tag/v1.30.0",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "OpenEmux-1.29.3-x86_64.AppImage",
-          "mirror_file": "OpenEmux-1.29.3-x86_64.AppImage",
-          "size": 135371256,
-          "sha256": "cd64d3813f931890553b41e7e7578654a94f318b5150f9b246f484bfa1dfea45",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/OpenEmux-1.29.3-x86_64.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/OpenEmux-1.29.3-x86_64.AppImage",
-          "upstream_url": "https://github.com/guilhermefeitosa66/OpenEmux/releases/download/v1.29.3/OpenEmux-1.29.3-x86_64.AppImage",
-          "mirrored_at": "2026-12-21T14:04:32Z",
+          "file": "OpenEmux-1.30.0-x86_64.AppImage",
+          "mirror_file": "OpenEmux-1.30.0-x86_64.AppImage",
+          "size": 137026040,
+          "sha256": "c2a8004bc978f8c3a5e81dfe646b76c633c8f8f51a7849a8df28bd41fda9d472",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/OpenEmux-1.30.0-x86_64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/OpenEmux-1.30.0-x86_64.AppImage",
+          "upstream_url": "https://github.com/guilhermefeitosa66/OpenEmux/releases/download/v1.30.0/OpenEmux-1.30.0-x86_64.AppImage",
+          "mirrored_at": "2026-12-27T21:51:21Z",
           "mirror_ok": true
         }
       ]
