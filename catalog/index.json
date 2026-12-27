@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-26T21:20:25Z",
+  "generated_at": "2026-12-27T04:00:27Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -220,10 +220,10 @@
       ]
     },
     "vita3k": {
-      "version": "continuous-2026-12-26",
+      "version": "continuous-2026-12-27",
       "naming": 2,
       "tag": "continuous",
-      "published_at": "2026-12-26T04:15:38Z",
+      "published_at": "2026-12-27T03:14:20Z",
       "notes_url": "https://github.com/Vita3K/Vita3K/releases/tag/continuous",
       "mirror_tag": "latest",
       "backup_tag": "backup",
@@ -233,12 +233,12 @@
           "platform": "linux-x86_64",
           "file": "Vita3K-x86_64.AppImage",
           "mirror_file": "Vita3K-x86_64.AppImage",
-          "size": 91237211,
-          "sha256": "21dc09f5b66c8545aac1dc88bb6ae8404cd1f66157cf68809a37d130c103e756",
+          "size": 91237743,
+          "sha256": "ad004d09605d583e2d9b2095c90776d445e2cc055ce3b5233dcfb59f88a1ecd1",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Vita3K-x86_64.AppImage",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Vita3K-x86_64.AppImage",
           "upstream_url": "https://github.com/Vita3K/Vita3K/releases/download/continuous/Vita3K-x86_64.AppImage",
-          "mirrored_at": "2026-12-26T04:22:09Z",
+          "mirrored_at": "2026-12-27T03:59:49Z",
           "mirror_ok": true
         }
       ]
@@ -1444,25 +1444,25 @@
       ]
     },
     "xenia360": {
-      "version": "v0.1.5",
+      "version": "v0.1.6",
       "naming": 2,
-      "tag": "v0.1.5",
-      "published_at": "2026-12-17T23:07:08Z",
-      "notes_url": "https://github.com/xenia-360/Xenia360/releases/tag/v0.1.5",
+      "tag": "v0.1.6",
+      "published_at": "2026-12-26T21:58:22Z",
+      "notes_url": "https://github.com/xenia-360/Xenia360/releases/tag/v0.1.6",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "xenia360-0.1.5-linux-x86_64.tar.gz",
-          "mirror_file": "xenia360-0.1.5-linux-x86_64.tar.gz",
-          "size": 22761307,
-          "sha256": "b6c34e1e70a5a384aec8a09c58c6d6673f13d5781a4d5074c7ac4637ad57e0c0",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia360-0.1.5-linux-x86_64.tar.gz",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia360-0.1.5-linux-x86_64.tar.gz",
-          "upstream_url": "https://github.com/xenia-360/Xenia360/releases/download/v0.1.5/xenia360-0.1.5-linux-x86_64.tar.gz",
-          "mirrored_at": "2026-12-18T17:43:57Z",
+          "file": "xenia360-0.1.6-linux-x86_64.tar.gz",
+          "mirror_file": "xenia360-0.1.6-linux-x86_64.tar.gz",
+          "size": 22933462,
+          "sha256": "a0dc6ec13c49a6571f053817982e6677dc05d3503d02d7472be676b4495161bb",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia360-0.1.6-linux-x86_64.tar.gz",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia360-0.1.6-linux-x86_64.tar.gz",
+          "upstream_url": "https://github.com/xenia-360/Xenia360/releases/download/v0.1.6/xenia360-0.1.6-linux-x86_64.tar.gz",
+          "mirrored_at": "2026-12-27T04:00:17Z",
           "mirror_ok": true
         }
       ]
