@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T13:51:27Z",
+  "generated_at": "2026-12-31T23:07:45Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -220,29 +220,28 @@
       ]
     },
     "vita3k": {
-      "version": "continuous-2026-12-30",
+      "version": "continuous-2026-12-31",
       "naming": 2,
       "tag": "continuous",
-      "published_at": "2026-12-30T12:50:38Z",
+      "published_at": "2026-12-31T18:59:31Z",
       "notes_url": "https://github.com/Vita3K/Vita3K/releases/tag/continuous",
       "mirror_tag": "latest",
       "backup_tag": "backup",
-      "frozen": true,
+      "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
           "file": "Vita3K-x86_64.AppImage",
           "mirror_file": "Vita3K-x86_64.AppImage",
-          "size": 91258968,
-          "sha256": "3ca0ea051dcbcf4138659ec0fc83b354ec90d7500aa79ce7e126f77b57142280",
+          "size": 91261772,
+          "sha256": "dd7ce32fbf0da4a37fa37690d0913d256e64522be8a932d1daf44a4dc858e9e5",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Vita3K-x86_64.AppImage",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Vita3K-x86_64.AppImage",
           "upstream_url": "https://github.com/Vita3K/Vita3K/releases/download/continuous/Vita3K-x86_64.AppImage",
-          "mirrored_at": "2026-12-30T13:35:37Z",
+          "mirrored_at": "2026-12-31T23:05:43Z",
           "mirror_ok": true
         }
-      ],
-      "frozen_reason": "dépôt ou release indisponible"
+      ]
     },
     "azahar": {
       "version": "2127.1.1",
@@ -677,25 +676,25 @@
       ]
     },
     "xbased": {
-      "version": "v1.4.13",
+      "version": "v1.4.14",
       "naming": 2,
-      "tag": "v1.4.13",
-      "published_at": "2026-12-31T03:13:06Z",
-      "notes_url": "https://github.com/crazyriddler/xbased/releases/tag/v1.4.13",
+      "tag": "v1.4.14",
+      "published_at": "2026-12-31T18:08:33Z",
+      "notes_url": "https://github.com/crazyriddler/xbased/releases/tag/v1.4.14",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "xbased-1.4.13-x86_64.AppImage",
-          "mirror_file": "xbased-1.4.13-x86_64.AppImage",
-          "size": 11471352,
-          "sha256": "241d6e624509c91350332c9564baf803f945302461838afdd3a7c2f4b1c42150",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xbased-1.4.13-x86_64.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xbased-1.4.13-x86_64.AppImage",
-          "upstream_url": "https://github.com/crazyriddler/xbased/releases/download/v1.4.13/xbased-1.4.13-x86_64.AppImage",
-          "mirrored_at": "2026-12-31T04:50:44Z",
+          "file": "xbased-1.4.14-x86_64.AppImage",
+          "mirror_file": "xbased-1.4.14-x86_64.AppImage",
+          "size": 11483640,
+          "sha256": "a7f7c21a32083e14dce393db418c2596c92e9e382bb42d0fa8dba346b6931836",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xbased-1.4.14-x86_64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xbased-1.4.14-x86_64.AppImage",
+          "upstream_url": "https://github.com/crazyriddler/xbased/releases/download/v1.4.14/xbased-1.4.14-x86_64.AppImage",
+          "mirrored_at": "2026-12-31T23:06:15Z",
           "mirror_ok": true
         }
       ]
@@ -725,25 +724,25 @@
       ]
     },
     "xenia-edge": {
-      "version": "20261231.1-2026-12-31",
+      "version": "20261231.2-2026-12-31",
       "naming": 2,
-      "tag": "20261231.1",
-      "published_at": "2026-12-31T13:37:14Z",
-      "notes_url": "https://github.com/has207/xenia-edge/releases/tag/20261231.1",
+      "tag": "20261231.2",
+      "published_at": "2026-12-31T17:50:48Z",
+      "notes_url": "https://github.com/has207/xenia-edge/releases/tag/20261231.2",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "xenia_edge_20261231.1_linux.AppImage",
-          "mirror_file": "xenia_edge_20261231.1_linux.AppImage",
-          "size": 33196536,
-          "sha256": "fcde1f2bd1df1a53d1fda337da5231942e8ce57cbd2c1e696cf5d71658e13d72",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_edge_20261231.1_linux.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia_edge_20261231.1_linux.AppImage",
-          "upstream_url": "https://github.com/has207/xenia-edge/releases/download/20261231.1/xenia_edge_20261231.1_linux.AppImage",
-          "mirrored_at": "2026-12-31T13:51:10Z",
+          "file": "xenia_edge_20261231.2_linux.AppImage",
+          "mirror_file": "xenia_edge_20261231.2_linux.AppImage",
+          "size": 33200632,
+          "sha256": "b5e28cfae6484c7f8743f751748047b38b5f0a7b5b9d86c46b6ec1dc06185166",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_edge_20261231.2_linux.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia_edge_20261231.2_linux.AppImage",
+          "upstream_url": "https://github.com/has207/xenia-edge/releases/download/20261231.2/xenia_edge_20261231.2_linux.AppImage",
+          "mirrored_at": "2026-12-31T23:06:37Z",
           "mirror_ok": true
         }
       ]
@@ -845,25 +844,25 @@
       ]
     },
     "ymir": {
-      "version": "rolling-1cb86a16-2026-12-30",
+      "version": "rolling-1183d08d-2026-12-31",
       "naming": 2,
-      "tag": "rolling-1cb86a16",
-      "published_at": "2026-12-30T19:33:07Z",
-      "notes_url": "https://github.com/ymir-emu/Ymir/releases/tag/rolling-1cb86a16",
+      "tag": "rolling-1183d08d",
+      "published_at": "2026-12-31T17:54:56Z",
+      "notes_url": "https://github.com/ymir-emu/Ymir/releases/tag/rolling-1183d08d",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "ymir-linux-x86_64-AVX2-v0.4.4-dev_1cb86a16.tar.xz",
-          "mirror_file": "ymir-linux-x86_64-AVX2-v0.4.4-dev_1cb86a16.tar.xz",
-          "size": 23712400,
-          "sha256": "6ee98e2f12932997093b50be1e5661db80abc1d7a3e5d6bb916f35fe45673112",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/ymir-linux-x86_64-AVX2-v0.4.4-dev_1cb86a16.tar.xz",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/ymir-linux-x86_64-AVX2-v0.4.4-dev_1cb86a16.tar.xz",
-          "upstream_url": "https://github.com/ymir-emu/Ymir/releases/download/rolling-1cb86a16/ymir-linux-x86_64-AVX2-v0.4.4-dev_1cb86a16.tar.xz",
-          "mirrored_at": "2026-12-30T23:14:14Z",
+          "file": "ymir-linux-x86_64-AVX2-v0.4.4-dev_1183d08d.tar.xz",
+          "mirror_file": "ymir-linux-x86_64-AVX2-v0.4.4-dev_1183d08d.tar.xz",
+          "size": 23710812,
+          "sha256": "7f23028d66630a72128a5806d1105cf37c20f78f1d470ac33952441a4315ebef",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/ymir-linux-x86_64-AVX2-v0.4.4-dev_1183d08d.tar.xz",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/ymir-linux-x86_64-AVX2-v0.4.4-dev_1183d08d.tar.xz",
+          "upstream_url": "https://github.com/ymir-emu/Ymir/releases/download/rolling-1183d08d/ymir-linux-x86_64-AVX2-v0.4.4-dev_1183d08d.tar.xz",
+          "mirrored_at": "2026-12-31T23:05:13Z",
           "mirror_ok": true
         }
       ]
@@ -1037,49 +1036,49 @@
       ]
     },
     "openemux": {
-      "version": "v1.32.0",
+      "version": "v1.32.4",
       "naming": 2,
-      "tag": "v1.32.0",
-      "published_at": "2026-12-31T01:51:53Z",
-      "notes_url": "https://github.com/guilhermefeitosa66/OpenEmux/releases/tag/v1.32.0",
+      "tag": "v1.32.4",
+      "published_at": "2026-12-31T18:49:10Z",
+      "notes_url": "https://github.com/guilhermefeitosa66/OpenEmux/releases/tag/v1.32.4",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "OpenEmux-1.32.0-x86_64.AppImage",
-          "mirror_file": "OpenEmux-1.32.0-x86_64.AppImage",
-          "size": 140057080,
-          "sha256": "2fa2ee0c13515e8b9a3e647378506d17ff69ff3d2b561008898b15d84900bf9b",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/OpenEmux-1.32.0-x86_64.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/OpenEmux-1.32.0-x86_64.AppImage",
-          "upstream_url": "https://github.com/guilhermefeitosa66/OpenEmux/releases/download/v1.32.0/OpenEmux-1.32.0-x86_64.AppImage",
-          "mirrored_at": "2026-12-31T04:52:16Z",
+          "file": "OpenEmux-1.32.4-x86_64.AppImage",
+          "mirror_file": "OpenEmux-1.32.4-x86_64.AppImage",
+          "size": 140077560,
+          "sha256": "67a5dd987eb9fbd6224af648431606be802d1c0e0038cb9bc0d1fd0d99eb1bed",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/OpenEmux-1.32.4-x86_64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/OpenEmux-1.32.4-x86_64.AppImage",
+          "upstream_url": "https://github.com/guilhermefeitosa66/OpenEmux/releases/download/v1.32.4/OpenEmux-1.32.4-x86_64.AppImage",
+          "mirrored_at": "2026-12-31T23:07:18Z",
           "mirror_ok": true
         }
       ]
     },
     "gearsystem": {
-      "version": "3.9.28",
+      "version": "3.9.29",
       "naming": 2,
-      "tag": "3.9.28",
-      "published_at": "2026-12-19T08:22:59Z",
-      "notes_url": "https://github.com/drhelius/Gearsystem/releases/tag/3.9.28",
+      "tag": "3.9.29",
+      "published_at": "2026-12-31T18:49:29Z",
+      "notes_url": "https://github.com/drhelius/Gearsystem/releases/tag/3.9.29",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "Gearsystem-3.9.28-desktop-ubuntu24.04-x64.zip",
-          "mirror_file": "Gearsystem-3.9.28-desktop-ubuntu24.04-x64.zip",
-          "size": 2012592,
-          "sha256": "f3f512b144c2e3b5d55462c3b08223886c3e8b1038e1cfba1fe8794d74095c26",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Gearsystem-3.9.28-desktop-ubuntu24.04-x64.zip",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Gearsystem-3.9.28-desktop-ubuntu24.04-x64.zip",
-          "upstream_url": "https://github.com/drhelius/Gearsystem/releases/download/3.9.28/Gearsystem-3.9.28-desktop-ubuntu24.04-x64.zip",
-          "mirrored_at": "2026-12-19T11:25:29Z",
+          "file": "Gearsystem-3.9.29-desktop-ubuntu24.04-x64.zip",
+          "mirror_file": "Gearsystem-3.9.29-desktop-ubuntu24.04-x64.zip",
+          "size": 2029363,
+          "sha256": "9372f4a4ed829db9243bae1db1ae0d297eadd3ed511e8145ec5c6c3c878875a3",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Gearsystem-3.9.29-desktop-ubuntu24.04-x64.zip",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Gearsystem-3.9.29-desktop-ubuntu24.04-x64.zip",
+          "upstream_url": "https://github.com/drhelius/Gearsystem/releases/download/3.9.29/Gearsystem-3.9.29-desktop-ubuntu24.04-x64.zip",
+          "mirrored_at": "2026-12-31T23:05:05Z",
           "mirror_ok": true
         }
       ]
@@ -1301,25 +1300,25 @@
       ]
     },
     "openrom": {
-      "version": "v5.2.1",
+      "version": "v5.3.0",
       "naming": 2,
-      "tag": "v5.2.1",
-      "published_at": "2026-12-31T10:36:00Z",
-      "notes_url": "https://github.com/M5Devs/OpenROM/releases/tag/v5.2.1",
+      "tag": "v5.3.0",
+      "published_at": "2026-12-31T17:25:19Z",
+      "notes_url": "https://github.com/M5Devs/OpenROM/releases/tag/v5.3.0",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "OpenROM-v5.2.1_Linux_x86_64.AppImage",
-          "mirror_file": "OpenROM-v5.2.1_Linux_x86_64.AppImage",
-          "size": 42084856,
-          "sha256": "f961f6c0bbaa50c1ce06707ff502aa56167ff74263a4ad782ec2fa9d2e0eb9f9",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/OpenROM-v5.2.1_Linux_x86_64.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/OpenROM-v5.2.1_Linux_x86_64.AppImage",
-          "upstream_url": "https://github.com/M5Devs/OpenROM/releases/download/v5.2.1/OpenROM-v5.2.1_Linux_x86_64.AppImage",
-          "mirrored_at": "2026-12-31T13:51:23Z",
+          "file": "OpenROM-v5.3.0_Linux_x86_64.AppImage",
+          "mirror_file": "OpenROM-v5.3.0_Linux_x86_64.AppImage",
+          "size": 42113528,
+          "sha256": "c053e5357da815e05c4a29fb7a8ecc0ab43e0046ef519f60f15f6b7a940faaad",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/OpenROM-v5.3.0_Linux_x86_64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/OpenROM-v5.3.0_Linux_x86_64.AppImage",
+          "upstream_url": "https://github.com/M5Devs/OpenROM/releases/download/v5.3.0/OpenROM-v5.3.0_Linux_x86_64.AppImage",
+          "mirrored_at": "2026-12-31T23:07:41Z",
           "mirror_ok": true
         }
       ]
@@ -1469,9 +1468,9 @@
       ]
     },
     "hollycast": {
-      "version": "nightly-2026-12-29",
+      "version": "nightly-2026-12-31",
       "naming": 2,
-      "tag": "nightly-2026-12-29",
+      "tag": "nightly-2026-12-31",
       "published_at": null,
       "notes_url": "https://hollycast.org/",
       "mirror_tag": "latest",
@@ -1482,12 +1481,12 @@
           "platform": "linux-x86_64",
           "file": "Hollycast-linux-x64.zip",
           "mirror_file": "Hollycast-linux-x64.zip",
-          "size": 46831038,
-          "sha256": "257cdef640697df65d06e5034e6387c14756b37a2a0ac0bc2f2a0a6f1ad7334f",
+          "size": 46828721,
+          "sha256": "b82e656fb071e66c0578e74e07739de9844c5d1568530a064669aa257ebdf076",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Hollycast-linux-x64.zip",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Hollycast-linux-x64.zip",
           "upstream_url": "https://github.com/nexus382/Hollycast/releases/download/latest-dev/Hollycast-linux-x64.zip",
-          "mirrored_at": "2026-12-29T23:02:08Z",
+          "mirrored_at": "2026-12-31T23:05:56Z",
           "mirror_ok": true
         }
       ]
