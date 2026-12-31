@@ -1,28 +1,28 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T23:15:33Z",
+  "generated_at": "2026-12-31T04:53:07Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
-      "version": "build-43cc2751487d3fe2c194e8ed94eb40f49ee8b5dc-2026-12-30",
+      "version": "build-0a84b9203024131f00ad8634cbce7296c0d39cb9-2026-12-31",
       "naming": 2,
-      "tag": "build-43cc2751487d3fe2c194e8ed94eb40f49ee8b5dc",
-      "published_at": "2026-12-30T13:23:08Z",
-      "notes_url": "https://github.com/RPCS3/rpcs3-binaries-linux/releases/tag/build-43cc2751487d3fe2c194e8ed94eb40f49ee8b5dc",
+      "tag": "build-0a84b9203024131f00ad8634cbce7296c0d39cb9",
+      "published_at": "2026-12-31T03:56:02Z",
+      "notes_url": "https://github.com/RPCS3/rpcs3-binaries-linux/releases/tag/build-0a84b9203024131f00ad8634cbce7296c0d39cb9",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "rpcs3-v0.0.44-20806-43cc2751_linux64.AppImage",
-          "mirror_file": "rpcs3-v0.0.44-20806-43cc2751_linux64.AppImage",
-          "size": 84060897,
-          "sha256": "a8ef6a738d8e019243eba10e86c3458f7a8b8133886e298d70549553eb69b2a3",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/rpcs3-v0.0.44-20806-43cc2751_linux64.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/rpcs3-v0.0.44-20806-43cc2751_linux64.AppImage",
-          "upstream_url": "https://github.com/RPCS3/rpcs3-binaries-linux/releases/download/build-43cc2751487d3fe2c194e8ed94eb40f49ee8b5dc/rpcs3-v0.0.44-20806-43cc2751_linux64.AppImage",
-          "mirrored_at": "2026-12-30T13:35:22Z",
+          "file": "rpcs3-v0.0.44-20807-0a84b920_linux64.AppImage",
+          "mirror_file": "rpcs3-v0.0.44-20807-0a84b920_linux64.AppImage",
+          "size": 84060876,
+          "sha256": "e2850d0f9244892e1c9f23dd39461ed58ada8adf3558d6ee7f5c3acf2b906512",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/rpcs3-v0.0.44-20807-0a84b920_linux64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/rpcs3-v0.0.44-20807-0a84b920_linux64.AppImage",
+          "upstream_url": "https://github.com/RPCS3/rpcs3-binaries-linux/releases/download/build-0a84b9203024131f00ad8634cbce7296c0d39cb9/rpcs3-v0.0.44-20807-0a84b920_linux64.AppImage",
+          "mirrored_at": "2026-12-31T04:50:09Z",
           "mirror_ok": true
         }
       ]
@@ -460,11 +460,11 @@
       ]
     },
     "xenia-canary": {
-      "version": "e589269-2026-12-30",
+      "version": "22f9008-2026-12-31",
       "naming": 2,
-      "tag": "e589269",
-      "published_at": "2026-12-30T22:46:44Z",
-      "notes_url": "https://github.com/xenia-canary/xenia-canary/releases/tag/e589269",
+      "tag": "22f9008",
+      "published_at": "2026-12-31T00:06:46Z",
+      "notes_url": "https://github.com/xenia-canary/xenia-canary/releases/tag/22f9008",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
@@ -474,11 +474,11 @@
           "file": "xenia_canary_linux.AppImage",
           "mirror_file": "xenia_canary_linux.AppImage",
           "size": 17086968,
-          "sha256": "3e8f43839a6bd9f4c65cec7b234a0a9730123f6d2486a672b7e37f4d35868e32",
+          "sha256": "f74e35d476fffc8158848c47f6d6b569b648ac8c8bc5bb33d3c0957c8ace53f5",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_canary_linux.AppImage",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia_canary_linux.AppImage",
-          "upstream_url": "https://github.com/xenia-canary/xenia-canary/releases/download/e589269/xenia_canary_linux.AppImage",
-          "mirrored_at": "2026-12-30T23:15:10Z",
+          "upstream_url": "https://github.com/xenia-canary/xenia-canary/releases/download/22f9008/xenia_canary_linux.AppImage",
+          "mirrored_at": "2026-12-31T04:51:31Z",
           "mirror_ok": true
         }
       ]
@@ -532,9 +532,9 @@
       ]
     },
     "retroarch": {
-      "version": "nightly-2026-12-30",
+      "version": "nightly-2026-12-31",
       "naming": 2,
-      "tag": "nightly-2026-12-30",
+      "tag": "nightly-2026-12-31",
       "published_at": null,
       "notes_url": "https://www.retroarch.com/",
       "mirror_tag": "latest",
@@ -545,12 +545,12 @@
           "platform": "linux-x86_64",
           "file": "RetroArch.7z",
           "mirror_file": "RetroArch.7z",
-          "size": 203127306,
-          "sha256": "0651315dd261f8326ad559bfcaf925a8c33320462b586c62624cb38c1173ab28",
+          "size": 203371633,
+          "sha256": "6494330802d48cd535c8f8538e4045a248d9011f250b8ccc9a57beaab2cd5222",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RetroArch.7z",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/RetroArch.7z",
           "upstream_url": "https://buildbot.libretro.com/nightly/linux/x86_64/RetroArch.7z",
-          "mirrored_at": "2026-12-30T04:46:47Z",
+          "mirrored_at": "2026-12-31T04:52:58Z",
           "mirror_ok": true
         }
       ]
@@ -676,25 +676,25 @@
       ]
     },
     "xbased": {
-      "version": "v1.4.11",
+      "version": "v1.4.13",
       "naming": 2,
-      "tag": "v1.4.11",
-      "published_at": "2026-12-30T02:36:51Z",
-      "notes_url": "https://github.com/crazyriddler/xbased/releases/tag/v1.4.11",
+      "tag": "v1.4.13",
+      "published_at": "2026-12-31T03:13:06Z",
+      "notes_url": "https://github.com/crazyriddler/xbased/releases/tag/v1.4.13",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "xbased-1.4.11-x86_64.AppImage",
-          "mirror_file": "xbased-1.4.11-x86_64.AppImage",
-          "size": 11405816,
-          "sha256": "9e862e914302c2a37e78a9fa2a918f5e09532c10f276f6fc3cdfede5c2de8013",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xbased-1.4.11-x86_64.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xbased-1.4.11-x86_64.AppImage",
-          "upstream_url": "https://github.com/crazyriddler/xbased/releases/download/v1.4.11/xbased-1.4.11-x86_64.AppImage",
-          "mirrored_at": "2026-12-30T04:45:17Z",
+          "file": "xbased-1.4.13-x86_64.AppImage",
+          "mirror_file": "xbased-1.4.13-x86_64.AppImage",
+          "size": 11471352,
+          "sha256": "241d6e624509c91350332c9564baf803f945302461838afdd3a7c2f4b1c42150",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xbased-1.4.13-x86_64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xbased-1.4.13-x86_64.AppImage",
+          "upstream_url": "https://github.com/crazyriddler/xbased/releases/download/v1.4.13/xbased-1.4.13-x86_64.AppImage",
+          "mirrored_at": "2026-12-31T04:50:44Z",
           "mirror_ok": true
         }
       ]
@@ -724,25 +724,25 @@
       ]
     },
     "xenia-edge": {
-      "version": "20261230.2-2026-12-30",
+      "version": "20261231.0-2026-12-31",
       "naming": 2,
-      "tag": "20261230.2",
-      "published_at": "2026-12-30T21:33:08Z",
-      "notes_url": "https://github.com/has207/xenia-edge/releases/tag/20261230.2",
+      "tag": "20261231.0",
+      "published_at": "2026-12-31T02:43:29Z",
+      "notes_url": "https://github.com/has207/xenia-edge/releases/tag/20261231.0",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "xenia_edge_20261230.2_linux.AppImage",
-          "mirror_file": "xenia_edge_20261230.2_linux.AppImage",
-          "size": 33307128,
-          "sha256": "2db4163065ba70d8f7ac1859d978f1312b65936db3dc94280f887bbe9007c8d1",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_edge_20261230.2_linux.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia_edge_20261230.2_linux.AppImage",
-          "upstream_url": "https://github.com/has207/xenia-edge/releases/download/20261230.2/xenia_edge_20261230.2_linux.AppImage",
-          "mirrored_at": "2026-12-30T23:15:00Z",
+          "file": "xenia_edge_20261231.0_linux.AppImage",
+          "mirror_file": "xenia_edge_20261231.0_linux.AppImage",
+          "size": 33159672,
+          "sha256": "598be8c6ec6b6c20720dde425a35855da357565b8e24436d10ca6cd1281fdaf9",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_edge_20261231.0_linux.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia_edge_20261231.0_linux.AppImage",
+          "upstream_url": "https://github.com/has207/xenia-edge/releases/download/20261231.0/xenia_edge_20261231.0_linux.AppImage",
+          "mirrored_at": "2026-12-31T04:51:09Z",
           "mirror_ok": true
         }
       ]
@@ -1036,25 +1036,25 @@
       ]
     },
     "openemux": {
-      "version": "v1.31.0",
+      "version": "v1.32.0",
       "naming": 2,
-      "tag": "v1.31.0",
-      "published_at": "2026-12-28T17:02:04Z",
-      "notes_url": "https://github.com/guilhermefeitosa66/OpenEmux/releases/tag/v1.31.0",
+      "tag": "v1.32.0",
+      "published_at": "2026-12-31T01:51:53Z",
+      "notes_url": "https://github.com/guilhermefeitosa66/OpenEmux/releases/tag/v1.32.0",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "OpenEmux-1.31.0-x86_64.AppImage",
-          "mirror_file": "OpenEmux-1.31.0-x86_64.AppImage",
-          "size": 137042424,
-          "sha256": "85f7dcd61db9c433d5f36a03d58f9e47fa6613e5d81a25de88cd8def49b7b0f6",
-          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/OpenEmux-1.31.0-x86_64.AppImage",
-          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/OpenEmux-1.31.0-x86_64.AppImage",
-          "upstream_url": "https://github.com/guilhermefeitosa66/OpenEmux/releases/download/v1.31.0/OpenEmux-1.31.0-x86_64.AppImage",
-          "mirrored_at": "2026-12-29T01:28:41Z",
+          "file": "OpenEmux-1.32.0-x86_64.AppImage",
+          "mirror_file": "OpenEmux-1.32.0-x86_64.AppImage",
+          "size": 140057080,
+          "sha256": "2fa2ee0c13515e8b9a3e647378506d17ff69ff3d2b561008898b15d84900bf9b",
+          "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/OpenEmux-1.32.0-x86_64.AppImage",
+          "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/OpenEmux-1.32.0-x86_64.AppImage",
+          "upstream_url": "https://github.com/guilhermefeitosa66/OpenEmux/releases/download/v1.32.0/OpenEmux-1.32.0-x86_64.AppImage",
+          "mirrored_at": "2026-12-31T04:52:16Z",
           "mirror_ok": true
         }
       ]
