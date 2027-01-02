@@ -44,7 +44,7 @@ Un `—` signifie que la source n'existe pas pour cette entrée. La version vien
 | **pcsx2x6**<br><small>Fourche de PCSX2 pour le matériel d'arcade Namco System 246 et System 256.</small> | Arcade, PS2 | AppImage | `v0.4.3` | — | [GitHub](https://github.com/PS2Homebrew-arcade/pcsx2x6) | [63 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/pcsx2x6-v0.4.3-linux-appimage-x64-Qt.AppImage) | ✅ |
 | **DuckStation**<br><small>Émulateur PlayStation 1 moderne et précis.</small> | PS1 | AppImage | `latest-2026-12-31` | [Flathub](https://flathub.org/apps/org.duckstation.DuckStation) | [GitHub](https://github.com/stenzek/duckstation) | [99 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/DuckStation-x64.AppImage) | ✅ |
 | **PPSSPP**<br><small>Émulateur PlayStation Portable.</small> | PSP | AppImage | `v2.0.2` | [Flathub](https://flathub.org/apps/org.ppsspp.PPSSPP) | [GitHub](https://github.com/hrydgard/ppsspp) | [61 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/PPSSPP-v2.0.2-anylinux-x86_64.AppImage) | ✅ |
-| **Vita3K**<br><small>Émulateur PlayStation Vita.</small> | PS Vita | AppImage | `continuous-2027-01-01` | — | [GitHub](https://github.com/Vita3K/Vita3K) | [91 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Vita3K-x86_64.AppImage) | ✅ |
+| **Vita3K**<br><small>Émulateur PlayStation Vita.</small> | PS Vita | AppImage | `continuous-2027-01-02` | — | [GitHub](https://github.com/Vita3K/Vita3K) | [91 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Vita3K-x86_64.AppImage) | ✅ |
 | **shadPS4**<br><small>Émulateur PlayStation 4 (en développement actif).</small> | PS4 | Flatpak | `—` | [Flathub](https://flathub.org/apps/net.shadps4.shadPS4) | [Site](https://shadps4.net/) | — | ✅ |
 | **Play!**<br><small>Émulateur PlayStation 2 alternatif.</small> | PS2 | Flatpak | `—` | [Flathub](https://flathub.org/apps/org.purei.Play) | [Site](https://purei.org/) | — | ✅ |
 
@@ -102,7 +102,7 @@ Un `—` signifie que la source n'existe pas pour cette entrée. La version vien
 | **xemu**<br><small>Émulateur Xbox original.</small> | Xbox | AppImage | `v0.8.141` | [Flathub](https://flathub.org/apps/app.xemu.xemu) | [GitHub](https://github.com/xemu-project/xemu) | [18 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xemu-0.8.141-x86_64.AppImage) | ✅ |
 | **xbased**<br><small>Émulateur Xbox original écrit en C++, avec une interface moderne.</small> | Xbox | AppImage | `v1.4.16` | — | [GitHub](https://github.com/crazyriddler/xbased) | [12 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xbased-1.4.16-x86_64.AppImage) | ✅ |
 | **Xenia Edge**<br><small>Émulateur Xbox 360 (branche Edge, builds datés).</small> | Xbox 360 | AppImage | `20270101.0-2027-01-01` | — | [GitHub](https://github.com/has207/xenia-edge) | [33 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_edge_20270101.0_linux.AppImage) | ✅ |
-| **Xenia Canary**<br><small>Émulateur Xbox 360 (branche Canary, builds de chaque commit).</small> | Xbox 360 | AppImage | `24563c9-2027-01-01` | — | [GitHub](https://github.com/xenia-canary/xenia-canary) | [17 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_canary_linux.AppImage) | ✅ |
+| **Xenia Canary**<br><small>Émulateur Xbox 360 (branche Canary, builds de chaque commit).</small> | Xbox 360 | AppImage | `7c68b73-2027-01-02` | — | [GitHub](https://github.com/xenia-canary/xenia-canary) | [17 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_canary_linux.AppImage) | ✅ |
 
 ## Arcade
 
@@ -117,7 +117,7 @@ Un `—` signifie que la source n'existe pas pour cette entrée. La version vien
 
 | Application | Système | Format | Version | Flathub | Amont | Notre miroir | Icône |
 | --- | --- | --- | --- | :---: | :---: | :---: | :---: |
-| **RetroArch**<br><small>Émulateur et front-end libretro multi-systèmes (cores à part).</small> | Multi-systèmes | Archive (7z) | `nightly-2027-01-01` | [Flathub](https://flathub.org/apps/org.libretro.RetroArch) | [GitHub](https://github.com/libretro/RetroArch) | [203 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RetroArch.7z) | ✅ |
+| **RetroArch**<br><small>Émulateur et front-end libretro multi-systèmes (cores à part).</small> | Multi-systèmes | Archive (7z) | `nightly-2027-01-02` | [Flathub](https://flathub.org/apps/org.libretro.RetroArch) | [GitHub](https://github.com/libretro/RetroArch) | [204 MB](https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RetroArch.7z) | ✅ |
 | **ares**<br><small>Suite d'émulation multi-consoles (Nintendo, Sega…).</small> | Multi-systèmes | Flatpak | `—` | [Flathub](https://flathub.org/apps/dev.ares.ares) | [Site](https://ares-emu.net/) | — | ✅ |
 | **Missingno**<br><small>Émulateur multi-systèmes avec débogueur.</small> | Multi-systèmes | Flatpak | `—` | [Flathub](https://flathub.org/apps/net.andyofniall.missingno) | [Site](https://github.com/leadweedy/missingno) | — | ✅ |
 

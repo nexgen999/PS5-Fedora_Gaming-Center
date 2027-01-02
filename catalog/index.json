@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-01T23:13:44Z",
+  "generated_at": "2027-01-02T04:39:54Z",
   "repo": "nexgen999/PS5-Fedora_Gaming-Center",
   "entries": {
     "rpcs3": {
@@ -220,10 +220,10 @@
       ]
     },
     "vita3k": {
-      "version": "continuous-2027-01-01",
+      "version": "continuous-2027-01-02",
       "naming": 2,
       "tag": "continuous",
-      "published_at": "2027-01-01T04:24:16Z",
+      "published_at": "2027-01-02T04:28:06Z",
       "notes_url": "https://github.com/Vita3K/Vita3K/releases/tag/continuous",
       "mirror_tag": "latest",
       "backup_tag": "backup",
@@ -233,12 +233,12 @@
           "platform": "linux-x86_64",
           "file": "Vita3K-x86_64.AppImage",
           "mirror_file": "Vita3K-x86_64.AppImage",
-          "size": 91265434,
-          "sha256": "c5f18eac6ec057459ef64376604093f350cd9d1e8b14eb955e9f8d90c7ed47fc",
+          "size": 91267823,
+          "sha256": "a3a508605fb09c12c689f2373fba34c52019cfacfc67e517e3fe00a66512ce65",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/Vita3K-x86_64.AppImage",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/Vita3K-x86_64.AppImage",
           "upstream_url": "https://github.com/Vita3K/Vita3K/releases/download/continuous/Vita3K-x86_64.AppImage",
-          "mirrored_at": "2027-01-01T05:06:09Z",
+          "mirrored_at": "2027-01-02T04:38:51Z",
           "mirror_ok": true
         }
       ]
@@ -460,11 +460,11 @@
       ]
     },
     "xenia-canary": {
-      "version": "24563c9-2027-01-01",
+      "version": "7c68b73-2027-01-02",
       "naming": 2,
-      "tag": "24563c9",
-      "published_at": "2027-01-01T14:25:28Z",
-      "notes_url": "https://github.com/xenia-canary/xenia-canary/releases/tag/24563c9",
+      "tag": "7c68b73",
+      "published_at": "2027-01-02T00:18:08Z",
+      "notes_url": "https://github.com/xenia-canary/xenia-canary/releases/tag/7c68b73",
       "mirror_tag": "latest",
       "backup_tag": "backup",
       "frozen": false,
@@ -474,11 +474,11 @@
           "file": "xenia_canary_linux.AppImage",
           "mirror_file": "xenia_canary_linux.AppImage",
           "size": 17115640,
-          "sha256": "183768ae16fc95a425c1e9f60c217266450abbcb09237291a6d2d5b4583c4296",
+          "sha256": "554b30cca69d9b9b4344196ba847847fb7582edfbc9172554d1d5850f43a20d2",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/xenia_canary_linux.AppImage",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/xenia_canary_linux.AppImage",
-          "upstream_url": "https://github.com/xenia-canary/xenia-canary/releases/download/24563c9/xenia_canary_linux.AppImage",
-          "mirrored_at": "2027-01-01T14:27:00Z",
+          "upstream_url": "https://github.com/xenia-canary/xenia-canary/releases/download/7c68b73/xenia_canary_linux.AppImage",
+          "mirrored_at": "2027-01-02T04:39:01Z",
           "mirror_ok": true
         }
       ]
@@ -532,9 +532,9 @@
       ]
     },
     "retroarch": {
-      "version": "nightly-2027-01-01",
+      "version": "nightly-2027-01-02",
       "naming": 2,
-      "tag": "nightly-2027-01-01",
+      "tag": "nightly-2027-01-02",
       "published_at": null,
       "notes_url": "https://www.retroarch.com/",
       "mirror_tag": "latest",
@@ -545,12 +545,12 @@
           "platform": "linux-x86_64",
           "file": "RetroArch.7z",
           "mirror_file": "RetroArch.7z",
-          "size": 203454787,
-          "sha256": "554359ea42e91a4aeb8ba3091a9f86d7059ac02d6a8321e6414a1e0058400590",
+          "size": 203624260,
+          "sha256": "a9a0ec762297ac2dcc1a95eed8365abb2f8b586cf80df3d55cf43f9448c224e7",
           "mirror_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/latest/RetroArch.7z",
           "backup_url": "https://github.com/nexgen999/PS5-Fedora_Gaming-Center/releases/download/backup/RetroArch.7z",
           "upstream_url": "https://buildbot.libretro.com/nightly/linux/x86_64/RetroArch.7z",
-          "mirrored_at": "2027-01-01T05:07:09Z",
+          "mirrored_at": "2027-01-02T04:39:50Z",
           "mirror_ok": true
         }
       ]
